@@ -27,7 +27,7 @@ from mapdots import map_svg  # noqa: E402
 
 ICONS = json.loads((SRC / "icons.json").read_text(encoding="utf-8"))
 APPS = json.loads((ROOT / "assets/apps.json").read_text(encoding="utf-8"))
-ASSET_V = "107"
+ASSET_V = "108"
 BASE = "https://technextsg.github.io/technext-presentations/"
 
 QR = {
@@ -135,6 +135,9 @@ DECKS = [
         dict(slug="atomy-ph-kickoff", tags="odoo", title="ATOMY Philippines · Project kickoff", mins=30, pdf="TechNext-ATOMY-Philippines-Project-Kickoff.pdf",
              alt="ATOMY Philippines kickoff cover: live by 29 December, with the flight path from kickoff to go-live.",
              desc="The project kickoff for ATOMY Philippines (27 Nov 2026): Odoo Accounting with BIR CAS books and BIR e-invoicing, as one flight path to go-live on 29 December. Key assumptions, in scope or a Change Request, five signed milestones, a week-by-week plan with a date scrubber, who's who, the communication plan, support after go-live, an interactive RACI and the points to agree today, with ATOMY's names typed in live."),
+        dict(slug="koko-bir-cas-plan", tags="odoo", title="Koko Global Hospitality · BIR CAS plan", mins=20, pdf="TechNext-Koko-Global-Hospitality-BIR-CAS-Plan.pdf",
+             alt="Koko Global Hospitality cover: your CAS project, planned and ready, 7 to 18 December.",
+             desc="A project plan for Koko Global Hospitality (hotels in Manila and Cebu; Opera PMS, Symphony POS, Sun Systems): nine working days from 7 to 18 December 2026 to set Odoo up for BIR CAS requirements at the first entity and prepare the CAS application with them. Background, project charter, a timeline projection from today to e-invoicing, the plan with a date scrubber, both weeks day by day, four signed milestones, the CAS document pack, a RACI, risks and what we do about them, what is ready on our side, what we need by 4 December, the team, and the points to agree today."),
         dict(slug="mol-enterprise-attendance-fleet", tags="odoo", title="MOL Enterprise · Attendances & Fleet", mins=10, pdf="TechNext-MOL-Enterprise-Attendances-Fleet.pdf",
              alt="MOL Enterprise cover: who is on shift, which truck is out.",
              desc="A short deck for MOL Enterprise Philippines on Odoo Attendances and Fleet: a depot kiosk that clocks crews in, a fleet board with each vehicle's driver, odometer and service costs, how both sit on the same employee records, and six questions marked live on the call."),

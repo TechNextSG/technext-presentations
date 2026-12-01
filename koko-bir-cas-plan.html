@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E4691">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=108">
+<link rel="stylesheet" href="assets/deck.css?v=108">
+<link rel="stylesheet" href="assets/motion.css?v=108">
+<title>Koko Global Hospitality · BIR CAS plan · TechNext</title>
+<meta name="description" content="A project plan for Koko Global Hospitality (hotels in Manila and Cebu; Opera PMS, Symphony POS, Sun Systems): nine working days from 7 to 18 December 2026 to set Odoo up for BIR CAS requirements at the first entity and prepare the CAS application with them. Background, project charter, a timeline projection from today to e-invoicing, the plan with a date scrubber, both weeks day by day, four signed milestones, the CAS document pack, a RACI, risks and what we do about them, what is ready on our side, what we need by 4 December, the team, and the points to agree today.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechNext">
+<meta property="og:title" content="Koko Global Hospitality · BIR CAS plan · TechNext">
+<meta property="og:description" content="A project plan for Koko Global Hospitality (hotels in Manila and Cebu; Opera PMS, Symphony POS, Sun Systems): nine working days from 7 to 18 December 2026 to set Odoo up for BIR CAS requirements at the first entity and prepare the CAS application with them. Background, project charter, a timeline projection from today to e-invoicing, the plan with a date scrubber, both weeks day by day, four signed milestones, the CAS document pack, a RACI, risks and what we do about them, what is ready on our side, what we need by 4 December, the team, and the points to agree today.">
+<meta property="og:url" content="https://technextsg.github.io/technext-presentations/koko-bir-cas-plan.html">
+<meta property="og:image" content="https://technextsg.github.io/technext-presentations/assets/img/thumbs/koko-bir-cas-plan-og.jpg?v=108">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/koko-bir-cas-plan.css?v=108">
+</head>
+<body data-label="Koko Global Hospitality · BIR CAS plan" data-home="./" data-motion="mx" data-cobrand="assets/img/clients/koko-sm.png?v=108" data-cobrand-white="assets/img/clients/koko-sm.png?v=108">
+<main class="deck" aria-label="BIR CAS activity plan for Koko Global Hospitality, 7 to 18 December 2026"><div class="stage">
+
+<!-- 1 · cover -->
+<section class="slide dark cover" id="cover" data-chrome="none" data-title="Two weeks to your CAS application" data-dur="10000">
+  <div class="cv-copy kg-cv">
+    <img class="cv-logo" src="assets/img/logo-horizontal-white.png" alt="TechNext" width="200" height="40" data-in data-fx="crash">
+    <span class="kicker" data-in style="--d:120ms">project plan · prepared for Koko Global Hospitality</span>
+    <h1 class="h-xl kg-h1" data-in style="--d:200ms">Your CAS project, <span class="hl">planned and ready.</span></h1>
+  </div>
+  <p class="lead kg-cv-lead" data-in style="--d:360ms">Monday 7 to Friday 18 December 2026: Odoo set up for BIR CAS requirements at your first Philippine entity, and your CAS application ready to file, on a plan we have already prepared.</p>
+  <div class="kg-card-wrap" data-in data-fx="toss" style="--d:300ms">
+    <div class="kg-card">
+      <div class="kg-card-top"><img src="assets/img/clients/koko.png?v=108" alt="Koko Global Hospitality" width="157" height="96"><i aria-hidden="true">&times;</i><img src="assets/img/logo-horizontal.png" alt="TechNext" width="150" height="30"></div>
+      <p class="kg-card-k">Project plan</p>
+      <dl class="kg-card-rows">
+        <div><dt>Project</dt><dd>BIR CAS set-up and filing support</dd></div>
+        <div><dt>Client</dt><dd>Koko Global Hospitality</dd></div>
+        <div><dt>Entity</dt><dd>KKC, Cebu City (to confirm)</dd></div>
+        <div><dt>Start</dt><dd>Mon 7 Dec 2026</dd></div>
+        <div><dt>Finish</dt><dd>Fri 18 Dec 2026</dd></div>
+        <div><dt>Status</dt><dd><span class="kg-pill">Plan ready · awaiting your go</span></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="kg-strip" id="kgStrip">
+    <ol class="kg-tiles" data-cas="drop" data-cd="420" data-cg="55" aria-label="The two working weeks: click a day to open it">
+      <li><button type="button" class="kg-tile kg-set" data-go="week1" data-at="0" aria-label="Monday 7 December: Design workshop. Open"><span class="kg-tw">Mon</span><b class="kg-td">7 Dec</b><span class="kg-ta">Design workshop</span></button></li>
+      <li><button type="button" class="kg-tile kg-hol" data-go="plan" data-at="0" aria-label="Tuesday 8 December: holiday. Open the plan"><span class="kg-tw">Tue</span><b class="kg-td">8 Dec</b><span class="kg-ta">Holiday</span></button></li>
+      <li><button type="button" class="kg-tile kg-set" data-go="week1" data-at="1" aria-label="Wednesday 9 December: Odoo set-up, users, invoice layout. Open"><span class="kg-tw">Wed</span><b class="kg-td">9 Dec</b><span class="kg-ta">Odoo set-up, users, invoice layout</span></button></li>
+      <li><button type="button" class="kg-tile kg-set" data-go="week1" data-at="2" aria-label="Thursday 10 December: Data, balances, POS sales file. Open"><span class="kg-tw">Thu</span><b class="kg-td">10 Dec</b><span class="kg-ta">Data, balances, POS sales file</span></button></li>
+      <li><button type="button" class="kg-tile kg-set" data-go="week1" data-at="3" aria-label="Friday 11 December: BIR books, reports, Sun journal. Open"><span class="kg-tw">Fri</span><b class="kg-td">11 Dec</b><span class="kg-ta">BIR books, reports, Sun journal</span></button></li>
+      <li><button type="button" class="kg-tile kg-set" data-go="week1" data-at="4" aria-label="Monday 14 December: User tests and sign-off, milestone set-up signed off. Open"><span class="kg-tw">Mon</span><b class="kg-td">14 Dec</b><span class="kg-ta">User tests and sign-off</span><span class="kg-fl kg-fl--1"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg>Set-up signed off</span></button></li>
+      <li><button type="button" class="kg-tile kg-doc" data-go="week2" data-at="0" aria-label="Tuesday 15 December: CAS document pack. Open"><span class="kg-tw">Tue</span><b class="kg-td">15 Dec</b><span class="kg-ta">CAS document pack</span></button></li>
+      <li><button type="button" class="kg-tile kg-doc" data-go="week2" data-at="1" aria-label="Wednesday 16 December: Training and user guide. Open"><span class="kg-tw">Wed</span><b class="kg-td">16 Dec</b><span class="kg-ta">Training and user guide</span></button></li>
+      <li><button type="button" class="kg-tile kg-doc" data-go="week2" data-at="2" aria-label="Thursday 17 December: CAS application, you file, milestone ready to file. Open"><span class="kg-tw">Thu</span><b class="kg-td">17 Dec</b><span class="kg-ta">CAS application (you file)</span><span class="kg-fl kg-fl--2"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg>Ready to file</span></button></li>
+      <li><button type="button" class="kg-tile kg-doc" data-go="week2" data-at="3" aria-label="Friday 18 December: Handover and next-wave plan, milestone handover. Open"><span class="kg-tw">Fri</span><b class="kg-td">18 Dec</b><span class="kg-ta">Handover and next-wave plan</span><span class="kg-fl kg-fl--3"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg>Handover</span></button></li>
+    </ol>
+    <i class="kg-pen kg-pen--1" aria-hidden="true"><u></u></i>
+    <i class="kg-pen kg-pen--2" aria-hidden="true"><u></u></i>
+  </div>
+  <p class="kg-legend" data-in style="--d:900ms"><i class="kg-k kg-k--set"></i>5 Days* BIR CAS Set-Up <span class="kg-sep">·</span> <i class="kg-k kg-k--doc"></i>Documents and filing <span class="kg-sep">·</span> <i class="kg-k kg-k--hol"></i>Holiday</p>
+  <p class="kg-foot" data-in style="--d:960ms">*5 Days = five working days once your documents and data are in.</p>
+  <p class="hint cv-hint" data-in style="--d:1100ms"><kbd>→</kbd> next <span class="cv-hint-sep">·</span> click a day to open it <span class="cv-hint-sep">·</span> <kbd>O</kbd> all slides</p>
+  <aside class="notes"><p>Prepared for the follow-up with Koko Global Hospitality after the 1 December call. The plan in one line: five working days to set Odoo up and sign it off, then four working days to prepare the CAS document pack, train the users and file. Tuesday 8 December is the Feast of the Immaculate Conception, a special non-working day, so no sessions that day. Click any day to open it.</p></aside>
+</section>
+
+<!-- 2 · what we heard -->
+<section class="slide plain" id="heard" data-title="What we heard on 1 December">
+  <div class="sec-head">
+    <span class="kicker" data-in>background · what we heard on 1 December</span>
+    <h2 class="h-m" data-in style="--d:80ms">Strong systems, <span class="hl">no CAS yet.</span></h2>
+  </div>
+  <dl class="kg-facts" data-cas="left" data-cd="220" data-cg="75">
+    <div><dt>Entities</dt><dd>Head office in Manila; your own property, KKC, in Cebu City; three hotels you run for owners, under the owners' entities.</dd></div>
+    <div><dt>Systems</dt><dd>Opera PMS and Symphony POS (Oracle), Sun Systems (Infor) for the ledger, Purchase Plus for buying.</dd></div>
+    <div><dt>BIR today</dt><dd>Your POS is already registered with the BIR. No CAS or CBA yet.</dd></div>
+    <div><dt>The gap</dt><dd>PMS and POS sales don't reach Sun Systems by themselves, as in Thailand.</dd></div>
+  </dl>
+  <div class="kg-map" data-in style="--d:240ms">
+    <div class="kg-map-top">
+      <div class="seg kg-seg" role="group" aria-label="Show your systems today or with the plan" data-i>
+        <button type="button" data-m="today" aria-pressed="false">Today</button><button type="button" data-m="plan" aria-pressed="true">With the plan</button>
+      </div>
+    </div>
+    <div class="kg-canvas" data-mode="plan">
+      <svg class="kg-lines" viewBox="0 0 680 360" width="680" height="360" aria-hidden="true">
+        <defs>
+          <marker id="kgAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9Z" fill="#3167CA"/></marker>
+          <marker id="kgArR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9Z" fill="#B4372B"/></marker>
+        </defs>
+        <path class="kg-ln kg-ln--hand" d="M160 186 H520" marker-end="url(#kgArR)"/>
+        <path class="kg-ln kg-ln--a" pathLength="100" d="M160 186 H246" marker-end="url(#kgAr)"/>
+        <path class="kg-ln kg-ln--b" pathLength="100" d="M432 186 H515" marker-end="url(#kgAr)"/>
+      </svg>
+      <div class="kg-nd kg-nd--opera"><b>Opera PMS</b><small>Oracle</small><em class="kg-nc">no change</em></div>
+      <div class="kg-nd kg-nd--pos"><b>Symphony POS</b><small>Oracle</small><em class="kg-reg">BIR-registered</em></div>
+      <div class="kg-nd kg-nd--pp"><b>Purchase Plus</b><small>buying</small><em class="kg-nc">no change</em></div>
+      <div class="kg-nd kg-nd--sun"><b>Sun Systems (Infor)</b><small>the ledger</small></div>
+      <div class="kg-ghost"><span>No CAS or CBA yet</span></div>
+      <div class="kg-nd kg-nd--odoo"><b>Odoo · BIR CAS</b><ul><li>Invoices</li><li>books of accounts</li><li>SLSP</li><li>Form 2307</li><li>audit trail</li></ul></div>
+      <span class="kg-lb kg-lb--hand">by hand</span>
+      <span class="kg-lb kg-lb--a">daily sales<br>file</span>
+      <span class="kg-lb kg-lb--b">daily journal<br>file</span>
+    </div>
+    <p class="kg-keep">Keep your systems. Odoo becomes the CAS beside them.</p>
+  </div>
+  <aside class="notes"><p>Play back what we heard so the team can correct it before we plan on it. Confirm the entity list: which entity is the head office, and which hotels sit under owners' entities. Then flip the map: nothing is replaced. Odoo takes the daily POS sales, keeps the books the BIR asks for and hands a daily journal to Sun Systems, so group reporting carries on as it is. Start with a daily file; a direct link can come later.</p></aside>
+</section>
+
+<!-- 3 · project charter -->
+<section class="slide plain" id="charter" data-title="Project charter">
+  <div class="sec-head">
+    <span class="kicker" data-in>project charter</span>
+    <h2 class="h-m" data-in style="--d:80ms">One entity, nine working days, <span class="hl">one goal.</span></h2>
+  </div>
+  <ul class="kg-kpi" data-cas="drop" data-cd="200" data-cg="55">
+    <li><b><span data-n="9">9</span></b><small>working days</small></li>
+    <li><b><span data-n="7">7</span> Dec</b><small>start</small></li>
+    <li><b><span data-n="18">18</span> Dec</b><small>finish</small></li>
+    <li><b><span data-n="4">4</span></b><small>signed milestones</small></li>
+    <li><b><span data-n="1">1</span></b><small>entity first</small></li>
+    <li><b><span data-n="2">2</span></b><small>training sessions</small></li>
+  </ul>
+  <p class="kg-goal" data-in style="--d:360ms"><b>Goal:</b> Odoo set up for BIR CAS requirements at KKC, Cebu City, and your CAS application filed by Thursday 17 December.</p>
+  <div class="kg-two">
+    <div class="kg-colA">
+      <h3 data-in style="--d:420ms"><span class="kg-ic kg-ic--ok"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>In this plan</h3>
+      <ul data-cas="left" data-cd="480" data-cg="40">
+        <li>Company and branch on Odoo with the Philippine localisation</li>
+        <li>Daily Symphony POS sales file imported as invoices</li>
+        <li>Books of accounts, SLSP, Form 2307 and the audit trail</li>
+        <li>Daily journal file for Sun Systems</li>
+        <li>CAS document pack, prepared with you</li>
+        <li>Two training sessions and a user guide</li>
+        <li>Support on filing day and a handover pack</li>
+      </ul>
+    </div>
+    <div class="kg-colB">
+      <h3 data-in style="--d:460ms"><span class="kg-ic kg-ic--no"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>Not in this plan <small>next wave or quoted separately</small></h3>
+      <ul data-cas="right" data-cd="520" data-cg="40">
+        <li>Your other entities (wave 2, dates to agree)</li>
+        <li>The Permit to Issue E-Invoice application</li>
+        <li>Direct live links to Opera or Symphony</li>
+        <li>Purchase Plus</li>
+        <li>Moving historical transactions</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes"><p>The charter in one look: what this plan delivers, by when, and what it leaves for the next wave. Everything on the right can follow once the first entity is done.</p></aside>
+</section>
+
+<!-- 4 · timeline projection -->
+<section class="slide plain" id="projection" data-title="Timeline projection">
+  <div class="sec-head">
+    <span class="kicker" data-in>timeline projection</span>
+    <h2 class="h-m" data-in style="--d:80ms">From today to e-invoicing, <span class="hl">already mapped.</span></h2>
+  </div>
+  <div class="kg-pj" data-in style="--d:200ms">
+    <div class="kg-pj-head"></div>
+    <div class="kg-pj-rows"></div>
+    <div class="kg-pj-plot" data-drag data-i>
+      <div class="kg-pj-scrub" role="slider" tabindex="0" aria-label="Date on the projection" aria-valuemin="0" aria-valuemax="61" aria-valuenow="17"><i></i></div>
+    </div>
+  </div>
+  <p class="kg-pj-read" aria-live="off"><b></b><span></span></p>
+  <p class="kg-pj-note" data-in style="--d:300ms">Phases 1 to 5 are ours to run. The BIR sets its own review time; the AC is not a permit to issue e-invoices, so that application follows. Your accountant or RDO confirms what applies to each entity.</p>
+  <aside class="notes"><p>This is the projection from today: the plan is ready, the dates are set, and the only open lengths are the BIR's. Hotels run for owners are registered under the owners' entities, so the owners authorise those filings in wave 2. The Acknowledgement Certificate is not a permit to issue e-invoices (RMC 98-2026).</p></aside>
+</section>
+
+<!-- 5 · the plan -->
+<section class="slide plain" id="plan" data-title="Nine working days, 7 to 18 December">
+  <div class="sec-head">
+    <span class="kicker" data-in>the plan</span>
+    <h2 class="h-m" data-in style="--d:80ms">Nine working days, <span class="hl">7 to 18 December.</span></h2>
+  </div>
+  <div class="kg-read" data-in style="--d:160ms" aria-live="off">
+    <span class="kg-read-d"><b>Fri 18 Dec</b><small>drag the line across the plan</small></span>
+    <span class="kg-read-on"></span>
+  </div>
+  <div class="kg-gc" data-in style="--d:220ms">
+    <div class="kg-gc-head"></div>
+    <div class="kg-gc-rows"></div>
+    <div class="kg-gc-plot" data-drag data-i>
+      <div class="kg-gc-scrub" role="slider" tabindex="0" aria-label="Date on the plan" aria-valuemin="0" aria-valuemax="11" aria-valuenow="11"><i></i></div>
+    </div>
+  </div>
+  <p class="kg-gc-key" data-in style="--d:300ms"><i class="k-set"></i>5 Days* set-up <i class="k-doc"></i>Documents and filing <i class="k-hol"></i>Holiday <i class="k-ms"></i>Milestone</p>
+  <p class="kg-gc-note" data-in style="--d:340ms">Our schedule. Your books go live on the system once the BIR issues the Acknowledgement Certificate; the BIR sets its own processing time.</p>
+  <aside class="notes"><p>Drag the line (or focus it and use the arrow keys) to any day: the box lists what runs that day. Blue is the 5 Days* set-up, orange the documents and filing week. Three milestones: set-up signed off on 14 December, ready to file on 17 December, handover on 18 December. Filing on the 17th keeps the application ahead of the year-end slowdown in government offices. Never promise a certificate date.</p></aside>
+</section>
+
+<!-- 4 · week 1 -->
+<section class="slide plain" id="week1" data-steps="4" data-title="Week 1: the 5 Days* set-up">
+  <div class="sec-head">
+    <span class="kicker" data-in>week 1 · the 5 Days* set-up</span>
+    <h2 class="h-m" data-in style="--d:80ms">Five working days, <span class="hl">one working system.</span></h2>
+  </div>
+  <div class="kg-tabs" data-cas="drop" data-cd="200" data-cg="55" role="group" aria-label="Pick a day of week 1">
+    <button type="button" class="kg-tab" data-d="0"><b>Mon 7</b><small>Agreed design notes</small></button>
+    <span class="kg-chip-h">Tue 8 · holiday</span>
+    <button type="button" class="kg-tab" data-d="1"><b>Wed 9</b><small>A working Odoo database</small></button>
+    <button type="button" class="kg-tab" data-d="2"><b>Thu 10</b><small>Your data in Odoo</small></button>
+    <button type="button" class="kg-tab" data-d="3"><b>Fri 11</b><small>Sample books, reports and the Sun file</small></button>
+    <button type="button" class="kg-tab" data-d="4"><b>Mon 14</b><small>Signed tests: set-up done</small></button>
+  </div>
+  <div class="kg-panels" data-in style="--d:300ms">
+    <article class="kg-day" data-d="0" aria-label="Monday 7 December">
+      <header><span class="kg-dd">Mon 7 Dec</span><h3 class="kg-dt">Design workshop</h3></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>Kickoff with your finance lead and accountant</li><li>Map the chart of accounts from Sun Systems</li><li>Agree VAT codes, invoice series and numbering</li><li>Walk through one day's Symphony POS sales file</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Agreed design notes</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>Finance lead and accountant</li><li>Chart of accounts</li><li>Sample invoices (already prepared, thank you)</li></ul></section>
+      </div>
+    </article>
+    <article class="kg-day" data-d="1" aria-label="Wednesday 9 December">
+      <header><span class="kg-dd">Wed 9 Dec</span><h3 class="kg-dt">Odoo set-up</h3></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>Company and branch with the Philippine localisation</li><li>Users and access rights</li><li>Invoice layout with your registered details</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>A working Odoo database</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>User list</li><li>TIN, RDO, registered name and address</li></ul></section>
+      </div>
+    </article>
+    <article class="kg-day" data-d="2" aria-label="Thursday 10 December">
+      <header><span class="kg-dd">Thu 10 Dec</span><h3 class="kg-dt">Data and the POS file</h3></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>Import customers, vendors and products</li><li>Load opening balances</li><li>Daily Symphony POS sales file imported as invoices</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Your data in Odoo</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>Customer, vendor and product lists</li><li>Trial balance</li><li>One day's POS sales export</li></ul></section>
+      </div>
+    </article>
+    <article class="kg-day" data-d="3" aria-label="Friday 11 December">
+      <header><span class="kg-dd">Fri 11 Dec</span><h3 class="kg-dt">BIR books and reports</h3></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>Books of accounts: general journal, general ledger, sales, purchase, cash receipts, cash disbursements</li><li>SLSP, Form 2307 and the audit trail</li><li>Daily journal file for Sun Systems</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Sample books, reports and the Sun file</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>Your accountant reviews the samples</li></ul></section>
+      </div>
+    </article>
+    <article class="kg-day" data-d="4" aria-label="Monday 14 December">
+      <header><span class="kg-dd">Mon 14 Dec</span><h3 class="kg-dt">User tests and sign-off</h3><span class="kg-ms"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg>M1 Set-up signed off</span></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>Your key users run real days end to end, from POS sales to BIR books</li><li>We fix what they find</li><li>Sign-off</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Signed tests: set-up done</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>Two key users, half a day</li><li>Your project lead signs</li></ul></section>
+      </div>
+    </article>
+  </div>
+  <aside class="notes"><p>Walk the set-up week day by day (&rarr; or click a day). Each day ends with something the team can see. The right-hand block is what keeps the 5 Days* on track: if the chart of accounts, the POS file or the balances arrive late, the day moves. Tuesday 8 December is a holiday.</p></aside>
+</section>
+
+<!-- 5 · week 2 -->
+<section class="slide plain kg-w2" id="week2" data-steps="3" data-title="Week 2: documents and filing">
+  <div class="sec-head">
+    <span class="kicker" data-in>week 2 · documents and filing</span>
+    <h2 class="h-m" data-in style="--d:80ms">Four working days, <span class="hl">ready to file.</span></h2>
+  </div>
+  <div class="kg-tabs" data-cas="drop" data-cd="200" data-cg="55" role="group" aria-label="Pick a day of week 2">
+    <button type="button" class="kg-tab" data-d="0"><b>Tue 15</b><small>CAS document pack, draft</small></button>
+    <button type="button" class="kg-tab" data-d="1"><b>Wed 16</b><small>Trained users and a user guide</small></button>
+    <button type="button" class="kg-tab" data-d="2"><b>Thu 17</b><small>Application filed</small></button>
+    <button type="button" class="kg-tab" data-d="3"><b>Fri 18</b><small>Handover pack and next-wave plan</small></button>
+  </div>
+  <div class="kg-panels" data-in style="--d:300ms">
+    <article class="kg-day" data-d="0" aria-label="Tuesday 15 December">
+      <header><span class="kg-dd">Tue 15 Dec</span><h3 class="kg-dt">CAS document pack</h3></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>System description (C-1) from your live set-up</li><li>Sample invoices and sample books of accounts</li><li>Printed audit trail</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>CAS document pack, draft</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>Company details for the sworn statement</li><li>Your representative's IDs</li></ul></section>
+      </div>
+    </article>
+    <article class="kg-day" data-d="1" aria-label="Wednesday 16 December">
+      <header><span class="kg-dd">Wed 16 Dec</span><h3 class="kg-dt">Training and review</h3></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>Session 1: daily POS import and invoicing</li><li>Session 2: month-end books and reports</li><li>User guide</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Trained users and a user guide</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>Users attend both sessions</li><li>Your accountant reviews the pack</li></ul></section>
+      </div>
+    </article>
+    <article class="kg-day" data-d="2" aria-label="Thursday 17 December">
+      <header><span class="kg-dd">Thu 17 Dec</span><h3 class="kg-dt">File the CAS application</h3><span class="kg-ms"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg>M2 Ready to file</span></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>You file through ORUS, or at your RDO</li><li>We sit with your authorised filer</li><li>We keep the reference with you</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Application filed</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>Your authorised filer, with the signed documents</li></ul></section>
+      </div>
+    </article>
+    <article class="kg-day" data-d="3" aria-label="Friday 18 December">
+      <header><span class="kg-dd">Fri 18 Dec</span><h3 class="kg-dt">Handover and next wave</h3><span class="kg-ms"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg>M3 Handover</span></header>
+      <div class="kg-cols">
+        <section class="kg-do"><h4>What we do</h4><ul><li>Handover pack and a daily checklist</li><li>Follow-up plan until the Acknowledgement Certificate</li><li>Plan for your other entities and e-invoicing</li></ul></section>
+        <section class="kg-get"><h4>You get</h4><p><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><b>Handover pack and next-wave plan</b></p></section>
+        <section class="kg-need"><h4>We need from you</h4><ul><li>Your project lead signs the handover</li></ul></section>
+      </div>
+    </article>
+  </div>
+  <aside class="notes"><p>The second week turns the working system into an application. We prepare the pack from the live set-up, your accountant reviews it, and your authorised person files through ORUS or at the RDO on Thursday 17 December. TechNext prepares and sits with you; we do not file on your behalf. Friday is the handover and the plan for the next entities and e-invoicing.</p></aside>
+</section>
+
+<!-- 8 · milestones -->
+<section class="slide plain" id="milestones" data-steps="3" data-title="Four milestones, each signed off">
+  <div class="sec-head">
+    <span class="kicker" data-in>milestones</span>
+    <h2 class="h-m" data-in style="--d:80ms">Four milestones, <span class="hl">each signed off.</span></h2>
+  </div>
+  <ol class="kg-gates" data-cas="drop" data-cd="220" data-cg="70" role="group" aria-label="Milestones: click one to sign it">
+    <li><button type="button" class="kg-gate" data-g="0">
+      <span class="kg-g-top"><span class="kg-g-n">M0</span><b class="kg-g-d">Fri 4 Dec</b></span>
+      <b class="kg-g-t">Ready to start</b>
+      <span class="kg-g-l">Done when</span><span class="kg-g-x">Documents and data in; names confirmed</span>
+      <span class="kg-g-l">Deliverable</span><span class="kg-g-x">Complete start list</span>
+      <span class="kg-g-l">Signed by</span><span class="kg-g-x kg-g-by">Your project lead</span>
+      <svg class="kg-sig" viewBox="0 0 280 54" width="280" height="54" aria-hidden="true"><path class="kg-sig-p" pathLength="100" d="M6 38 C28 6 40 6 46 30 S62 46 78 22 S96 8 104 30 C112 48 128 14 146 26 S176 40 198 20 S236 10 274 30"/><line class="kg-sig-l" x1="4" y1="46" x2="276" y2="46"/></svg>
+    </button></li>
+    <li><button type="button" class="kg-gate" data-g="1">
+      <span class="kg-g-top"><span class="kg-g-n">M1</span><b class="kg-g-d">Mon 14 Dec</b></span>
+      <b class="kg-g-t">Set-up signed off</b>
+      <span class="kg-g-l">Done when</span><span class="kg-g-x">Key users pass real days, POS sales to BIR books</span>
+      <span class="kg-g-l">Deliverable</span><span class="kg-g-x">Odoo set up for BIR CAS requirements; signed test results</span>
+      <span class="kg-g-l">Signed by</span><span class="kg-g-x kg-g-by">Your project lead and TechNext</span>
+      <svg class="kg-sig" viewBox="0 0 280 54" width="280" height="54" aria-hidden="true"><path class="kg-sig-p" pathLength="100" d="M6 38 C28 6 40 6 46 30 S62 46 78 22 S96 8 104 30 C112 48 128 14 146 26 S176 40 198 20 S236 10 274 30"/><line class="kg-sig-l" x1="4" y1="46" x2="276" y2="46"/></svg>
+    </button></li>
+    <li><button type="button" class="kg-gate" data-g="2">
+      <span class="kg-g-top"><span class="kg-g-n">M2</span><b class="kg-g-d">Thu 17 Dec</b></span>
+      <b class="kg-g-t">Application filed</b>
+      <span class="kg-g-l">Done when</span><span class="kg-g-x">Pack reviewed by your accountant, signed and filed</span>
+      <span class="kg-g-l">Deliverable</span><span class="kg-g-x">CAS document pack; filing reference</span>
+      <span class="kg-g-l">Signed by</span><span class="kg-g-x kg-g-by">Your authorised filer</span>
+      <svg class="kg-sig" viewBox="0 0 280 54" width="280" height="54" aria-hidden="true"><path class="kg-sig-p" pathLength="100" d="M6 38 C28 6 40 6 46 30 S62 46 78 22 S96 8 104 30 C112 48 128 14 146 26 S176 40 198 20 S236 10 274 30"/><line class="kg-sig-l" x1="4" y1="46" x2="276" y2="46"/></svg>
+    </button></li>
+    <li><button type="button" class="kg-gate" data-g="3">
+      <span class="kg-g-top"><span class="kg-g-n">M3</span><b class="kg-g-d">Fri 18 Dec</b></span>
+      <b class="kg-g-t">Handover</b>
+      <span class="kg-g-l">Done when</span><span class="kg-g-x">Handover pack and next-wave plan accepted</span>
+      <span class="kg-g-l">Deliverable</span><span class="kg-g-x">Handover pack, daily checklist, follow-up plan</span>
+      <span class="kg-g-l">Signed by</span><span class="kg-g-x kg-g-by">Your project lead and TechNext</span>
+      <svg class="kg-sig" viewBox="0 0 280 54" width="280" height="54" aria-hidden="true"><path class="kg-sig-p" pathLength="100" d="M6 38 C28 6 40 6 46 30 S62 46 78 22 S96 8 104 30 C112 48 128 14 146 26 S176 40 198 20 S236 10 274 30"/><line class="kg-sig-l" x1="4" y1="46" x2="276" y2="46"/></svg>
+    </button></li>
+  </ol>
+  <aside class="notes"><p>Each milestone closes only when it is signed. M0 is yours: it is what lets the set-up start on Monday 7 December.</p></aside>
+</section>
+
+<!-- 9 · CAS document pack -->
+<section class="slide plain" id="pack" data-title="The CAS document pack and who signs it">
+  <div class="sec-head">
+    <span class="kicker" data-in>the CAS document pack</span>
+    <h2 class="h-m" data-in style="--d:80ms">What the BIR asks for, <span class="hl">and who signs it.</span></h2>
+  </div>
+  <div class="seg kg-fseg" data-in style="--d:160ms" role="group" aria-label="Filter the documents" data-i>
+    <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="we" aria-pressed="false">We prepare</button><button type="button" data-f="you" aria-pressed="false">You sign or provide</button>
+  </div>
+  <ol class="kg-docs" data-cas="up" data-cd="240" data-cg="50">
+    <li><div class="kg-di" data-r="we you"><span class="kg-dn">1</span><span class="kg-dx">Sworn statement (Annex C or E)</span><span class="kg-chips"><i class="kg-c kg-c--we">We draft</i><i class="kg-c kg-c--you">You sign</i></span></div></li>
+    <li><div class="kg-di" data-r="we"><span class="kg-dn">2</span><span class="kg-dx">System description (C-1)</span><span class="kg-chips"><i class="kg-c kg-c--we">We prepare</i></span></div></li>
+    <li><div class="kg-di" data-r="we"><span class="kg-dn">3</span><span class="kg-dx">Sample invoices</span><span class="kg-chips"><i class="kg-c kg-c--we">We prepare</i></span></div></li>
+    <li><div class="kg-di" data-r="we"><span class="kg-dn">4</span><span class="kg-dx">Sample books of accounts</span><span class="kg-chips"><i class="kg-c kg-c--we">We prepare</i></span></div></li>
+    <li><div class="kg-di" data-r="we"><span class="kg-dn">5</span><span class="kg-dx">Printed audit trail</span><span class="kg-chips"><i class="kg-c kg-c--we">We prepare</i></span></div></li>
+    <li><div class="kg-di" data-r="you"><span class="kg-dn">6</span><span class="kg-dx">Signed Annex B</span><span class="kg-chips"><i class="kg-c kg-c--you">You sign</i></span></div></li>
+    <li><div class="kg-di" data-r="we"><span class="kg-dn">7</span><span class="kg-dx">Licence holder's certification, where it applies</span><span class="kg-chips"><i class="kg-c kg-c--we">We help you get it</i></span></div></li>
+    <li><div class="kg-di" data-r="you"><span class="kg-dn">8</span><span class="kg-dx">Your representative's IDs, where they apply</span><span class="kg-chips"><i class="kg-c kg-c--you">You provide</i></span></div></li>
+  </ol>
+  <p class="kg-src" data-in style="--d:320ms">Source: BIR Citizen's Charter 2026. You file the application through ORUS or at your RDO.</p>
+  <aside class="notes"><p>This is the official list the BIR asks for with a CAS application. Most of the pack we prepare from the live set-up; the sworn statement and Annex B carry your signature, and the IDs are your representative's. A flowchart or a hardware list is not on the list.</p></aside>
+</section>
+
+<!-- 10 · RACI -->
+<section class="slide plain" id="raci" data-title="RACI: who does what">
+  <div class="sec-head">
+    <span class="kicker" data-in>RACI</span>
+    <h2 class="h-m" data-in style="--d:80ms">One Accountable <span class="hl">for every activity.</span></h2>
+  </div>
+  <div class="kg-raci" data-in style="--d:200ms" role="table" aria-label="RACI matrix"></div>
+  <div class="kg-raci-f" data-in style="--d:300ms" role="group" aria-label="Highlight a letter">
+    <button type="button" data-f="R" aria-pressed="false"><i>R</i>Responsible<small>does the work</small></button>
+    <button type="button" data-f="A" aria-pressed="false"><i>A</i>Accountable<small>owns it, signs off</small></button>
+    <button type="button" data-f="C" aria-pressed="false"><i>C</i>Consulted<small>gives input</small></button>
+    <button type="button" data-f="I" aria-pressed="false"><i>I</i>Informed<small>kept up to date</small></button>
+  </div>
+  <aside class="notes"><p>One A per row. You file and you sign; we prepare, set up and sit with you. Confirm the names on the team slide and they appear here.</p></aside>
+</section>
+
+<!-- 11 · risks -->
+<section class="slide plain" id="risks" data-title="Risks and what we do">
+  <div class="sec-head">
+    <span class="kicker" data-in>risks</span>
+    <h2 class="h-m" data-in style="--d:80ms">What could slip, <span class="hl">and what we do.</span></h2>
+  </div>
+  <ol class="kg-rk" data-cas="left" data-cd="200" data-cg="55" role="group" aria-label="Risks: click one to see what we do">
+    <li><button type="button" class="kg-rkb" data-r="0" aria-pressed="false"><span class="kg-rkn">1</span><span class="kg-rkt"><b>Documents or data arrive after 4 Dec</b><span>We send the list today and check it with you on Thursday 3 December; any late item moves its day, not the plan.</span></span><i class="kg-rko" hidden>Your project lead · Jeric</i></button></li>
+    <li><button type="button" class="kg-rkb" data-r="1" aria-pressed="false"><span class="kg-rkn">2</span><span class="kg-rkt"><b>Key users not free on 14 Dec</b><span>Book the half day today; tests can run on Monday 14 or Tuesday 15 morning.</span></span><i class="kg-rko" hidden>Your project lead</i></button></li>
+    <li><button type="button" class="kg-rkb" data-r="2" aria-pressed="false"><span class="kg-rkn">3</span><span class="kg-rkt"><b>POS export differs from the sample</b><span>We test the file on day 1 and adapt the import on day 3.</span></span><i class="kg-rko" hidden>TechNext</i></button></li>
+    <li><button type="button" class="kg-rkb" data-r="3" aria-pressed="false"><span class="kg-rkn">4</span><span class="kg-rkt"><b>Signatories not ready on filing day</b><span>Name the authorised filer and representative by 4 December; draft pack on 15 December, review on 16 December.</span></span><i class="kg-rko" hidden>Your project lead</i></button></li>
+    <li><button type="button" class="kg-rkb" data-r="4" aria-pressed="false"><span class="kg-rkn">5</span><span class="kg-rkt"><b>Year-end slowdown in government offices</b><span>File on 17 December, ahead of the holidays; follow-up plan at handover.</span></span><i class="kg-rko" hidden>Your authorised filer · Neil</i></button></li>
+    <li><button type="button" class="kg-rkb" data-r="5" aria-pressed="false"><span class="kg-rkn">6</span><span class="kg-rkt"><b>Holiday on Tuesday 8 December</b><span>Already in the plan: no sessions that day.</span></span><i class="kg-rko" hidden>TechNext</i></button></li>
+  </ol>
+  <div class="kg-rp" data-in style="--d:320ms" aria-live="off">
+    <span class="kg-rp-k">Risk</span>
+    <b class="kg-rp-t"></b>
+    <span class="kg-rp-k">What we do</span>
+    <p class="kg-rp-a"></p>
+    <span class="kg-rp-k">Owner</span>
+    <span class="kg-rp-o"></span>
+  </div>
+  <aside class="notes"><p>Every risk here has an action and an owner. The biggest one is the first: the 4 December list.</p></aside>
+</section>
+
+<!-- 12 · readiness -->
+<section class="slide plain" id="ready" data-title="Ready on our side">
+  <div class="sec-head">
+    <span class="kicker" data-in>readiness</span>
+    <h2 class="h-m" data-in style="--d:80ms">Ready on our side, <span class="hl">from day one.</span></h2>
+  </div>
+  <ol class="kg-rdy" data-cas="up" data-cd="200" data-cg="50">
+    <li class="kg-rdi"><span class="kg-rdc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Project plan and schedule</b><small>This deck: activities, milestones, RACI and risks</small></div></li>
+    <li class="kg-rdi"><span class="kg-rdc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Team named</b><small>Neil Matan and Jeric Bulayungan; consultant to confirm</small></div></li>
+    <li class="kg-rdi"><span class="kg-rdc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>BIR CAS set-up checklist</b><small>Localisation, books, SLSP, Form 2307, audit trail</small></div></li>
+    <li class="kg-rdi"><span class="kg-rdc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>CAS document pack templates</b><small>System description, samples and audit trail</small></div></li>
+    <li class="kg-rdi"><span class="kg-rdc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>User test scripts</b><small>Real days, from POS sales to BIR books</small></div></li>
+    <li class="kg-rdi"><span class="kg-rdc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Training outline and user guide template</b><small>Two sessions, ready to fill with your set-up</small></div></li>
+  </ol>
+  <div class="kg-meter" data-in style="--d:300ms">
+    <div class="kg-meter-t"><b><span class="kg-meter-n">6</span> of 6 ready on our side</b><i><u></u></i></div>
+    <button type="button" class="btn btn-line kg-wait" data-goid="needs"><span>Waiting on you: 8 items by Friday 4 December</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+  </div>
+  <aside class="notes"><p>This is the point of the deck: the plan is not a promise to start planning. The schedule, the checklists, the templates and the team are ready; what starts the clock on Monday 7 December is the list on the next slide.</p></aside>
+</section>
+
+<!-- 13 · what we need -->
+<section class="slide plain" id="needs" data-title="What we need by Friday 4 December">
+  <div class="sec-head">
+    <span class="kicker" data-in>before 7 December</span>
+    <h2 class="h-m" data-in style="--d:80ms">What we need from you <span class="hl">by Friday 4 December.</span></h2>
+  </div>
+  <ol class="kg-nl" data-cas="up" data-cd="220" data-cg="45">
+    <li><button type="button" data-n="0" aria-pressed="false"><span class="kg-nn">1</span><span class="kg-nt">Confirm the first entity (we suggest KKC, Cebu City)</span><span class="kg-ns"></span></button></li>
+    <li><button type="button" data-n="1" aria-pressed="false"><span class="kg-nn">2</span><span class="kg-nt">Name your project lead and two key users</span><span class="kg-ns"></span></button></li>
+    <li><button type="button" data-n="2" aria-pressed="false"><span class="kg-nn">3</span><span class="kg-nt">Name your accountant and authorised filer</span><span class="kg-ns"></span></button></li>
+    <li><button type="button" data-n="3" aria-pressed="false"><span class="kg-nn">4</span><span class="kg-nt">TIN, RDO and registered address of the entity</span><span class="kg-ns"></span></button></li>
+    <li><button type="button" data-n="4" aria-pressed="false"><span class="kg-nn">5</span><span class="kg-nt">Sun Systems chart of accounts</span><span class="kg-ns"></span></button></li>
+    <li><button type="button" data-n="5" aria-pressed="false"><span class="kg-nn">6</span><span class="kg-nt">Opening balances (trial balance)</span><span class="kg-ns"></span></button></li>
+    <li><button type="button" data-n="6" aria-pressed="false"><span class="kg-nn">7</span><span class="kg-nt">One day's Symphony POS sales export</span><span class="kg-ns"></span></button></li>
+    <li><button type="button" data-n="7" aria-pressed="false"><span class="kg-nn">8</span><span class="kg-nt">Customer, vendor and product lists</span><span class="kg-ns"></span></button></li>
+  </ol>
+  <div class="kg-cbar" data-in style="--d:320ms">
+    <span class="kg-cnt"><b>0</b> of 8 sent</span>
+    <button type="button" class="btn btn-line kg-copy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span role="status" aria-live="polite">Copy the list</span></button>
+  </div>
+  <p class="kg-line" data-in style="--d:380ms">Your sample invoices are already prepared, thank you: we use them on day 1.</p>
+  <aside class="notes"><p>This list is what makes a Monday 7 December start real. Points 1 to 3 can be decided in this meeting; 4 to 8 are files. By Friday 4 December gives us the weekend to prepare the design workshop. Tick them as they arrive.</p></aside>
+</section>
+
+<!-- 14 · who's on it -->
+<section class="slide plain" id="team" data-title="Who's on it">
+  <div class="sec-head">
+    <span class="kicker" data-in>who's on it</span>
+    <h2 class="h-m" data-in style="--d:80ms">Two teams, <span class="hl">one plan.</span></h2>
+  </div>
+  <div class="kg-tm kg-tm--tn">
+    <h3 class="kg-tm-h" data-in style="--d:160ms"><img src="assets/img/logo-horizontal.png" alt="TechNext" width="150" height="30"></h3>
+    <ul data-cas="up" data-cd="240" data-cg="60">
+      <li><img class="kg-ph" src="assets/img/team/astroneil-matan.jpg?v=108" alt="" width="84" height="84"><div><b>Neil Matan</b><small>BIR Compliance Expert · design, set-up and the CAS pack</small></div></li>
+      <li><img class="kg-ph" src="assets/img/team/jeric-bulayungan.jpg?v=108" alt="" width="84" height="84"><div><b>Jeric Bulayungan</b><small>Business Development · your commercial contact</small></div></li>
+      <li class="kg-open"><span class="kg-av kg-av--open">TN</span><div><b>TechNext consultant</b><small>Set-up, data and training · to confirm</small></div></li>
+    </ul>
+  </div>
+  <div class="kg-tm kg-tm--kg">
+    <h3 class="kg-tm-h" data-in style="--d:220ms"><img src="assets/img/clients/koko-sm.png?v=108" alt="Koko Global Hospitality" width="72" height="44"></h3>
+    <ul class="kg-kg" data-cas="right" data-cd="320" data-cg="60">
+      <li class="kg-wide"><span class="kg-av kg-av--kg">UR</span><div><b>Ummika Rathlertkarn</b><small>Your contact for this plan</small></div></li>
+      <li class="kg-fld" data-i><label for="kgN0"><b>Project lead</b></label><input id="kgN0" type="text" data-n="lead" placeholder="To be named today" autocomplete="off" spellcheck="false" maxlength="40"></li>
+      <li class="kg-fld" data-i><label for="kgN1"><b>Key users</b></label><input id="kgN1" type="text" data-n="users" placeholder="To be named today" autocomplete="off" spellcheck="false" maxlength="40"></li>
+      <li class="kg-fld" data-i><label for="kgN2"><b>Accountant</b></label><input id="kgN2" type="text" data-n="acct" placeholder="To be named today" autocomplete="off" spellcheck="false" maxlength="40"></li>
+      <li class="kg-fld" data-i><label for="kgN3"><b>Authorised filer</b></label><input id="kgN3" type="text" data-n="filer" placeholder="To be named today" autocomplete="off" spellcheck="false" maxlength="40"></li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Type Koko's names into the dashed fields as they are agreed: they carry through to the agree-today list. The two that matter most for the dates: the project lead, who signs on 14 and 18 December, and the authorised filer, who files on 17 December.</p></aside>
+</section>
+
+<!-- 15 · agree today -->
+<section class="slide plain" id="agree" data-title="Five points to agree today">
+  <div class="sec-head">
+    <span class="kicker" data-in>before we close</span>
+    <h2 class="h-m" data-in style="--d:80ms">Five points <span class="hl">to agree today.</span></h2>
+  </div>
+  <ol class="kg-q" data-cas="up" data-cd="220" data-cg="50">
+    <li><button type="button" data-q="entity"><span class="kg-qn">1</span><span class="kg-qt">Approve the project plan and the Monday 7 December start<em data-v="entity"></em></span><span class="kg-qs"></span></button></li>
+    <li><button type="button" data-q="names"><span class="kg-qn">2</span><span class="kg-qt">Name the project lead, key users, accountant and authorised filer<em data-v="names"></em></span><span class="kg-qs"></span></button></li>
+    <li><button type="button" data-q="docs"><span class="kg-qn">3</span><span class="kg-qt">Documents and data to TechNext by Friday 4 December<em data-v="docs"></em></span><span class="kg-qs"></span></button></li>
+    <li><button type="button" data-q="prop"><span class="kg-qn">4</span><span class="kg-qt">TechNext sends the proposal for your review<em data-v="prop"></em></span><span class="kg-qs"></span></button></li>
+    <li><button type="button" data-q="ws"><span class="kg-qn">5</span><span class="kg-qt">Book the design workshop for Monday 7 December<em data-v="ws"></em></span><span class="kg-qs"></span></button></li>
+  </ol>
+  <div class="kg-cbar kg-cbar--q" data-in style="--d:320ms">
+    <span class="kg-cnt"><b data-c="a">0</b> agreed · <b data-c="f">0</b> follow up</span>
+    <button type="button" class="btn btn-line kg-copy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span role="status" aria-live="polite">Copy for the minutes</span></button>
+  </div>
+  <ol class="kg-rail" data-in style="--d:400ms" aria-label="Key dates">
+    <li><b>4 Dec</b><span>documents in</span></li>
+    <li><b>14 Dec</b><span>set-up signed off</span></li>
+    <li><b>17 Dec</b><span>ready to file</span></li>
+    <li class="kg-rail-dead"><b>31 Dec</b><span>BIR EIS (E-Invoicing) Deadline</span></li>
+  </ol>
+  <aside class="notes"><p>Mark as you go. Copy for the minutes puts the names and the open points on the clipboard for the follow-up email.</p></aside>
+</section>
+
+<!-- 16 · close -->
+<section class="slide dark" id="close" data-title="Thank you" data-chrome="foot">
+  <div class="kg-cl-copy">
+    <div class="kg-cl-lock" data-in><img class="kg-cl-koko" src="assets/img/clients/koko.png?v=108" alt="Koko Global Hospitality" width="98" height="60"><i aria-hidden="true">&times;</i><img class="cv-logo cv-logo--sm" src="assets/img/logo-horizontal-white.png" alt="TechNext" width="170" height="34"></div>
+    <span class="kicker" data-in style="--d:80ms">thank you</span>
+    <h2 class="h-xl kg-cl-h" data-in style="--d:140ms">Let's start on <span class="hl">Monday 7 December.</span></h2>
+    <p class="lead" data-in style="--d:260ms">We advise first, then deliver the whole solution.</p>
+  </div>
+  <ul class="kg-cl-people" data-cas="right" data-cd="340" data-cg="80">
+    <li><img class="kg-ph" src="assets/img/team/astroneil-matan.jpg?v=108" alt="" width="64" height="64"><div><b>Neil Matan</b><small>BIR Compliance Expert</small></div></li>
+    <li><img class="kg-ph" src="assets/img/team/jeric-bulayungan.jpg?v=108" alt="" width="64" height="64"><div><b>Jeric Bulayungan</b><small>Business Development</small></div></li>
+  </ul>
+  <div class="ct-links kg-cl-links" data-in style="--d:420ms">
+    <a href="mailto:sales@technext.asia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>sales@technext.asia</a>
+    <a href="https://wa.me/6588396998" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp +65 8839 6998</a>
+    <a href="https://technext.asia/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>technext.asia</a>
+  </div>
+  <div class="ct-qr kg-cl-qr" data-in data-fx="scale" style="--d:300ms">
+    <div class="ct-qr-card">
+      <svg aria-hidden="true" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="qr"><path class="qr-p" stroke="#1f1f3d" d="M0 0.5h7m1 0h1m1 0h2m1 0h2m3 0h3m1 0h7m-29 1h1m5 0h1m1 0h3m3 0h1m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m3 0h3m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h3m3 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m2 0h1m1 0h3m-20 1h1m1 0h2m1 0h3m1 0h1m1 0h2m3 0h3m3 0h1m2 0h1m1 0h2m-28 1h2m4 0h1m2 0h2m1 0h2m1 0h9m3 0h1m-28 1h1m4 0h5m3 0h1m2 0h2m2 0h3m2 0h2m-28 1h5m7 0h5m1 0h1m1 0h1m3 0h1m3 0h1m-29 1h2m4 0h1m1 0h2m1 0h1m3 0h5m5 0h2m-25 1h1m1 0h1m2 0h6m1 0h2m3 0h1m2 0h1m3 0h3m-27 1h1m2 0h2m1 0h4m1 0h1m2 0h4m1 0h4m1 0h3m-29 1h1m1 0h1m4 0h1m1 0h4m2 0h1m4 0h1m3 0h1m2 0h1m-28 1h2m1 0h2m1 0h4m2 0h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m-27 1h5m3 0h2m1 0h1m2 0h2m3 0h2m1 0h1m1 0h3m-28 1h1m1 0h2m2 0h4m1 0h1m1 0h6m1 0h5m1 0h1m-24 1h3m2 0h2m1 0h5m1 0h1m1 0h1m6 0h1m-26 1h2m2 0h2m2 0h1m1 0h4m1 0h3m1 0h7m-19 1h2m2 0h1m3 0h3m1 0h1m3 0h5m-29 1h7m1 0h3m3 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m1 0h5m2 0h1m1 0h1m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h3m5 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m3 0h2m1 0h2m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h1m6 0h1m3 0h2m1 0h1m-28 1h7m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m4 0h1m1 0h1"/></svg>
+      <b>Book a call with an adviser</b>
+    </div>
+  </div>
+  <ol class="kg-mini" data-cas="up" data-cd="560" data-cg="35" aria-label="The two weeks, 7 to 18 December">
+    <li class="kg-set"><span>Mon</span><b>7 Dec</b></li>
+    <li class="kg-hol"><span>Tue</span><b>8 Dec</b></li>
+    <li class="kg-set"><span>Wed</span><b>9 Dec</b></li>
+    <li class="kg-set"><span>Thu</span><b>10 Dec</b></li>
+    <li class="kg-set"><span>Fri</span><b>11 Dec</b></li>
+    <li class="kg-set"><span>Mon</span><b>14 Dec</b><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg></li>
+    <li class="kg-doc"><span>Tue</span><b>15 Dec</b></li>
+    <li class="kg-doc"><span>Wed</span><b>16 Dec</b></li>
+    <li class="kg-doc"><span>Thu</span><b>17 Dec</b><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg></li>
+    <li class="kg-doc"><span>Fri</span><b>18 Dec</b><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg></li>
+  </ol>
+  <p class="kg-disc" data-in style="--d:640ms">TechNext is an Odoo Ready Partner. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. This plan is not tax advice: confirm what applies to you with your accountant or RDO.</p>
+  <aside class="notes"><p>Close on the next step: the 7 December start. Leave the disclaimer on screen while taking questions.</p></aside>
+</section>
+
+</div></main>
+<script src="assets/deck.js?v=108"></script>
+<script src="assets/motion.js?v=108"></script>
+<script src="assets/koko-bir-cas-plan.js?v=108"></script>
+</body>
+</html>
