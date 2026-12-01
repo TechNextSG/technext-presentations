@@ -90,7 +90,7 @@
     void b.offsetWidth; b.classList.remove('kg-reset');
   }
   function bpLabel(s, on) {
-    $('.c-go', s).setAttribute('aria-label', on ? 'Client go: approved to start Monday 7 December. Press to sign again' : 'Client go: awaiting your go. Press to approve the start');
+    var g = $('.c-go', s); if (g && g.tagName === 'BUTTON') g.setAttribute('aria-label', on ? 'Client go: approved to start Monday 7 December. Press to sign again' : 'Client go: awaiting your go. Press to approve the start');
   }
   function bpUnsign(s) { bpEl(s).classList.remove('is-signed'); bpPen(s, BPX1, BPDIM, false); bpLabel(s, false); }
   function bpSign(ctx, s) {
@@ -128,11 +128,6 @@
     init: function (s) {
       $$('.kg-bp-col', s).forEach(function (c) {
         c.addEventListener('click', function (e) { e.stopPropagation(); c.blur(); Deck.goId(c.getAttribute('data-go'), +c.getAttribute('data-at') || 0); });
-      });
-      $('.c-go', s).addEventListener('click', function (e) {
-        e.stopPropagation(); e.preventDefault();
-        if (Deck.slides[Deck.index] !== s) return;
-        if (Deck.step === 0) Deck.go(Deck.index, 1); else if (bpCtx) bpSign(bpCtx, s);
       });
       bpDone(s);
     },

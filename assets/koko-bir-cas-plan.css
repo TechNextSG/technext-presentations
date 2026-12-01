@@ -672,3 +672,7 @@ button:focus-visible,.kg-fld input:focus-visible{outline:3px solid var(--kg-blue
 @media print{.kg-bp *{transition:none!important}.kg-bp-pen{display:none}}
 @media (prefers-reduced-motion:reduce){.kg-bp *{transition-duration:.01s!important;transition-delay:0s!important}.kg-bp-pen{display:none}.kg-bp-dh,.kg-bp-da,.kg-bp-mc,.kg-bp-ml{transform:none!important}}
 .kg-bp.kg-reset *{transition:none!important}
+
+/* simplified cover (owner 1 Dec: "simplified. not do heavy design"): no pen, no signing, calm title card */
+#cover .kg-bp-pen{display:none}
+#cover .c-go{cursor:default}
