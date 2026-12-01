@@ -119,8 +119,8 @@
     { t: 'Mobilise: documents and data in', a: 1, b: 3, k: 'now', st: 'This week', det: '2 to 4 Dec', ms: [{ e: 3, l: 'M0 Ready to start · 4 Dec' }] },
     { t: '5 Days* BIR CAS Set-Up', a: 6, b: 13, k: 'set', st: 'Planned', det: '7 to 14 Dec', ms: [{ e: 13, l: 'M1 · 14 Dec' }] },
     { t: 'Documents and filing', a: 14, b: 17, k: 'doc', st: 'Planned', det: '15 to 18 Dec', ms: [{ e: 16, l: 'M2 · 17 Dec', left: 1 }, { e: 17, l: 'M3 · 18 Dec' }] },
-    { t: 'BIR review of your application', a: 18, off: 4, w: 110, k: 'dash', st: "BIR's timing", det: "from 18 Dec; the BIR sets its own review time" },
-    { t: 'Books live on Odoo after the Acknowledgement Certificate', a: 18, off: 128, w: 90, k: 'dash', st: "BIR's timing", det: 'after the Acknowledgement Certificate' },
+    { t: 'BIR review of your application', a: 18, off: 4, w: 560, k: 'dash', st: "BIR's timing", det: "from 18 Dec; the BIR sets its own review time" },
+    { t: 'Books live on Odoo after the Acknowledgement Certificate', a: 18, off: 4, w: 560, k: 'dash', st: "BIR's timing", det: 'once the BIR issues the Acknowledgement Certificate; no date implied' },
     { t: 'Wave 2: your other entities', a: 31, b: 61, k: 'dash', st: 'To agree', det: 'January, dates to agree' },
     { t: 'Permit to Issue E-Invoice application', a: 31, b: 61, k: 'dash', st: 'To agree', det: 'January, dates to agree' }
   ];
@@ -142,7 +142,7 @@
   (function pjBuild() {
     var s = document.getElementById('projection'); if (!s) return;
     var pj = $('.kg-pj', s), head = $('.kg-pj-head', s), rows = $('.kg-pj-rows', s), plot = $('.kg-pj-plot', s);
-    var ticks = [[0, '1 Dec'], [6, '7 Dec'], [13, '14 Dec'], [20, '21 Dec'], [27, '28 Dec'], [34, '4 Jan'], [41, '11 Jan'], [48, '18 Jan'], [55, '25 Jan']];
+    var ticks = [[0, ''], [6, '7 Dec'], [13, '14 Dec'], [20, '21 Dec'], [27, '28 Dec'], [34, '4 Jan'], [41, '11 Jan'], [48, '18 Jan'], [55, '25 Jan']];
     ticks.forEach(function (t, i) {
       var h = el("div", "kg-pjh", '<b>' + t[1] + '</b>'); h.style.left = (px(t[0])) + 'px'; h.style.width = (px((ticks[i + 1] || [62])[0]) - px(t[0])) + 'px'; head.appendChild(h);
     });
