@@ -71,78 +71,29 @@
     i.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'Escape') i.blur(); });
   });
 
-  /* ---------- 1 · cover: the blueprint sheet. A plotter pen draws the plan; step 1 = the pen signs the approval ---------- */
-  var BPX0 = 200, BPX1 = 1490, BPDIM = 352;
-  function bpEl(s) { return $('#kgBp', s); }
-  function bpPen(s, x, y, on) {
-    var pen = $('.kg-bp-pen', s);
-    pen.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-    pen.style.opacity = on ? '1' : '0';
+  /* ---------- 1 · cover: the plan as a hotel floor plan (walls draw room by room; each room opens its day) ---------- */
+  function fpEl(s) { return $('#kgFp', s); }
+  function fpDone(s) { fpEl(s).classList.add('fp-1', 'fp-2', 'fp-3'); }
+  function fpReset(s) {
+    var b = fpEl(s);
+    b.classList.add('kg-reset'); b.classList.remove('fp-1', 'fp-2', 'fp-3'); void b.offsetWidth; b.classList.remove('kg-reset');
   }
-  function bpDone(s) {
-    var b = bpEl(s);
-    b.classList.add('bp-1', 'bp-2', 'bp-3', 'bp-4'); b.style.setProperty('--pp', 1); bpPen(s, BPX1, BPDIM, false);
-  }
-  function bpReset(s) {
-    var b = bpEl(s);
-    b.classList.add('kg-reset');
-    b.classList.remove('bp-1', 'bp-2', 'bp-3', 'bp-4', 'is-signed'); b.style.setProperty('--pp', 0); bpPen(s, BPX0, BPDIM, false);
-    void b.offsetWidth; b.classList.remove('kg-reset');
-  }
-  function bpLabel(s, on) {
-    var g = $('.c-go', s); if (g && g.tagName === 'BUTTON') g.setAttribute('aria-label', on ? 'Client go: approved to start Monday 7 December. Press to sign again' : 'Client go: awaiting your go. Press to approve the start');
-  }
-  function bpUnsign(s) { bpEl(s).classList.remove('is-signed'); bpPen(s, BPX1, BPDIM, false); bpLabel(s, false); }
-  function bpSign(ctx, s) {
-    var b = bpEl(s);
-    b.classList.remove('is-signed');
-    if (Deck.reduce || Deck.tv) { b.classList.add('is-signed'); bpLabel(s, true); return; }
-    var sl = Deck.lbox($('.kg-bp-sl', s), s), ink = Deck.lbox($('.kg-bp-ink', s), s);
-    var y = sl.y - 8, x0 = ink.x, x1 = ink.x + ink.w;
-    var fx = BPX1, fy = BPDIM;
-    bpPen(s, fx, fy, true);
-    var tok = {}; s._bpTok = tok;
-    ctx.tween(500, function (p) { if (s._bpTok !== tok) return; bpPen(s, fx + (x0 - fx) * p, fy + (y - fy) * p, true); }, 'softLand').then(function () {
-      if (s._bpTok !== tok) return;
-      b.classList.add('is-signed');
-      ctx.tween(600, function (p) { if (s._bpTok !== tok) return; bpPen(s, x0 + (x1 - x0) * p, y - 6 * Math.sin(p * 9), true); }, 'lin').then(function () {
-        if (s._bpTok !== tok) return;
-        bpPen(s, x1, y, false); bpLabel(s, true);
-      });
-    });
-  }
-  function bpArrive(ctx, s) {
-    var b = bpEl(s);
-    bpReset(s);
-    if (Deck.reduce) { bpDone(s); return; }
-    ctx.after(40, function () { b.classList.add('bp-1'); });
-    ctx.after(350, function () {
-      b.classList.add('bp-2'); bpPen(s, BPX0, BPDIM, true);
-      ctx.tween(800, function (p) { b.style.setProperty('--pp', p.toFixed(4)); bpPen(s, BPX0 + (BPX1 - BPX0) * p, BPDIM, true); }, 'io').then(function () { bpPen(s, BPX1, BPDIM, false); });
-    });
-    ctx.after(700, function () { b.classList.add('bp-4'); });
-    ctx.after(900, function () { b.classList.add('bp-3'); });
-  }
-  var bpCtx = null;
   Deck.on('cover', {
     init: function (s) {
-      $$('.kg-bp-col', s).forEach(function (c) {
+      $$('.kg-fp-rm[data-go]', s).forEach(function (c) {
         c.addEventListener('click', function (e) { e.stopPropagation(); c.blur(); Deck.goId(c.getAttribute('data-go'), +c.getAttribute('data-at') || 0); });
       });
-      bpDone(s);
+      fpDone(s);
     },
     enter: function (ctx, s) {
-      bpCtx = ctx; s._bpTok = null;
-      if (Deck.step > 0) { bpDone(s); bpEl(s).classList.add('is-signed'); bpLabel(s, true); } else bpArrive(ctx, s);
+      var b = fpEl(s);
+      fpReset(s);
+      if (Deck.reduce) { fpDone(s); return; }
+      ctx.after(40, function () { b.classList.add('fp-1'); });
+      ctx.after(800, function () { b.classList.add('fp-2'); });
+      ctx.after(950, function () { b.classList.add('fp-3'); });
     },
-    step: function (n, ctx, s, first) {
-      bpCtx = ctx;
-      if (n === 0) { s._bpTok = null; bpUnsign(s); }
-      else if (first) { bpDone(s); bpEl(s).classList.add('is-signed'); bpLabel(s, true); }
-      else bpSign(ctx, s);
-    },
-    leave: function (s) { bpCtx = null; s._bpTok = null; },
-    settle: function (s) { s._bpTok = null; bpDone(s); bpUnsign(s); }
+    settle: function (s) { fpDone(s); }
   });
 
   /* ---------- 2 · what we heard: today vs with the plan ---------- */
