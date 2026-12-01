@@ -23,20 +23,33 @@
     $$('.hl', h).forEach(function (hl) { hl.style.setProperty('--hd', Math.round(d * .85 + n * g + 180) + 'ms'); });
   });
 
+  /* ---------- arrival stagger: cleared after the entrance so filters and hovers answer at once ---------- */
+  var _on = Deck.on;
+  Deck.on = function (id, h) {
+    var e = h.enter, st = h.settle;
+    h.enter = function (ctx, s) { s.classList.remove('kg-arrived'); ctx.after(1800, function () { s.classList.add('kg-arrived'); }); if (e) return e.call(this, ctx, s); };
+    h.settle = function (s) { s.classList.add('kg-arrived'); if (st) return st.call(this, s); };
+    return _on.call(Deck, id, h);
+  };
+
   /* ---------- storage helpers (sessionStorage, always try/catch) ---------- */
   function ld(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function sv(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   /* ---------- copy to clipboard: never says "Copied" on failure ---------- */
-  function copyText(text, lab, label, ctx) {
-    var say = function (w) { lab.textContent = w; if (ctx) ctx.after(1600, function () { lab.textContent = label; }); };
+  function copyText(text, btn, label) {
+    var lab = $('.kg-copy-l', btn), st = btn.parentNode.querySelector('.kg-copy-s'), prev = document.activeElement;
+    lab.textContent = label; st.textContent = '';
+    var say = function (w) { lab.textContent = w; st.textContent = w; };
     var fallback = function () {
       var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
       document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove();
+      if (prev && prev.focus) prev.focus();
       say(ok ? 'Copied' : 'Copy failed');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { say('Copied'); }, fallback); else fallback();
   }
+  function copyReset(s, label) { var l = $('.kg-copy-l', s), t = $('.kg-copy-s', s); if (l) l.textContent = label; if (t) t.textContent = ''; }
 
   /* ---------- names typed live (team), shared with the agree-today list ---------- */
   var NKEY = 'kg-names';
@@ -50,7 +63,7 @@
     });
     var parts = [['lead', 'Project lead'], ['users', 'Key users'], ['acct', 'Accountant'], ['filer', 'Authorised filer']]
       .filter(function (x) { return m[x[0]]; }).map(function (x) { return x[1] + ': ' + m[x[0]]; });
-    $$('.kg-qt em[data-v=names]').forEach(function (e) { e.textContent = parts.join(' · '); });
+    $$('.kg-qt em[data-v=names]').forEach(function (e) { e.textContent = parts.join(' · '); e.title = parts.join(' · '); });
     if (typeof raciHead === 'function') raciHead();
   }
   $$('input[data-n]').forEach(function (i) {
@@ -71,7 +84,7 @@
       var st = $('.kg-strip', s);
       st.classList.add('kg-reset'); stripPen(s, false); void st.offsetWidth; st.classList.remove('kg-reset');
       if (Deck.reduce) { stripPen(s, true); return; }
-      ctx.after(1250, function () { stripPen(s, true); });
+      ctx.after(700, function () { stripPen(s, true); });
     },
     settle: function (s) { stripPen(s, true); }
   });
@@ -119,10 +132,8 @@
     { t: 'Mobilise: documents and data in', a: 1, b: 3, k: 'now', st: 'This week', det: '2 to 4 Dec', ms: [{ e: 3, l: 'M0 Ready to start · 4 Dec' }] },
     { t: '5 Days* BIR CAS Set-Up', a: 6, b: 13, k: 'set', st: 'Planned', det: '7 to 14 Dec', ms: [{ e: 13, l: 'M1 · 14 Dec' }] },
     { t: 'Documents and filing', a: 14, b: 17, k: 'doc', st: 'Planned', det: '15 to 18 Dec', ms: [{ e: 16, l: 'M2 · 17 Dec', left: 1 }, { e: 17, l: 'M3 · 18 Dec' }] },
-    { t: 'BIR review of your application', a: 18, off: 4, w: 560, k: 'dash', st: "BIR's timing", det: "from 18 Dec; the BIR sets its own review time" },
-    { t: 'Books live on Odoo after the Acknowledgement Certificate', a: 18, off: 4, w: 560, k: 'dash', st: "BIR's timing", det: 'once the BIR issues the Acknowledgement Certificate; no date implied' },
-    { t: 'Wave 2: your other entities', a: 31, b: 61, k: 'dash', st: 'To agree', det: 'January, dates to agree' },
-    { t: 'Permit to Issue E-Invoice application', a: 31, b: 61, k: 'dash', st: 'To agree', det: 'January, dates to agree' }
+    { t: 'BIR review, then books live after the AC', a: 18, off: 4, w: 220, k: 'dash', st: "BIR's timing", det: 'from 18 Dec; the BIR sets its own review time, books go live after the Acknowledgement Certificate' },
+    { t: 'Wave 2 entities and the Permit to Issue E-Invoice', a: 31, b: 61, k: 'dash', st: 'To agree', det: 'January, dates to agree' }
   ];
   var PJ_SET = [6, 8, 9, 10, 13], PJ_DOC = [14, 15, 16, 17];
   function pjText(d) {
@@ -136,8 +147,8 @@
     if (d === 1) return 'Plan walkthrough and go, mobilise · this week';
     if (d === 2) return 'Mobilise: documents and data in · this week';
     if (d === 3) return 'Mobilise: documents and data in · M0 Ready to start';
-    if (d < 31) return 'BIR review of your application · the BIR sets its own time';
-    return 'Wave 2 and the Permit to Issue E-Invoice application · to agree';
+    if (d < 31) return 'BIR review, then books live after the AC · the BIR sets its own time';
+    return 'Wave 2 entities and the Permit to Issue E-Invoice · to agree';
   }
   (function pjBuild() {
     var s = document.getElementById('projection'); if (!s) return;
@@ -150,12 +161,12 @@
     var dead = el('i', 'kg-pj-dead', '<span>31 Dec · BIR EIS (E-Invoicing) Deadline</span>'); dead.style.left = px(30) + 'px'; plot.insertBefore(dead, plot.firstChild);
     PJ.forEach(function (r, i) {
       var row = el('div', 'kg-pr'), cl = r.k === 'done' ? 'is-done' : r.k === 'now' ? 'is-now' : r.k === 'dash' && r.st === 'To agree' ? 'is-agree' : r.k === 'dash' ? 'is-bir' : 'is-plan';
-      row.appendChild(el('div', 'kg-pr-l', '<span>' + esc(r.t) + '</span><em class="kg-st ' + cl + '">' + esc(r.st) + '</em>'));
+      row.appendChild(el('div', 'kg-pr-l', '<span>' + esc(r.t).replace(/(E-Invoice|e-invoicing|Set-Up)/g, '<span class="kg-nw">$1</span>') + '</span><em class="kg-st ' + cl + '">' + esc(r.st) + '</em>'));
       var l, w, open = r.w != null;
       if (open) { l = px(r.a) + r.off; w = r.w; } else { l = px(r.a) + 2; w = px(r.b + 1) - px(r.a) - 4; }
       var b = el('button', 'kg-pb kg-pb--' + r.k + (open ? ' kg-pb--open' : ''));
       b.type = 'button'; b.setAttribute('aria-label', r.t + ', ' + r.det + ', ' + r.st + '. Move the date line here');
-      b.style.left = (PJL + l) + 'px'; b.style.width = w + 'px'; b.style.transitionDelay = ((r.k === 'dash' ? 700 : 0) + i * 80) + 'ms';
+      b.style.left = (PJL + l) + 'px'; b.style.width = w + 'px'; b.style.transitionDelay = ((r.k === 'dash' ? 300 : 0) + i * 60) + 'ms';
       b.setAttribute('data-r', i);
       row.appendChild(b);
       (r.ms || []).forEach(function (m, j) {
@@ -183,7 +194,7 @@
       var plot = $('.kg-pj-plot', s), sc = $('.kg-pj-scrub', s), drag = false, rd = $('.kg-pj-read', s);
       function dayAt(e) { var r = Deck.rect(plot), p = Deck.point(e); return Math.max(0, Math.min(61, pxInv((p.x - r.left) / Deck.scale))); }
       function took() { pjUser = true; rd.setAttribute('aria-live', 'polite'); }
-      plot.addEventListener('pointerdown', function (e) { took(); drag = true; try { plot.setPointerCapture(e.pointerId); } catch (x) {} pjT = dayAt(e); pjSet(s, pjT); e.preventDefault(); });
+      plot.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('.kg-pb')) return; took(); drag = true; try { plot.setPointerCapture(e.pointerId); } catch (x) {} pjT = dayAt(e); pjSet(s, pjT); e.preventDefault(); });
       plot.addEventListener('pointermove', function (e) { if (drag) { pjT = dayAt(e); pjSet(s, pjT); } });
       ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (ev) { plot.addEventListener(ev, function () { drag = false; }); });
       plot.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -308,7 +319,7 @@
       rd.setAttribute('aria-live', 'off');
       if (Deck.reduce) { gc.classList.add('is-drawn'); gcT = 11; gcSet(s, 11); rd.setAttribute('aria-live', 'polite'); return; }
       ctx.after(450, function () { gc.classList.add('is-drawn'); });
-      ctx.after(1500, function () {
+      ctx.after(900, function () {
         if (gcUser) return;
         ctx.tween(2800, function (p) { if (gcUser) return; gcT = 11 * p; gcSet(s, gcT); }, 'io');
         ctx.after(2900, function () { if (!gcUser) { gcT = 11; gcSet(s, 11); } rd.setAttribute('aria-live', 'polite'); });
@@ -379,7 +390,12 @@
   Deck.on('pack', {
     init: function (s) {
       $$('.kg-fseg button', s).forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); packUser = true; packTour(s, -1); packFilter(s, b.getAttribute('data-f')); }); });
-      $$('.kg-di', s).forEach(function (d, i) { d.setAttribute('data-i', ''); d.addEventListener('click', function (e) { e.stopPropagation(); packUser = true; packTour(s, i); }); });
+      $$('.kg-di', s).forEach(function (d, i) {
+        d.setAttribute('data-i', ''); d.setAttribute('tabindex', '0'); d.setAttribute('role', 'button');
+        function pick(e) { e.stopPropagation(); packUser = true; packTour(s, i); }
+        d.addEventListener('click', pick);
+        d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+      });
       ['focusin', 'pointerenter'].forEach(function (ev) { $('.kg-fseg', s).addEventListener(ev, function () { packUser = true; packTour(s, -1); }); });
       packFilter(s, 'all');
     },
@@ -389,7 +405,7 @@
       var k = 0;
       ctx.after(1500, function () {
         if (packUser) return; packTour(s, 0);
-        ctx.every(2000, function () { if (packUser) return false; k = (k + 1) % 8; packTour(s, k); });
+        ctx.every(2000, function () { if (packUser) return; k = (k + 1) % 8; packTour(s, k); });
       });
     },
     settle: function (s) { packFilter(s, 'all'); packTour(s, -1); }
@@ -426,7 +442,7 @@
       r[1].split(' ').forEach(function (l, ci) {
         var cell = el('span', null, '<i class="kg-rc' + (l === '–' ? ' is-dash' : '') + '" data-l="' + l + '">' + l + '</i>');
         cell.setAttribute('role', 'cell'); cell.setAttribute('data-col', ci);
-        cell.setAttribute('aria-label', RC[ci].b + ': ' + (l === '–' ? 'none' : l));
+        cell.setAttribute('aria-label', RC[ci].b + ': ' + ({ R: 'Responsible', A: 'Accountable', C: 'Consulted', I: 'Informed' }[l] || 'none'));
         cell.classList.add('kg-x'); cell.setAttribute('data-ax', 'drop'); cell.style.setProperty('--i', ri + ci);
         row.appendChild(cell);
       });
@@ -471,8 +487,8 @@
   function rkPick(s, k) {
     var bs = $$('.kg-rkb', s), b = bs[k], p = $('.kg-rp', s);
     bs.forEach(function (x, i) { x.setAttribute('aria-pressed', String(i === k)); });
-    $('.kg-rp-t', p).textContent = $('b', b).textContent;
-    $('.kg-rp-a', p).textContent = $('.kg-rkt span', b).textContent;
+    $('.kg-rp-t', p).innerHTML = $('b', b).innerHTML;
+    $('.kg-rp-a', p).innerHTML = $('.kg-rkt > span', b).innerHTML;
     $('.kg-rp-o', p).textContent = $('.kg-rko', b).textContent;
     p.classList.remove('is-swap'); if (!Deck.reduce) { void p.offsetWidth; p.classList.add('is-swap'); }
   }
@@ -486,7 +502,7 @@
       rkUser = false; rkPick(s, 0); $('.kg-rp', s).setAttribute('aria-live', 'off');
       if (Deck.reduce) return;
       var k = 0;
-      ctx.after(1500, function () { if (rkUser) return; ctx.every(2400, function () { if (rkUser) return false; k = (k + 1) % 6; rkPick(s, k); }); });
+      ctx.after(1500, function () { if (rkUser) return; ctx.every(2400, function () { if (rkUser) return; k = (k + 1) % 6; rkPick(s, k); }); });
     },
     settle: function (s) { rkPick(s, 0); }
   });
@@ -505,7 +521,7 @@
     enter: function (ctx, s) {
       if (Deck.reduce) { rdPaint(s, 6); return; }
       rdPaint(s, 0); var n = 0;
-      ctx.after(1000, function () { ctx.every(420, function () { n++; rdPaint(s, n); if (n >= 6) return false; }); });
+      ctx.after(600, function () { ctx.every(260, function () { if (n >= 6) return; n++; rdPaint(s, n); }); });
     },
     settle: function (s) { rdPaint(s, 6); }
   });
@@ -516,8 +532,7 @@
     'TIN, RDO and registered address of the entity', 'Sun Systems chart of accounts', 'Opening balances (trial balance)',
     "One day's Symphony POS sales export", 'Customer, vendor and product lists'
   ];
-  var needCtx = null;
-  function needLoad() { var m = ld(NEEDKEY); return Array.isArray(m) && m.length === 8 ? m : [0, 0, 0, 0, 0, 0, 0, 0]; }
+    function needLoad() { var m = ld(NEEDKEY); return Array.isArray(m) && m.length === 8 ? m : [0, 0, 0, 0, 0, 0, 0, 0]; }
   function needPaint(s) {
     var m = needLoad(), n = 0;
     $$('.kg-nl button', s).forEach(function (b, i) {
@@ -530,17 +545,17 @@
   Deck.on('needs', {
     init: function (s) {
       $$('.kg-nl button', s).forEach(function (b, i) { b.addEventListener('click', function () { var m = needLoad(); m[i] = m[i] ? 0 : 1; sv(NEEDKEY, m); needPaint(s); }); });
-      var copy = $('.kg-copy', s), lab = $('span', copy);
+      var copy = $('.kg-copy', s);
       copy.addEventListener('click', function () {
         var m = needLoad(), open = NEEDS.filter(function (t, i) { return !m[i]; });
         var lines = ['Koko Global Hospitality · what we need by Friday 4 December', ''];
         if (open.length) { lines.push('Still to send:'); open.forEach(function (t) { lines.push('- ' + t); }); } else lines.push('All eight sent.');
-        copyText(lines.join('\n'), lab, 'Copy the list', needCtx);
+        copyText(lines.join('\n'), copy, 'Copy the list');
       });
       needPaint(s);
     },
-    enter: function (ctx, s) { needCtx = ctx; $('.kg-copy span', s).textContent = 'Copy the list'; needPaint(s); },
-    leave: function () { needCtx = null; },
+    enter: function (ctx, s) { copyReset(s, 'Copy the list'); needPaint(s); },
+    leave: function (s) { copyReset(s, 'Copy the list'); },
     settle: function (s) { needPaint(s); }
   });
 
@@ -554,8 +569,8 @@
   /* ---------- 10 · agree today ---------- */
   var QKEY = 'kg-agree', QS = [
     'Approve the project plan and the Monday 7 December start', 'Name the project lead, key users, accountant and authorised filer',
-    'Documents and data to TechNext by Friday 4 December', 'TechNext sends the proposal for your review', 'Book the design workshop for Monday 7 December'
-  ], QK = ['entity', 'names', 'docs', 'prop', 'ws'], agreeCtx = null;
+    'Documents and data to TechNext by Friday 4 December', 'Book the design workshop for Monday 7 December'
+  ], QK = ['entity', 'names', 'docs', 'ws'];
   function qLoad() { return ld(QKEY) || {}; }
   function qPaint(s) {
     var m = qLoad(), a = 0, f = 0;
@@ -563,6 +578,7 @@
       var v = m[b.getAttribute('data-q')] || '';
       b.setAttribute('data-s', v);
       $('.kg-qs', b).textContent = v === 'a' ? 'Agreed' : v === 'f' ? 'Follow up' : '';
+      b.setAttribute('aria-label', $('.kg-qt', b).firstChild.textContent.trim() + '. ' + (v === 'a' ? 'Agreed. Press to mark follow up.' : v === 'f' ? 'Follow up. Press to clear.' : 'Open. Press to mark agreed.'));
       if (v === 'a') a++; if (v === 'f') f++;
     });
     $('[data-c=a]', s).textContent = a; $('[data-c=f]', s).textContent = f;
@@ -576,21 +592,22 @@
           m[k] = v === '' ? 'a' : v === 'a' ? 'f' : ''; sv(QKEY, m); qPaint(s);
         });
       });
-      var copy = $('.kg-copy', s), lab = $('span', copy);
+      var copy = $('.kg-copy', s);
       copy.addEventListener('click', function () {
         var m = qLoad(), n = nLoad();
         var lines = ['Koko Global Hospitality · BIR CAS plan, 7 to 18 December 2026', ''];
         var named = [['Project lead', n.lead], ['Key users', n.users], ['Accountant', n.acct], ['Authorised filer', n.filer]].filter(function (x) { return x[1]; });
         if (named.length) { lines.push('Names:'); named.forEach(function (x) { lines.push('- ' + x[0] + ': ' + x[1]); }); lines.push(''); }
         var open = QK.filter(function (k) { return m[k] !== 'a'; });
-        lines.push(open.length ? 'Open points:' : 'All five points agreed.');
+        lines.push(open.length ? 'Open points:' : 'All four points agreed.');
         open.forEach(function (k) { lines.push('- ' + QS[QK.indexOf(k)] + (m[k] === 'f' ? ' (follow up)' : '')); });
-        copyText(lines.join('\n'), lab, 'Copy for the minutes', agreeCtx);
+        lines.push('', 'TechNext: sends the proposal for your review.');
+        copyText(lines.join('\n'), copy, 'Copy for the minutes');
       });
       qPaint(s);
     },
-    enter: function (ctx, s) { agreeCtx = ctx; $('.kg-copy span', s).textContent = 'Copy for the minutes'; qPaint(s); },
-    leave: function () { agreeCtx = null; },
+    enter: function (ctx, s) { copyReset(s, 'Copy for the minutes'); qPaint(s); },
+    leave: function (s) { copyReset(s, 'Copy for the minutes'); },
     settle: function (s) { qPaint(s); }
   });
 
