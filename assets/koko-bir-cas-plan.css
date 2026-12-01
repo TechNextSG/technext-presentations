@@ -685,3 +685,18 @@ button.kg-fp-rm:hover .leaf,button.kg-fp-rm:focus-visible .leaf{transform:rotate
 #heard .kg-nd--odoo li{font-size:15px;white-space:nowrap}
 #heard .kg-lb--a,#heard .kg-lb--b{top:202px}#heard .kg-lb--hand{top:162px}
 #heard .kg-lb--b{left:440px;width:78px}#heard .kg-lb--a{left:182px;width:68px}
+/* 1 Dec owner fixes: projection diamonds in front of bars; milestones track line (as ATOMY); RACI columns on one grid, legend above */
+.kg-pm,.kg-pml{z-index:4;pointer-events:none}
+.kg-track{position:absolute;left:120px;top:272px;width:1360px;height:28px}
+.kg-track::before{content:"";position:absolute;left:0;right:0;top:13px;border-top:2px dashed #C9D6EE}
+.kg-track-fill{position:absolute;left:0;top:12px;height:4px;width:100%;border-radius:2px;background:var(--kg-blue);transform-origin:0 50%;transform:scaleX(var(--kg-s,.1));transition:transform .55s var(--mx-snap-settle)}
+.kg-track-plane{position:absolute;top:0;left:-20px;fill:#1E4691;transform:translateX(var(--kg-x,0px));transition:transform .55s var(--mx-snap-settle)}
+@media print{.kg-track-fill,.kg-track-plane{transition:none!important}}
+.deck.is-tv .kg-track-fill,.deck.is-tv .kg-track-plane{transition:none}
+@media (prefers-reduced-motion:reduce){.kg-track-fill,.kg-track-plane{transition:none}}
+.kg-raci-f{top:240px}
+.kg-raci{top:311px}
+.kg-rr{grid-template-columns:290px repeat(3,minmax(0,168px)) repeat(4,minmax(0,1fr))}
+.kg-rr > *{min-width:0}
+.kg-rh > .is-col{box-shadow:inset 2px 0 0 var(--kg-blue),inset -2px 0 0 var(--kg-blue);border-top-color:var(--kg-blue)}
+.kg-raci.is-f .kg-rc.is-hit{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--kg-blue);transform:none}

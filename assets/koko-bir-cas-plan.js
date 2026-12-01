@@ -377,6 +377,8 @@
       g.classList.toggle('is-cur', i === k);
       g.setAttribute('aria-pressed', String(i <= k));
     });
+    var colW = (1360 - 3 * 20) / 4, x = Math.min(k, 3) * (colW + 20) + colW / 2;
+    var tr = $('.kg-track', s); if (tr) { tr.style.setProperty('--kg-s', (x / 1360).toFixed(4)); tr.style.setProperty('--kg-x', x.toFixed(1) + 'px'); }
   }
   Deck.on('milestones', {
     init: function (s) {

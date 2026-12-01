@@ -379,3 +379,6 @@
 .rd-dot{width:9px;height:9px;border-radius:50%;background:#3ED598;box-shadow:0 0 0 4px rgba(62,213,152,.25)}
 .rd-chips{display:flex;gap:8px;flex-wrap:wrap}
 .rd-chips i{font-style:normal;font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.18)}
+
+/* 1 Dec: AI disciplines card removed; the offices card takes the full row */
+.stats > .stat:nth-child(3):last-child{grid-column:1 / -1;min-height:0}
