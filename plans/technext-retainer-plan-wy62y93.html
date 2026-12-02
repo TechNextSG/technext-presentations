@@ -10,192 +10,334 @@
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="../assets/fonts.css?v=114">
 <style>
-/* Layout: full-bleed bands (no page frame); brand-blue hero, white + blue-050 bands; dense 12-col grids. Tokens from technext-presentations DESIGN.md / technext.asia. Light only. */
+/* Retainer plan v4 · technext.asia site look (tokens + components from TechNext-Website/assets/css/site.css). Light only. */
 :root{
-  --blue:#3167CA; --blue7:#1E4691; --navy:#0F2350; --blue3:#6FA0F5; --blue2:#A9C4F5; --blue1:#DDE7F8; --blue05:#EAF0FB;
-  --ink:#1F1F3D; --body:#4C4C63; --mute:#5C5C72; --line:#E7E4E9; --alt:#FAF9FB; --white:#fff;
-  --odoo:#714B67; --ok:#137A4A; --ok05:#E8F5EE; --amber:#8A5A00; --amber05:#FFF4DF; --red:#B4372B; --red05:#FBEDEB; --yellow:#FFD23F;
-  --fh:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --fb:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --fhand:"Caveat","Segoe Print",cursive;
+  --blue:#3167CA; --blue7:#1E4691; --blue3:#6FA0F5; --blue1:#DDE7F8; --blue05:#EAF0FB;
+  --ink:#1F1F3D; --body:#4C4C63; --mute:#5E5E74; --line:#E7E4E9; --alt:#FAF9FB; --white:#fff;
+  --odoo:#714B67; --ok:#137A4A; --ok05:#E8F5EE; --amber:#8A5A00; --amber05:#FDF6E9; --red:#B4372B; --red05:#FBEDEB;
+  --fh:"Plus Jakarta Sans",Inter,system-ui,sans-serif; --fb:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-sm:8px; --r:14px; --r-lg:20px;
+  --shadow-sm:0 1px 2px rgba(31,31,61,.06),0 8px 24px -18px rgba(31,31,61,.25);
+  --shadow-md:0 2px 6px rgba(31,31,61,.06),0 24px 48px -28px rgba(31,31,61,.35);
+  --shadow-blue:0 12px 28px -12px rgba(49,103,202,.55);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --frame:#E9EEF7; --hdr:68px;
   color-scheme:light;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--white);color:var(--body);font:14px/1.55 var(--fb)}
-.band{padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.band.alt{background:var(--alt)} .band.tint{background:var(--blue05)}
-.in{max-width:1760px;margin:0 auto}
-h1,h2,h3,h4{font-family:var(--fh);color:var(--ink);margin:0;text-wrap:balance;letter-spacing:-.015em}
-h2{font-size:22px;font-weight:800;margin-bottom:4px}
-.sec{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.sec .n{font:700 12px var(--fh);letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
-.sec p{color:var(--mute);font-size:13.5px}
-h3{font-size:15.5px;font-weight:750;margin-bottom:6px}
-p{margin:0} ul{margin:0;padding-left:18px;display:grid;gap:4px} li::marker{color:var(--blue3)}
-b,strong{color:var(--ink);font-weight:650}
-a{color:var(--blue)} a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.g{display:grid;gap:20px 28px} .g>*{min-width:0}
-.c2{grid-template-columns:repeat(2,minmax(0,1fr))} .c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.c4{grid-template-columns:repeat(4,minmax(0,1fr))} .c5{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:1200px){.c4,.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.c2,.c3,.c4,.c5{grid-template-columns:1fr}}
-.tag{display:inline-block;font:700 12.5px var(--fh);padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--blue05);color:var(--blue7)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--frame);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 24px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--frame);color:var(--body);font:400 15px/1.6 var(--fb);-webkit-font-smoothing:antialiased;
+  padding:20px max(20px,env(safe-area-inset-right,0px)) 28px max(20px,env(safe-area-inset-left,0px))}
+/* website border */
+.site{max-width:1840px;margin:0 auto;background:var(--white);border:1px solid #CFD8EA;border-radius:22px;overflow:clip;
+  box-shadow:0 1px 2px rgba(16,28,69,.06),0 24px 60px -28px rgba(16,28,69,.28)}
+
+/* type */
+h1,h2,h3,h4{font-family:var(--fh);color:var(--ink);margin:0;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,60px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+h2{font-size:clamp(26px,2.4vw,34px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+h3{font-size:17px;line-height:1.3;margin-bottom:8px}
+p{margin:0}
+ul{margin:0;padding-left:18px;display:grid;gap:5px}
+li::marker{color:var(--blue3)}
+b,strong{color:var(--ink);font-weight:600}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.hl{color:var(--blue)}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:700 12px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.eyebrow b{color:var(--blue);font-weight:700}
+.note{font-size:13px;line-height:1.5;color:var(--mute)}
+.lead{font-size:17px;line-height:1.6;color:var(--body);max-width:62ch}
+
+/* layout */
+.band{padding:56px max(32px,env(safe-area-inset-right,0px)) 56px max(32px,env(safe-area-inset-left,0px))}
+.band.alt{background:var(--alt)}
+.band.tint{background:var(--blue05)}
+.in{max-width:1680px;margin:0 auto}
+.sec{margin-bottom:28px;max-width:86ch}
+.sec p{margin-top:10px;font-size:16px;color:var(--body)}
+.g{display:grid;gap:22px 28px}
+.g>*{min-width:0}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1200px){.c3,.c4,.c5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.c2,.c3,.c4,.c5{grid-template-columns:1fr}}
+
+/* header (site .header) */
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  padding:0 max(32px,env(safe-area-inset-right,0px)) 0 max(32px,env(safe-area-inset-left,0px))}
+.hdr .in{display:flex;align-items:center;gap:28px;min-height:var(--hdr)}
+.hdr .logo{display:block;flex:none}
+.hdr .logo img{height:30px;width:auto;display:block}
+.hdr nav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hdr nav::-webkit-scrollbar{display:none}
+.hdr nav a{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:10px;font:600 14px/1 var(--fb);color:var(--ink);white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.hdr nav a span{color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums}
+.hdr nav a:hover{background:var(--blue05);color:var(--blue7);text-decoration:none}
+.hdr nav a[aria-current="true"]{background:var(--blue05);color:var(--blue7)}
+.hdr nav a.ap-link{color:var(--mute)}
+
+/* hero (site .page-hero + .hero-grid + .hero-aside) */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--blue05) 0%,var(--white) 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(49,103,202,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(49,103,202,.08) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 70% 30%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 70% 30%,#000 25%,transparent 100%)}
+.hero::after{content:"";position:absolute;right:-8%;top:-30%;width:60%;height:120%;pointer-events:none;background:radial-gradient(closest-side,rgba(111,160,245,.30),transparent 75%)}
+.hero .in{position:relative;z-index:1}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:48px;align-items:center}
+.hero h1{max-width:20ch}
+.hero h1 .hl{display:block}
+.hero .lead{margin-top:18px}
+.aside{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 26px;box-shadow:var(--shadow-sm);display:grid;gap:14px}
+.aside h3{font-size:15px;margin:0}
+.aside .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.aside .row:first-of-type{border-top:0;padding-top:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.kpis>div{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow-sm);min-width:0}
+.kpis b{display:block;font:800 30px/1.1 var(--fh);color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpis .hot b{color:var(--blue)}
+.kpis span{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--body)}
+@media(max-width:1100px){.hero-top{grid-template-columns:1fr;gap:28px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* tags (site status pills) */
+.tag{display:inline-flex;align-items:center;font:600 12.5px/1 var(--fb);padding:6px 10px;border-radius:999px;white-space:nowrap;background:var(--blue05);color:var(--blue7)}
 .t-ok{background:var(--ok05);color:var(--ok)} .t-w{background:var(--amber05);color:var(--amber)} .t-x{background:var(--red05);color:var(--red)} .t-o{background:#F3EDF2;color:var(--odoo)}
-.note{font-size:12.5px;color:var(--mute)}
-.hand{font:600 22px/1.3 var(--fhand);color:var(--blue)}
-/* hero */
-.hero{background:linear-gradient(120deg,var(--blue) 0%,var(--blue7) 62%,var(--navy) 100%);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 88% 0%,rgba(111,160,245,.45),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px);pointer-events:none}
-.hero .in{position:relative;z-index:1;display:grid;gap:22px}
-.brandrow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brandrow .logos{display:flex;align-items:center;gap:16px}
-.brandrow img{height:34px;width:auto} .brandrow img.od{height:26px}
-.brandrow i{width:1px;height:26px;background:rgba(255,255,255,.4)}
-.hero h1{color:#fff;font-size:clamp(30px,4.2vw,58px);font-weight:800;line-height:1.04;letter-spacing:-.025em;max-width:22ch}
-.hero h1 em{font-style:normal;color:var(--yellow)}
-.hero .lead{font-size:17px;line-height:1.5;color:#E6EEFC;max-width:78ch}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.22)}
-.kpis>div{padding:14px 18px 4px 0;min-width:0}
-.kpis b{display:block;color:#fff;font:800 26px/1.1 var(--fh);font-variant-numeric:tabular-nums}
-.kpis span{display:block;color:#C9D8F6;font-size:12.5px;line-height:1.4;margin-top:4px}
-.kpis .hot b{color:var(--yellow)}
-@media(max-width:1200px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pills{display:flex;gap:8px;flex-wrap:wrap}
-.pills .tag{background:rgba(255,255,255,.14);color:#fff} .pills .tag.y{background:var(--yellow);color:#101C45}
-/* bets */
-.bet{border-top:1px solid var(--line);padding-top:14px}
-.bet .k{font:700 12.5px var(--fh);color:var(--blue);letter-spacing:.1em;text-transform:uppercase}
-.bet h3{font-size:18px;margin:4px 0 6px}
+
+/* buttons (site .btn) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;background:var(--blue);color:#fff;font:600 14.5px/1 var(--fb);text-decoration:none;white-space:nowrap;transition:background-color .2s ease,box-shadow .2s ease,transform .2s var(--ease)}
+.btn:hover{background:var(--blue7);box-shadow:var(--shadow-blue);text-decoration:none;transform:translateY(-2px)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-white{background:#fff;color:var(--blue)}
+.btn-white:hover{background:#fff;color:var(--blue7);box-shadow:0 14px 30px -14px rgba(255,255,255,.6)}
+.btn-ow{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ow:hover{background:rgba(255,255,255,.14);border-color:#fff;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.btn,.btn:hover{transition:none;transform:none}}
+
 /* tables */
 .tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th{font:700 12px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:6px 12px 8px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
-td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font:700 12px/1.2 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 14px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
-td.num,.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650;color:var(--ink)}
-tr.us td{background:var(--blue05)} tr.us td:first-child{box-shadow:inset 3px 0 var(--blue);padding-left:12px}
-/* research */
-.rs h3 .r{font:800 12px var(--fh);color:var(--blue);margin-right:6px}
-.rs .do{margin-top:6px;color:var(--ok);font-weight:650}
-.rs .src{margin-top:4px;font-size:12.5px;color:var(--mute)} .rs .src a{color:var(--mute)}
-.rs{padding-top:10px;border-top:1px solid var(--line)}
-/* tiers */
-.tier{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
-.tier.main{border:2px solid var(--blue);box-shadow:0 12px 28px -12px rgba(49,103,202,.55)}
-.tier .tag{align-self:flex-start}
-.tier .price{font:800 30px/1 var(--fh);color:var(--ink);font-variant-numeric:tabular-nums}
-.tier .price small{font:600 13px var(--fb);color:var(--mute)}
-.tier ul{font-size:13.5px}
-/* aarrr */
-.st{display:flex;flex-direction:column;gap:8px}
-.st .hd{display:flex;align-items:center;gap:8px}
-.st .hd img{width:22px;height:22px}
-.st .hd h3{margin:0}
-.st .q{font-size:12.5px;color:var(--mute)}
-.st li{font-size:13.5px}
-.st .sk{font-size:12.5px;color:var(--odoo);font-weight:600}
-/* roadmap */
+td.num,.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;color:var(--ink)}
+tr.us td{background:var(--blue05)}
+tr.us td:first-child{box-shadow:inset 3px 0 var(--blue);padding-left:14px}
+
+/* offer */
+.offer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+@media(max-width:1000px){.offer{grid-template-columns:1fr}}
+.big{background:var(--white);border:2px solid var(--blue);border-radius:var(--r-lg);padding:28px 30px;box-shadow:var(--shadow-blue);display:grid;gap:16px}
+.big .tag{justify-self:start}
+.big .price{display:grid;gap:6px}
+.big .price strong{font:800 clamp(52px,5vw,72px)/1 var(--fh);color:var(--blue);letter-spacing:-.03em}
+.big .price span{font:700 18px/1.3 var(--fh);color:var(--ink)}
+.big .price span em{font-style:normal;color:var(--mute);font-weight:600}
+.big ul{font-size:15px;gap:7px}
+.big .note{padding-top:14px;border-top:1px solid var(--line)}
+.why{display:grid;gap:22px}
+.why .lead{font-size:16px}
+.other{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.other{grid-template-columns:1fr}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow-sm)}
+.other .card{display:grid;gap:6px;align-content:start}
+.other .card .tag{justify-self:start}
+.other b.p{font:800 20px/1.2 var(--fh);color:var(--ink)}
+
+/* who */
+.who td:first-child{width:78px}
+.quote{margin-top:24px;padding:4px 0 4px 18px;border-left:3px solid var(--blue);max-width:70ch}
+.quote q{display:block;font:700 19px/1.4 var(--fh);color:var(--ink);quotes:"\201C" "\201D"}
+.quote span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
+
+/* channels */
+.ch{display:flex;flex-direction:column;gap:12px;padding:24px}
+.ch .k{font:700 12px/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.ch h3{font-size:19px;margin:0}
+.ch ul{font-size:14.5px}
+.ch table{font-size:14px}
+.ch .own{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* roadmap (site steps) */
 .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.road>div{padding:12px 22px 0 0;border-top:1px solid var(--line);min-width:0;position:relative}
-.road>div::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--blue1)} .road>div.now::before{background:var(--blue);box-shadow:0 0 0 4px var(--blue05)}
-.road .d{font:700 12px var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
-.road h3{font-size:17px;margin:2px 0 8px}
-.road li{font-size:13.5px} .road li b{font-weight:700}
-@media(max-width:1000px){.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
-@media(max-width:600px){.road{grid-template-columns:1fr}}
+.road>div{position:relative;min-width:0;padding:22px 24px 0 0;border-top:2px solid var(--blue1)}
+.road>div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--blue1)}
+.road>div.now{border-top-color:var(--blue)}
+.road>div.now::before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 5px var(--blue05)}
+.road .d{font:700 12px/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.road h3{font-size:19px;margin:8px 0 10px}
+.road li{font-size:14.5px}
+@media(max-width:1000px){.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:560px){.road{grid-template-columns:1fr}}
+
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
 @media(max-width:1200px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 .shot{margin:0;min-width:0}
-.shot img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;box-shadow:0 12px 28px -12px rgba(49,103,202,.55);display:block;background:var(--blue05)}
-.shot figcaption{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.4}
-.shot figcaption b{display:block;color:var(--ink);font-size:13px}
-.mock{background:#fff;border-radius:14px;box-shadow:0 12px 28px -12px rgba(49,103,202,.55);overflow:hidden;font-size:12.5px;display:flex;flex-direction:column;height:100%}
-.mock .bar{background:var(--alt);border-bottom:1px solid var(--line);padding:10px 14px;display:grid;gap:2px;font-size:12px}
-.mock .bd{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.mock .logos{display:flex;align-items:center;gap:10px} .mock .logos img{height:18px} .mock .logos img.od{height:14px}
-.btn{display:inline-block;background:var(--blue);color:#fff;font:700 13px var(--fh);padding:10px 16px;border-radius:14px;text-decoration:none}
-.ou{border:1px solid #DCDCE3;border-radius:10px;overflow:hidden;font-size:12px}
-.ou .nv{background:var(--odoo);color:#fff;padding:6px 10px;font-weight:700;display:flex;gap:8px;align-items:center}
-.ou .nv img{width:16px;height:16px;background:#fff;border-radius:4px;padding:1px}
-.ou .rw{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-top:1px solid #F1F1F5}
-/* ideas */
-.ideas{list-style:none;padding:0;columns:3 380px;column-gap:32px;display:block}
-.ideas li{break-inside:avoid;display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
-.ideas b{font:600 12.5px var(--fb);color:var(--mute);font-variant-numeric:tabular-nums}
-.ideas em{font:700 12px var(--fh);font-style:normal;color:var(--blue);white-space:nowrap}
-.foot{background:var(--ink);color:#C9CBD9;font-size:12.5px}
-.foot a{color:#fff}
-.foot .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
-.foot img{height:24px;filter:brightness(0) invert(1)}
-/* v3 simplified layout */
-.hero h1 em{display:block}
-.big .tag{align-self:start}
-.nav{position:sticky;top:0;z-index:20;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px}
-.nav .in{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center;font:700 13px var(--fh)}
-.nav a{color:var(--ink);text-decoration:none} .nav a:hover{color:var(--blue)} .nav a span{color:var(--blue);margin-right:5px}
-.band{padding-block:40px}
-.sec{margin-bottom:22px}
-.sec .no{font:800 13px var(--fh);color:#fff;background:var(--blue);border-radius:8px;padding:3px 8px;align-self:center}
-h2{font-size:26px}
-.lead2{font-size:15px;color:var(--body);max-width:70ch}
-.offer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
-@media(max-width:1000px){.offer{grid-template-columns:1fr}}
-.big{background:#fff;border:2px solid var(--blue);border-radius:22px;padding:26px 28px;box-shadow:0 16px 34px -16px rgba(49,103,202,.55);display:grid;gap:14px}
-.big .price{font:800 64px/1 var(--fh);color:var(--ink);letter-spacing:-.03em}
-.big .price mark{background:linear-gradient(180deg,transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);color:inherit;padding:0 .05em}
-.big .price small{font:700 20px var(--fh);color:var(--mute);letter-spacing:0}
-.big ul{font-size:14.5px;gap:6px}
-.why{display:grid;gap:18px}
-.other{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:700px){.other{grid-template-columns:1fr}}
-.other>div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
-.other b.p{display:block;font:800 20px var(--fh);color:var(--ink);margin:4px 0}
-.who td:first-child{width:72px}
-.ch{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.ch .k{font:800 13px var(--fh);color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
-.ch h3{font-size:19px;margin:0}
-.ch .own{font-size:12.5px;color:var(--mute);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
-.gal{grid-template-columns:repeat(5,minmax(0,1fr))}
-details.ap{border-top:1px solid var(--line);padding:14px 0}
-details.ap>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font:800 17px var(--fh);color:var(--ink)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow-sm);background:var(--blue05)}
+.shot figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:var(--mute)}
+.shot figcaption b{display:block;font-size:14px;color:var(--ink)}
+
+/* decisions + CTA band (site .cta) */
+.dt td:first-child{width:62px}
+.dt td:last-child{text-align:right;width:1%}
+.cta{margin-top:36px;background:var(--blue);color:#fff;border-radius:var(--r-lg);padding:40px 44px;display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:28px;align-items:center;position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.cta h2{color:#fff}
+.cta h2 .hl{color:#BFD3FA}
+.cta p{margin-top:8px;color:rgba(255,255,255,.88);font-size:16px;max-width:58ch}
+.cta .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:1}
+@media(max-width:900px){.cta{grid-template-columns:1fr;padding:30px 26px}.cta .acts{justify-content:flex-start}}
+
+/* appendix */
+details.ap{border-top:1px solid var(--line);padding:16px 0}
+details.ap:last-of-type{border-bottom:1px solid var(--line)}
+details.ap>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;font:700 18px/1.3 var(--fh);color:var(--ink)}
+details.ap>summary>span{grid-column:2}
+@media(min-width:701px){details.ap>summary{grid-template-columns:28px auto 1fr}details.ap>summary>span{grid-column:auto}}
 details.ap>summary::-webkit-details-marker{display:none}
-details.ap>summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue05);color:var(--blue);font:800 17px var(--fh)}
-details.ap[open]>summary::before{content:"–"}
-details.ap>summary span{font:500 13px var(--fb);color:var(--mute)}
-details.ap>div{padding-top:16px}
-@media print{details.ap>div{display:block}.nav{position:static}}
+details.ap>summary::before{content:"+";flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--blue05);color:var(--blue);font:700 18px/1 var(--fb)}
+details.ap[open]>summary::before{content:"\2013"}
+details.ap>summary span{font:500 13.5px var(--fb);color:var(--mute)}
+details.ap>summary:hover{color:var(--blue7)}
+details.ap>div{padding-top:18px}
+.rs{padding-top:12px;border-top:1px solid var(--line)}
+.rs h3{font-size:16px}
+.rs h3 .r{font:700 12px var(--fb);color:var(--blue);margin-right:6px;letter-spacing:.04em}
+.rs p{font-size:14.5px}
+.rs .do{margin-top:8px;color:var(--ok);font-weight:600}
+.rs .src{margin-top:6px;font-size:13px;color:var(--mute)}
+.rs .src a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}
+.st{display:flex;flex-direction:column;gap:10px}
+.st .hd{display:flex;align-items:center;gap:10px}
+.st .hd i{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font:700 13px/1 var(--fb);font-style:normal}
+.st .hd h3{margin:0}
+.st li{font-size:14.5px}
+.st .sk{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);font-weight:600}
+.rules li{font-size:14.5px}
+
+/* drafts */
+.mocks{align-items:stretch}
+.mock{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-md);overflow:hidden;font-size:14px}
+.mock .bar{display:grid;gap:3px;padding:12px 16px;background:var(--alt);border-bottom:1px solid var(--line);font-size:13px}
+.mock .bd{display:flex;flex-direction:column;gap:10px;padding:18px;flex:1}
+.mock .bd>.end{margin-top:auto}
+.mock .bd>.tag{align-self:flex-start}
+.mock .logos{display:flex;align-items:center;gap:12px}
+.mock .logos img{height:20px;width:auto}
+.mock .logos img.od{height:15px}
+.mock h3{font-size:20px;margin:2px 0 0}
+.mock table{font-size:13.5px}
+.ou{border:1px solid #DCDCE3;border-radius:10px;overflow:hidden;font-size:13px}
+.ou .nv{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--odoo);color:#fff;font-weight:600}
+.ou .nv img{width:18px;height:18px;background:#fff;border-radius:4px;padding:1px}
+.ou .rw{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;border-top:1px solid #F1F1F5}
+
+/* ideas */
+.ideas{list-style:none;padding:0;columns:3 380px;column-gap:36px;display:block}
+.ideas li{break-inside:avoid;display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ideas b{font:600 13px var(--fb);color:var(--mute);font-variant-numeric:tabular-nums}
+.ideas em{font:600 12.5px var(--fb);font-style:normal;color:var(--blue);white-space:nowrap}
+
+/* footer (site .footer) */
+.foot{border-top:1px solid var(--line);background:var(--white);padding-block:26px;font-size:13.5px;color:var(--mute)}
+.foot .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+.foot img{height:26px;width:auto;display:block}
+.foot .src{flex:1 1 420px;max-width:90ch}
+
+/* audit table */
+.aud td:first-child{width:44px;color:var(--mute);font-variant-numeric:tabular-nums}
+.aud td:nth-child(2){width:76px}
+.aud td:nth-child(3){width:36%}
+.aud td:last-child{white-space:nowrap;color:var(--blue);font-weight:600;font-size:13px}
+.flag{display:inline-block;margin-left:6px;font:600 11.5px/1 var(--fb);padding:4px 8px;border-radius:999px;background:var(--amber05);color:var(--amber);vertical-align:2px;white-space:nowrap}
+.nw{white-space:nowrap}
+@media(max-width:700px){
+  .aud thead{display:none}
+  .aud,.aud tbody{display:block}
+  .aud tr{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:10px;row-gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .aud tr:last-child{border-bottom:0}
+  .aud td{display:block;padding:0;border:0;width:auto!important;white-space:normal!important}
+  .aud td:first-child{grid-row:1 / span 4}
+  .aud td:nth-child(n+2){grid-column:2}
+  .aud td:nth-child(3){color:var(--ink);font-weight:600}
+  .aud td:nth-child(4)::before{content:"Fix · ";color:var(--mute);font-weight:600}
+}
+/* phone */
+@media(max-width:700px){
+  body{padding:8px 8px 16px}
+  .site{border-radius:14px}
+  .band{padding:40px 16px}
+  .hdr{padding:0 12px}
+  .hdr .in{gap:12px;min-height:58px}
+  .hdr .logo img{height:24px}
+  .hdr nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+  .hdr nav a{height:34px;padding:0 9px;font-size:13.5px}
+  .kpis{gap:10px;margin-top:28px}
+  .kpis>div{padding:14px}
+  .kpis b{font-size:24px}
+  .kpis span{font-size:12.5px}
+  .big{padding:22px 20px}
+  .aside{padding:20px}
+  .dt td:last-child{text-align:left}
+  th,td.num{white-space:normal}
+  table{font-size:14px}
+  .cta{margin-top:28px}
+}
+@media print{
+  html,body{background:#fff;padding:0}
+  .site{border:0;border-radius:0;box-shadow:none}
+  .hdr{position:static}
+  details.ap>div{display:block}
+  .cta{break-inside:avoid}
+}
 </style>
 </head>
 <body>
 
+<div class="site">
 
-<header class="band hero"><div class="in">
-  <div class="brandrow"><div class="logos"><img src="../assets/img/logo-horizontal-white.png" alt="TechNext"><i></i><img src="img/odoo-logo-white.png" alt="Odoo" class="od"></div>
-    <div class="pills"><span class="tag">Retainer plan v3 · 1 Dec 2026</span><span class="tag y">Draft · 9 decisions open</span><span class="tag">Nothing live</span></div></div>
-  <h1>BIR CAS retainer. <em>As low as ₱599 a day.</em></h1>
-  <p class="lead">The system and the TechNext team that runs the monthly BIR work, in one monthly fee. From the 1 Dec S&amp;M Alignment, checked against our Drive research and the market.</p>
-  <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
-    <div class="hot"><b>₱17,970</b><span>a month (₱599 × 30), billed in advance, 2 users + our team</span></div>
-    <div><b>20 / month</b><span>retainer closes to aim for</span></div>
-    <div><b>₱2.4M</b><span>monthly recurring by month 12 (240 clients × ₱10k blended)</span></div>
-    <div><b>₱0</b><span>recurring revenue today; every sale is a one-off project</span></div>
-  </div>
+<header class="hdr"><div class="in">
+  <a class="logo" href="#top" aria-label="TechNext retainer plan, top"><img src="../assets/img/logo-horizontal.png" alt="TechNext"></a>
+  <nav aria-label="Plan sections"><a href="#offer"><span>1</span>Offer</a><a href="#who"><span>2</span>Who</a><a href="#sell"><span>3</span>How we sell</a><a href="#days"><span>4</span>90 days</a><a href="#numbers"><span>5</span>Numbers</a><a href="#ads"><span>6</span>Ads</a><a href="#decide"><span>7</span>Decisions</a><a class="ap-link" href="#more">Appendix</a></nav>
 </div></header>
 
-<nav class="nav" aria-label="Plan sections"><div class="in">
-  <a href="#offer"><span>1</span>Offer</a><a href="#who"><span>2</span>Who</a><a href="#sell"><span>3</span>How we sell</a><a href="#days"><span>4</span>90 days</a><a href="#numbers"><span>5</span>Numbers</a><a href="#ads"><span>6</span>Ads</a><a href="#decide"><span>7</span>Decisions</a><a href="#more" style="color:var(--mute)">Appendix</a>
-</div></nav>
+<section class="band hero" id="top"><div class="in">
+  <div class="hero-top">
+    <div>
+      <p class="eyebrow"><b>Retainer plan v4</b><span>S&amp;M Alignment 1 Dec · audited 2 Dec 2026</span></p>
+      <h1>BIR CAS retainer, <span class="hl">as low as ₱599 a day</span></h1>
+      <p class="lead">The system and the TechNext team that runs the monthly BIR work, in one monthly fee. From the 1 Dec S&amp;M Alignment, checked against our Drive research and the market.</p>
+    </div>
+    <aside class="aside" aria-label="Plan status">
+      <h3>Plan status</h3>
+      <div class="row"><span>Stage</span><span class="tag t-w">Draft</span></div>
+      <div class="row"><span>Decisions open</span><span class="tag t-w">17 · due 5 Dec</span></div>
+      <div class="row"><span>Ads and pages</span><span class="tag">Nothing live</span></div>
+      <div class="row"><span>Approves</span><b>Neil · Sky</b></div>
+    </aside>
+  </div>
+  <div class="kpis">
+    <div class="hot"><b>₱17,970</b><span>a month (₱599 × 30), billed in advance, 2 users + our team</span></div>
+    <div><b>20 / month</b><span>retainer closes to aim for</span></div>
+    <div><b>₱1.9M–₱3.5M</b><span>monthly by month 12 · ≈193 clients (Jan pilot, then 20 a month, 3% churn) · low = all partner, high = all direct</span></div>
+    <div><b>₱0</b><span>recurring revenue today; every sale is a one-off project</span></div>
+  </div>
+</div></section>
 
 <section class="band" id="offer"><div class="in">
-  <div class="sec"><span class="no">1</span><h2>The offer</h2></div>
+  <div class="sec"><p class="eyebrow"><b>01</b> Offer</p><h2>One monthly fee, <span class="hl">system plus team</span></h2></div>
   <div class="offer">
-    <div class="big"><span class="tag" style="justify-self:start">Essentials · from the meeting</span>
-      <div class="price"><mark>₱599</mark><small> a day · ₱17,970 a month</small></div>
-      <ul><li>System for 2 users: invoicing and BIR e-invoicing set-up</li><li>One sales channel synced (e.g. Lazada)</li><li>Monthly 2307 / SAWT tie-out by our team</li><li>Monthly 15-minute check-in, reports on demand</li></ul>
-      <p class="note"><b>Terms</b> Billed monthly in advance (Odoo Subscriptions) · no minimum term, stop any month · client owns the data.</p></div>
+    <div class="big"><span class="tag">Essentials · from the meeting</span>
+      <div class="price"><strong>₱599 a day</strong><span>₱17,970 a month <em>· billed in advance</em></span></div>
+      <ul><li>System for 2 users: invoicing, set up for BIR e-invoicing</li><li>One sales channel synced (e.g. Lazada) <span class="flag">connector check · D11</span></li><li>Monthly 2307 / SAWT tie-out by our team</li><li>Monthly 15-minute check-in and set reports <span class="flag">limits · D11</span></li></ul>
+      <p class="note"><b>Terms</b> ₱17,970 a month billed in advance (Odoo Subscriptions) · client owns the data · VAT in or out, billing company and 2% withholding wait on D13 · set-up protection waits on D10 (if VAT-inclusive we net ₱16,045).</p></div>
     <div class="why">
-      <div><h3>Why it wins</h3><p class="lead2">Apps cost ₱490–₱3,590 but you do the work. Projects cost ₱200k+ up front. We are the system <b>plus</b> the people, priced next to a bookkeeper retainer.</p></div>
+      <div><h3>Why it wins</h3><p class="lead">Apps cost ₱490–₱3,590 but you do the work. Projects cost ₱200k+ up front. We are the system <b>plus</b> the people, priced next to a bookkeeper retainer.</p></div>
       <div class="tw"><table><thead><tr><th>Option</th><th>Price</th><th>Buyer gets</th></tr></thead><tbody>
         <tr><td>E-invoicing / tax apps</td><td class="num">₱490–₱3,590 /mo</td><td>Software only</td></tr>
         <tr><td>Bookkeeping retainer</td><td class="num">₱3,000–₱20,000 /mo</td><td>People, manual Excel</td></tr>
@@ -203,79 +345,92 @@ details.ap>div{padding-top:16px}
         <tr><td>One-off projects</td><td class="num">₱200k–₱999k+</td><td>Full project, 6 weeks to 2 months</td></tr>
       </tbody></table></div>
       <div class="other">
-        <div><span class="tag">Growth</span><b class="p">TBD · D3</b><span class="note">Up to 5 users, all channels + POS, CAS books</span></div>
-        <div><span class="tag t-o">Partner</span><b class="p">₱10k /client · D5</b><span class="note">Wholesale for accountants, or 15–25% commission</span></div>
-        <div><span class="tag t-ok">After a project</span><b class="p">TBD · D9</b><span class="note">Offered at go-live to every 5 Days* client</span></div>
+        <div class="card"><span class="tag">Growth</span><b class="p">TBD · D3</b><span class="note">Up to 5 users, all channels + POS, CAS books</span></div>
+        <div class="card"><span class="tag t-o">Partner</span><b class="p">₱10k /client · D5</b><span class="note">Wholesale for accountants, or 15–25% commission</span></div>
+        <div class="card"><span class="tag t-ok">After a project</span><b class="p">TBD · D9</b><span class="note">Offered at go-live to every 5 Days* client</span></div>
       </div>
     </div>
   </div>
 </div></section>
 
 <section class="band alt" id="who"><div class="in">
-  <div class="sec"><span class="no">2</span><h2>Who we sell to</h2></div>
+  <div class="sec"><p class="eyebrow"><b>02</b> Who</p><h2>Who we <span class="hl">sell to</span></h2></div>
   <div class="tw who"><table><tbody>
-    <tr><td><span class="tag t-ok">Main</span></td><td><b>Covered small businesses</b> · ₱3M–₱50M sales, 1–20 staff, online sellers and any CAS/CBA user · owner + finance person</td></tr>
+    <tr><td><span class="tag t-ok">Main</span></td><td><b>Covered small businesses</b> · ₱10M–₱50M sales first (₱217k a year is ~2% of sales; at ₱3M it is ~7%), 1–20 staff, online sellers and CAS/CBA users · owner + finance person</td></tr>
     <tr><td><span class="tag t-ok">Main</span></td><td><b>Accountant partners</b> · freelance bookkeepers, small firms, auditors with 10+ clients in Excel</td></tr>
-    <tr><td><span class="tag t-w">Later</span></td><td><b>Micro (&lt;₱3M)</b> · exempt from the mandate, served by cheap apps · lite tier only (D8)</td></tr>
+    <tr><td><span class="tag t-w">Later</span></td><td><b>₱3M–₱10M and micro (&lt;₱3M)</b> · price is heavy for them; micro is exempt from the mandate · lite tier only (D8)</td></tr>
     <tr><td><span class="tag t-x">Out</span></td><td><b>Large groups</b> · stay on the project offer</td></tr>
   </tbody></table></div>
-  <p class="hand" style="margin-top:14px">“Para ka lang nag-hire ng isang tao.” <span class="note" style="font-family:var(--fb)">Neil's line · ads say it in English</span></p>
+  <blockquote class="quote" style="margin-left:0;margin-right:0"><q>Para ka lang nag-hire ng isang tao.</q><span>Neil's line (“Like hiring just one person”) · ads say it in English</span></blockquote>
 </div></section>
 
 <section class="band" id="sell"><div class="in">
-  <div class="sec"><span class="no">3</span><h2>How we sell it</h2><p>Three channels, in this order.</p></div>
+  <div class="sec"><p class="eyebrow"><b>03</b> How we sell</p><h2>Three channels, <span class="hl">in this order</span></h2></div>
   <div class="g c3">
-    <div class="ch"><span class="k">Channel 1 · Ads</span><h3>Meta Leads ads to business owners</h3><ul><li>5 ads (section 6), Feed only, straight to the booking page</li><li>Test 3 price lines: ₱599/day vs ₱17,970/mo vs system + team</li><li>Booking page gets a retainer section</li><li>Fix the funnel first: 1 in 13 leads books today, aim 1 in 4</li></ul><p class="own">Rico (ads, page) · Sky approves · Jeric runs the 15-minute meetings</p></div>
-    <div class="ch"><span class="k">Channel 2 · Partners</span><h3>Accountants bring their clients</h3><ul><li>Monthly half-day accounting training, 20 seats → partner sign-up</li><li>List of 50 firms + 3-email sequence; accountant groups</li><li>Pitch: stop encoding, review instead; serve 2–3× more clients</li></ul>
-      <div class="tw"><table><tbody><tr><td><b>Partner</b> 1–9</td><td>15%, 12 months</td></tr><tr><td><b>Silver</b> 10–29</td><td>20% + listing</td></tr><tr><td><b>Gold</b> 30+</td><td>25% + co-branded ads</td></tr></tbody></table></div><p class="own">Proposal, waits on D5 · target 5 partners by 31 Jan</p></div>
-    <div class="ch"><span class="k">Channel 3 · Projects</span><h3>Attach it to every project client</h3><ul><li>Offer the retainer at go-live of every 5 Days* BIR CAS Set-Up</li><li>Covers the monthly 2307, SAWT and e-invoicing checks</li><li>Turns one-off projects into monthly revenue</li></ul><p class="own">Jeric offers · Neil's team delivers · price waits on D9</p></div>
+    <div class="card ch"><span class="k">Channel 1 · Ads</span><h3>Meta Leads ads to business owners</h3><ul><li>Launch 2 of the 5 ads first: the Page gets 2 free link posts a month (ads run as Page posts)</li><li>Price test, 2 lines: ₱599 a day vs ₱17,970 a month. All 5 ads use the daily line, so the monthly ad needs your OK first</li><li>Test rules: at least US$300 and 25 leads per line, decide after 14 days; stop a line at cost per good lead over US$20 or 0 meetings after US$300</li><li>Booking page gets a retainer section</li><li>Fix the funnel first: 1 in 13 leads books today, aim 1 in 4</li></ul><p class="own">Rico (ads, page) · Sky approves · Jeric runs the 15-minute meetings</p></div>
+    <div class="card ch"><span class="k">Channel 2 · Partners</span><h3>Accountants bring their clients</h3><ul><li>Monthly half-day accounting training, 20 seats → partner sign-up</li><li>List of 50 firms + 3-email sequence; accountant groups</li><li>Pitch: stop encoding, review instead; serve 2–3× more clients</li><li>Partner version: we run the system, the partner keeps the 2307 / SAWT work (D14)</li><li>Deal registration: a partner's client stays theirs for 90 days, even if they book from an ad (D14)</li></ul>
+      <div class="tw"><table><tbody><tr><td><b>Partner</b> 1–9</td><td>15%, 12 months</td></tr><tr><td><b>Silver</b> 10–29</td><td>20% + listing</td></tr><tr><td><b>Gold</b> 30+</td><td>25% + co-branded ads</td></tr></tbody></table></div><p class="own">Proposal, waits on D5 and D14 · 15% sits below the 20–30% market range (R7) · target 5 partners by 31 Jan</p></div>
+    <div class="card ch"><span class="k">Channel 3 · Projects</span><h3>Attach it to every project client</h3><ul><li>Offer the retainer at go-live of every 5 Days* BIR CAS Set-Up</li><li>Covers the monthly 2307, SAWT and e-invoicing checks</li><li>Turns one-off projects into monthly revenue</li><li>Offered after go-live only, so it never replaces the project</li></ul><p class="own">Jeric offers · Neil's team delivers · price waits on D9</p></div>
   </div>
 </div></section>
 
 <section class="band tint" id="days"><div class="in">
-  <div class="sec"><span class="no">4</span><h2>90 days</h2><p>Nothing launches before Neil sees it.</p></div>
+  <div class="sec"><p class="eyebrow"><b>04</b> 90 days</p><h2>The next <span class="hl">90 days</span></h2><p>Nothing launches before Neil sees it. Build ends before the 24 Dec–1 Jan holidays; partner firms are closed then. BIR review takes ~20 working days, so no client is promised “ready by 31 Dec”.</p></div>
   <div class="road">
-    <div class="now"><span class="d">1–14 Dec</span><h3>Unblock</h3><ul><li>Decisions D1–D9</li><li>Koko meeting 2 Dec, 11:00 PH</li><li>Email Switch Automation</li><li>Fix CRM stages</li></ul></div>
-    <div><span class="d">15–28 Dec</span><h3>Build</h3><ul><li>Booking-page retainer section</li><li>5 ads approved</li><li>Partner kit + emails</li><li>Subscription billing set up</li></ul></div>
-    <div><span class="d">29 Dec–25 Jan</span><h3>Launch</h3><ul><li>Meta Leads price test</li><li>First partner training</li><li>50 firms contacted</li><li>Pilot: 10 retainer clients</li></ul></div>
-    <div><span class="d">26 Jan–22 Feb</span><h3>Scale</h3><ul><li>Scale the winning ad</li><li>First case study (unnamed)</li><li>Retainer offered to every project</li><li>Hire an implementer at 6+ clients</li></ul></div>
+    <div class="now"><span class="d">1–7 Dec</span><h3>Unblock</h3><ul><li>Decisions D1–D16 by 5 Dec</li><li>Koko meeting 2 Dec, 11:00 PH</li><li>Email Switch Automation</li><li>Fix CRM stages + “good lead” field</li><li>Contract and tax pack drafted (D13)</li></ul></div>
+    <div><span class="d">8–23 Dec</span><h3>Build</h3><ul><li>Booking-page retainer section</li><li>2 launch ads approved</li><li>Partner kit + emails</li><li>Subscription billing set up</li><li>After-31-Dec message ready (D16)</li></ul></div>
+    <div><span class="d">2–25 Jan</span><h3>Launch</h3><ul><li>Meta Leads price test, 2 ads</li><li>First partner training (after 6 Jan)</li><li>50 firms contacted</li><li>Pilot: 3–5 clients, intake capped (D12)</li></ul></div>
+    <div><span class="d">26 Jan–22 Feb</span><h3>Scale</h3><ul><li>Scale the line that passes the test rules</li><li>First case study (unnamed)</li><li>Retainer offered to every project after go-live</li><li>Implementer hired at 4 clients (D12)</li></ul></div>
   </div>
 </div></section>
 
 <section class="band" id="numbers"><div class="in">
-  <div class="sec"><span class="no">5</span><h2>Numbers</h2><p>North star: active paying retainer clients and their monthly revenue, reviewed weekly.</p></div>
+  <div class="sec"><p class="eyebrow"><b>05</b> Numbers</p><h2>The <span class="hl">numbers</span></h2><p>North star: active paying retainer clients and their monthly revenue, reviewed weekly.</p></div>
   <div class="g c2">
     <div><h3>Targets</h3><div class="tw"><table><tbody>
       <tr><td>Cost per good lead</td><td class="num">US$12 → US$10</td></tr>
       <tr><td>Lead → meeting</td><td class="num">1 in 13 → 1 in 4</td></tr>
-      <tr><td>Meeting → client</td><td class="num">1 in 4</td></tr>
-      <tr><td>Pilot clients by 31 Jan</td><td class="num">10</td></tr>
-      <tr><td>Monthly churn</td><td class="num">&lt; 3%</td></tr></tbody></table></div></div>
+      <tr><td>Meeting → client <span class="note">(no data yet: 1 client closed so far)</span></td><td class="num">1 in 6 → 1 in 4</td></tr>
+      <tr><td>Pilot clients by 31 Jan</td><td class="num">3–5</td></tr>
+      <tr><td>Monthly churn <span class="note">(review if over 5% two months running)</span></td><td class="num">&lt; 3%</td></tr>
+      <tr><td>Good lead <span class="note">= real name, email, phone, company, ₱10M+ sales</span></td><td class="num">CRM field</td></tr></tbody></table></div>
+    <h3 style="margin-top:22px">Revenue by month 12</h3><div class="tw"><table><tbody>
+      <tr><td>Meeting figure · 240 × ₱10k, no churn, no ramp</td><td class="num">₱2.4M</td></tr>
+      <tr><td>Jan pilot 4, then 20 a month, 3% churn</td><td class="num">≈193 clients</td></tr>
+      <tr><td>193 clients, all direct (₱17,970)</td><td class="num">₱3.5M /mo</td></tr>
+      <tr><td>193 clients, all partner (₱10k)</td><td class="num">₱1.9M /mo</td></tr>
+      <tr><td>If the price includes VAT</td><td class="num">÷ 1.12</td></tr></tbody></table></div></div>
     <div><h3>Ad budget for 20 closes a month</h3><div class="tw"><table><tbody>
       <tr><td>Meetings needed</td><td class="num">80</td></tr>
       <tr><td>Good leads needed</td><td class="num">320</td></tr>
       <tr><td>Spend at target conversion</td><td class="num">≈ US$3,840 /mo</td></tr>
       <tr><td>Spend at today's conversion</td><td class="num">≈ US$12,500 /mo</td></tr>
-      <tr><td>Staff cost covered by</td><td class="num">≈ 3 clients per ₱45k hire</td></tr></tbody></table></div><p class="note" style="margin-top:6px">Fix conversion before spending more; partners lower the paid need.</p></div>
+      <tr><td>Cost per client · today / target</td><td class="num">≈ ₱36k / ₱11k</td></tr>
+      <tr><td>Payback on revenue · today / target</td><td class="num">2 months / 0.6</td></tr></tbody></table></div><p class="note" style="margin-top:10px">Fix conversion before spending more; partners lower the paid need. Payback on profit needs the cost to serve (D11).</p>
+    <h3 style="margin-top:22px">Capacity for 20 clients a month</h3><div class="tw"><table><tbody>
+      <tr><td>Set-up work · 20 × ~5 days</td><td class="num">≈ 100 days ≈ 5 people</td></tr>
+      <tr><td>Jeric's meetings · 80 a month</td><td class="num">≈ 4 every working day</td></tr>
+      <tr><td>One hire, ₱45k + ~27% statutory and 13th month</td><td class="num">≈ 4 clients</td></tr>
+      <tr><td>Proposal until hires land</td><td class="num">max 3 new clients a week</td></tr></tbody></table></div><p class="note" style="margin-top:10px">A cap of 3 a week is ≈13 clients a month, so 20 a month needs the hires first. Set-up is unpaid under “stop any month” (D10); intake cap, hire trigger and a calling assistant wait on D12.</p></div>
   </div>
 </div></section>
 
 <section class="band alt" id="ads"><div class="in">
-  <div class="sec"><span class="no">6</span><h2>Sample ads</h2><p>4:5 Meta ads in the approved ad frame, price highlighted. Audited, drafts, nothing posted.</p></div>
+  <div class="sec"><p class="eyebrow"><b>06</b> Ads</p><h2>Sample <span class="hl">ads</span></h2><p>4:5 Meta ads in the approved ad frame, price highlighted. Audited drafts, nothing posted. Their fine print says “no lock&#8209;in”, which the copy rules ban (D15).</p></div>
   <div class="gal"><figure class="shot"><img src="img/391-technext-retainer-price-a-day-ad-4x5.jpg" alt="391 · Price angle" loading="lazy"><figcaption><b>391 · Price angle</b>Owners · system + team for ₱599 a day.</figcaption></figure><figure class="shot"><img src="img/392-technext-retainer-skip-setup-bill-ad-4x5.jpg" alt="392 · Anchor angle" loading="lazy"><figcaption><b>392 · Anchor angle</b>Owners, finance · vs a ₱100,000+ project.</figcaption></figure><figure class="shot"><img src="img/393-technext-retainer-hire-a-system-ad-4x5.jpg" alt="393 · Online sellers" loading="lazy"><figcaption><b>393 · Online sellers</b>Orders flow into one BIR CAS.</figcaption></figure><figure class="shot"><img src="img/394-technext-retainer-stop-encoding-ad-4x5.jpg" alt="394 · Partner ad" loading="lazy"><figcaption><b>394 · Partner ad</b>Accountants, bookkeepers · Partner Program.</figcaption></figure><figure class="shot"><img src="img/395-technext-retainer-track-2307-ad-4x5.jpg" alt="395 · 2307 angle" loading="lazy"><figcaption><b>395 · 2307 angle</b>Online sellers · marketplace 2307s.</figcaption></figure></div>
 </div></section>
 
 <section class="band" id="decide"><div class="in">
-  <div class="sec"><span class="no">7</span><h2>Decisions needed</h2><p>Neil and Sky, by 5 Dec.</p></div>
+  <div class="sec"><p class="eyebrow"><b>07</b> Decisions</p><h2>Decisions <span class="hl">needed</span></h2><p>Neil and Sky, by 5 Dec. D10–D16 come from the 2 Dec audit (appendix G).</p></div>
   <div class="g c2">
-    <div class="tw"><table><tbody>
+    <div class="tw"><table class="dt"><tbody>
       <tr><td class="num">D1</td><td><b>Show ₱599 in ads?</b> Breaks the 10 Nov no-public-price rule</td><td><span class="tag t-w">Neil · Sky</span></td></tr>
       <tr><td class="num">D2</td><td><b>Language</b> · ads stay English</td><td><span class="tag t-w">Neil</span></td></tr>
       <tr><td class="num">D3</td><td><b>What Essentials includes</b> · users, channels, hours, Growth price</td><td><span class="tag t-w">Neil</span></td></tr>
       <tr><td class="num">D4</td><td><b>Exit terms</b> · “stop any month” in the contract</td><td><span class="tag t-w">Neil</span></td></tr>
       <tr><td class="num">D5</td><td><b>Partner pay</b> · ₱10k wholesale or 15–25% tiers</td><td><span class="tag t-w">Neil · Sky</span></td></tr>
     </tbody></table></div>
-    <div class="tw"><table><tbody>
+    <div class="tw"><table class="dt"><tbody>
       <tr><td class="num">D6</td><td><b>Per-user price</b> · ₱1,700 each or for both</td><td><span class="tag t-w">Neil</span></td></tr>
       <tr><td class="num">D7</td><td><b>Ad budget</b> · start smaller than US$3,840</td><td><span class="tag t-w">Sky</span></td></tr>
       <tr><td class="num">D8</td><td><b>Audience</b> · add micro sellers and freelancers?</td><td><span class="tag t-w">Sky</span></td></tr>
@@ -283,17 +438,35 @@ details.ap>div{padding-top:16px}
       <tr><td class="num">5 Days*</td><td><b>Can ads say 5 Days* for the retainer?</b> · set-up timing not confirmed</td><td><span class="tag t-w">Neil</span></td></tr>
     </tbody></table></div>
   </div>
+  <div class="g c2" style="margin-top:6px">
+    <div class="tw"><table class="dt"><tbody>
+      <tr><td class="num">D10</td><td><b>Set-up protection</b> · set-up fee, 3-month minimum, or payback on early exit</td><td><span class="tag t-x">Neil · Sky</span></td></tr>
+      <tr><td class="num">D11</td><td><b>Essentials limits and cost</b> · invoices, channels, companies, hours, overage; Odoo plan (Standard can't run custom modules) and real licence cost</td><td><span class="tag t-x">Neil</span></td></tr>
+      <tr><td class="num">D12</td><td><b>Capacity</b> · weekly intake cap, hire at 4 clients, calling assistant for Jeric</td><td><span class="tag t-x">Sky · Neil</span></td></tr>
+      <tr><td class="num">D13</td><td><b>Contract and tax pack</b> · VAT in or out, SG or PH billing, 2% withholding, data privacy agreement, liability, exit checklist</td><td><span class="tag t-x">Neil + lawyer</span></td></tr>
+    </tbody></table></div>
+    <div class="tw"><table class="dt"><tbody>
+      <tr><td class="num">D14</td><td><b>Partner scope</b> · partner keeps the tax work, 90-day deal registration, minimum client price</td><td><span class="tag t-w">Neil · Sky</span></td></tr>
+      <tr><td class="num">D15</td><td><b>“Lock-in” wording</b> · rule bans it, ad fine print uses it; if the rule stays, 5 ads are re-rendered</td><td><span class="tag t-w">Sky</span></td></tr>
+      <tr><td class="num">D16</td><td><b>After 31 Dec</b> · message once the deadline passes</td><td><span class="tag t-w">Sky · Neil</span></td></tr>
+      <tr><td class="num">Check</td><td><b>Does a new CAS bring a business under e-invoicing?</b> · unconfirmed, never claim either way</td><td><span class="tag t-w">Neil</span></td></tr>
+    </tbody></table></div>
+  </div>
   <h3 style="margin-top:22px">This week</h3>
   <div class="tw"><table><tbody>
     <tr><td><b>Rico</b></td><td>Offer doc, ads, booking-page section; check the Koko deck</td><td><span class="tag t-ok">In progress</span></td></tr>
     <tr><td><b>Jeric</b></td><td>Record Koko (10:00 Bangkok / 11:00 PH); email Switch Automation; brief Sky</td><td><span class="tag">This week</span></td></tr>
-    <tr><td><b>Neil</b></td><td>Answer D1–D9; implementation capacity plan</td><td><span class="tag t-w">Open</span></td></tr></tbody></table></div>
+    <tr><td><b>Neil</b></td><td>Answer D1–D16; capacity plan; contract and tax pack with a lawyer</td><td><span class="tag t-w">Open</span></td></tr></tbody></table></div>
+  <div class="cta">
+    <div><h2>Answer <span class="nw">D1–D16</span> <span class="hl">by 5 Dec</span></h2><p>Ads, the booking-page section and the partner kit are built on 8–23 Dec only after Neil and Sky answer. Nothing goes live before Neil sees it.</p></div>
+    <div class="acts"><a class="btn btn-white" href="#decide">Review the decisions <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a class="btn btn-ow" href="#more">Open the appendix</a></div>
+  </div>
 </div></section>
 
 <section class="band alt" id="more"><div class="in">
-  <div class="sec"><h2>Appendix</h2><p>Detail behind the plan. Click to open.</p></div>
+  <div class="sec"><p class="eyebrow">Appendix</p><h2>Detail behind <span class="hl">the plan</span></h2><p>Open a row for the research, funnel moves, copy rules, drafts, meeting math, the 2 Dec audit and all 61 meeting ideas.</p></div>
 
-  <details class="ap"><summary>A · Research <span>8 findings, sources</span></summary><div><div class="g c4">
+  <details class="ap"><summary>A · Research <span>10 findings, sources</span></summary><div><div class="g c4">
     <div class="rs"><h3><span class="r">R1</span>Micro is exempt</h3><p>RR 26-2025 keeps 31 Dec 2026 for small, medium and large e-commerce sellers, LTS and CAS/CBA users. Micro (&lt;₱3M) may opt in.</p><p class="do">Target ₱3M+ sellers. Never tell a micro shop it must switch.</p><p class="src"><a href="https://www.grantthornton.com.ph/technical-alerts/tax-alert/2026/bir-issues-guidelines-on-electronic-invoicing-retains-31-dec-2026-deadline/" target="_blank" rel="noopener">Grant Thornton</a> · <a href="https://www.aureadalaw.com/post/bir-e-invoicing-deadline-december-31-2026-is-your-business-covered" target="_blank" rel="noopener">Aureada Law</a></p></div>
     <div class="rs"><h3><span class="r">R2</span>Nobody is accredited</h3><p>The BIR has accredited no e-invoicing provider. PTI review takes about 20 working days.</p><p class="do">Say “start now”, never “ready by 31 Dec”.</p><p class="src">Drive 37 · <a href="https://kpmg.com/us/en/taxnewsflash/news/2026/09/philippines-e-invoicing-required-dec-31-2026.html" target="_blank" rel="noopener">KPMG</a></p></div>
     <div class="rs"><h3><span class="r">R3</span>Software is cheap</h3><p>Oojeema ₱490–₱2,800, EBS ₱998–₱3,590, GR8 from ₱799, Juan ₱2,000, Xero/QBO ₱770–₱1,650, ODIS from ₱1,999 per user.</p><p class="do">Compare with a bookkeeper + app, not with apps.</p><p class="src"><a href="https://www.ebsinvoicing.com/ph/" target="_blank" rel="noopener">EBS</a> · <a href="https://oojeema.com/" target="_blank" rel="noopener">Oojeema</a> · <a href="https://www.odis.ph/" target="_blank" rel="noopener">ODIS</a></p></div>
@@ -302,56 +475,69 @@ details.ap>div{padding-top:16px}
     <div class="rs"><h3><span class="r">R6</span>Online sellers already file</h3><p>RR 16-2023: platforms withhold 1% on half of remittances and issue 2307s; under ₱500k a year is exempt.</p><p class="do">Lead the seller ad with 2307 tracking.</p><p class="src"><a href="https://pwc.com/ph/en/tax/tax-publications/taxwise-or-otherwise/2024/when-the-bir-says-mine-to-online-sellers.html" target="_blank" rel="noopener">PwC</a></p></div>
     <div class="rs"><h3><span class="r">R7</span>Partners want tiers</h3><p>Partner pay clusters at 20–30% recurring for 12–24 months; referred clients churn 18–37% less.</p><p class="do">3 tiers + listing + deal registration.</p><p class="src"><a href="https://www.rewardful.com/articles/affiliate-commission-explained" target="_blank" rel="noopener">Rewardful</a> · <a href="https://xero.com/us/partner-programme" target="_blank" rel="noopener">Xero</a></p></div>
     <div class="rs"><h3><span class="r">R8</span>Our funnel leaks</h3><p>Good lead ≈ US$12; traffic ads and Reels brought ~0 leads; 1 in 13 leads books; 63% of CRM records junk.</p><p class="do">Leads objective, Feed only; fix CRM first.</p><p class="src">Drive 26, 28, 17</p></div>
+    <div class="rs"><h3><span class="r">R9</span>Odoo plan decides the cost</h3><p>Odoo's Standard cloud plan runs no custom modules; a BIR module needs the Custom plan or Odoo.sh, which cost more per user. Shopee has an official connector; Lazada on Standard is unconfirmed.</p><p class="do">Price the system after Neil confirms the build (D11).</p><p class="src"><a href="https://www.odoo.com/pricing-plan" target="_blank" rel="noopener">Odoo pricing</a> · <a href="https://www.odoo.com/documentation/19.0/applications/sales/sales/shopee_connector/setup.html" target="_blank" rel="noopener">Shopee connector</a></p></div>
+    <div class="rs"><h3><span class="r">R10</span>CAS users are covered</h3><p>RR 26-2025 lists CAS/CBA users among those due by 31 Dec 2026. Whether adopting a CAS alone brings a business under the mandate is unconfirmed. Stopping a CAS needs a BIR notice; books are kept 10 years.</p><p class="do">Never claim it either way; build the exit checklist (D13).</p><p class="src"><a href="https://www.pwc.com/ph/en/tax/tax-publications/tax-alerts/2025/tax-alert-29.html" target="_blank" rel="noopener">PwC</a> · <a href="https://assets.kpmg.com/content/dam/kpmg/ph/pdf/InTAX/2021/RMO%20No.%209-2021.pdf" target="_blank" rel="noopener">RMO 9-2021</a></p></div>
   </div><p class="note" style="margin-top:10px">The “₱15,000 a month + ₱100,000 set-up” quote came from one prospect, not our competitor research. Ads say “₱100,000+ up front” for projects, which research supports (₱200k+).</p></div></details>
 
   <details class="ap"><summary>B · Funnel moves (AARRR) <span>owner and tool per stage</span></summary><div><div class="g c5">
-    <div class="st"><div class="hd"><img src="img/crm.svg" alt=""><h3>Acquisition</h3></div><ul><li>Meta Leads, Feed only (Rico)</li><li>Google long-tail: “e-invoicing small business”, “2307 tracking”</li><li>BIR guide articles</li><li>Accountant groups, LinkedIn</li></ul><p class="sk">ads · ad-creative · ai-seo</p></div>
-    <div class="st"><div class="hd"><img src="img/appointment.svg" alt=""><h3>Activation</h3></div><ul><li>Retainer section, in-page calendar</li><li>Meeting ends in a written plan (Jeric)</li><li>First invoice issued = aha moment</li><li>CRM: email + phone required</li></ul><p class="sk">cro · onboarding · Odoo CRM</p></div>
-    <div class="st"><div class="hd"><img src="img/mass_mailing.svg" alt=""><h3>Retention</h3></div><ul><li>Monthly BIR deadline email + report</li><li>Quarterly review</li><li>Pause or downgrade instead of cancel</li><li>Win-back at the next deadline</li></ul><p class="sk">emails · churn-prevention</p></div>
-    <div class="st"><div class="hd"><img src="img/accountant.svg" alt=""><h3>Referral</h3></div><ul><li>Training → partner sign-up</li><li>Partner listing on technext.asia</li><li>Client referral: 1 month free each (D5)</li><li>Partner tag on every lead</li></ul><p class="sk">referrals · Odoo CRM</p></div>
-    <div class="st"><div class="hd"><img src="img/sale_subscription.svg" alt=""><h3>Revenue</h3></div><ul><li>Essentials → Growth upsell</li><li>Retainer on every project</li><li>Annual prepay test in January</li><li>Van Westendorp price survey, 20 answers</li></ul><p class="sk">pricing · ab-testing · revops</p></div>
+    <div class="st"><div class="hd"><i>1</i><h3>Acquisition</h3></div><ul><li>Meta Leads, Feed only (Rico)</li><li>Google long-tail: “e-invoicing small business”, “2307 tracking”</li><li>BIR guide articles</li><li>Accountant groups, LinkedIn</li></ul><p class="sk">ads · ad-creative · ai-seo</p></div>
+    <div class="st"><div class="hd"><i>2</i><h3>Activation</h3></div><ul><li>Retainer section, in-page calendar</li><li>Meeting ends in a written plan (Jeric)</li><li>First invoice issued = aha moment</li><li>CRM: email + phone required</li></ul><p class="sk">cro · onboarding · Odoo CRM</p></div>
+    <div class="st"><div class="hd"><i>3</i><h3>Retention</h3></div><ul><li>Monthly BIR deadline email + report</li><li>Quarterly review</li><li>Pause instead of cancel (a lite tier to downgrade to waits on D8)</li><li>Win-back at the next deadline</li></ul><p class="sk">emails · churn-prevention</p></div>
+    <div class="st"><div class="hd"><i>4</i><h3>Referral</h3></div><ul><li>Training → partner sign-up</li><li>Partner listing on technext.asia</li><li>Client referral: 1 month credit after 3 paid months (D5)</li><li>Partner tag on every lead</li></ul><p class="sk">referrals · Odoo CRM</p></div>
+    <div class="st"><div class="hd"><i>5</i><h3>Revenue</h3></div><ul><li>Essentials → Growth upsell</li><li>Retainer on every project</li><li>Annual prepay test in January</li><li>Van Westendorp price survey before the ads, 40+ answers</li></ul><p class="sk">pricing · ab-testing · revops</p></div>
   </div></div></details>
 
-  <details class="ap"><summary>C · Copy rules and guardrails <span>what ads and pages may say</span></summary><div><div class="g c2">
+  <details class="ap"><summary>C · Copy rules and guardrails <span>what ads and pages may say</span></summary><div><div class="g c2 rules">
     <ul><li>English ads, command CTAs, no colons, no questions; first 3 words carry the hook.</li><li>Name BIR CAS in the headline; the sub-line names e-invoicing.</li><li>Never “compliant”, “accredited”, “approved”, “guaranteed”; no BIR logo.</li><li>“15-minute online meeting”, never “call”. Only the 31 Dec deadline. No client names, no people.</li><li>Daily price always beside the monthly one.</li></ul>
-    <ul><li><b>Micro is exempt.</b> Never tell a &lt;₱3M shop it must switch.</li><li><b>Promise the start, not the finish.</b> PTI review takes ~20 working days.</li><li><b>No “lock-in” talk</b> in any copy.</li><li><b>Rule conflict:</b> 3 Nov says no e-invoicing in ads; 30 Nov says the sub-line names it. This plan follows 30 Nov.</li><li><b>Capacity before scale:</b> implementer at 6+ clients.</li></ul>
+    <ul><li><b>Micro is exempt.</b> Never tell a &lt;₱3M shop it must switch.</li><li><b>Promise the start, not the finish.</b> PTI review takes ~20 working days.</li><li><b>No “lock-in” talk</b> in any copy. The 5 ads break this today (D15).</li><li><b>Rule conflict:</b> 3 Nov says no e-invoicing in ads; 30 Nov says the sub-line names it. This plan follows 30 Nov.</li><li><b>Capacity before scale:</b> max 3 new clients a week, implementer at 4 clients (D12).</li></ul>
   </div></div></details>
 
-  <details class="ap"><summary>D · Email, partner page and booking drafts <span>3 sample materials</span></summary><div><div class="g c3">
+  <details class="ap"><summary>D · Email, partner page and booking drafts <span>3 sample materials</span></summary><div><div class="g c3 mocks">
     <div class="mock"><div class="bar"><div><span class="note">From</span> Jeric · TechNext</div><div><span class="note">To</span> Switch Automation</div><div><b>Subject</b> Your BIR CAS in one monthly fee</div></div>
-      <div class="bd"><div class="logos"><img src="../assets/img/logo-horizontal.png" alt="TechNext"><img src="img/odoo-logo.png" alt="Odoo" class="od"></div><p>Hi [Name],</p><p>Thanks for your time. Here is a simpler way to start BIR e-invoicing now, before the 31 December deadline.</p><p>Instead of a large set-up fee, we run it as one monthly retainer: the system for your users and our team doing the monthly checks, as low as <b>₱599 a day</b> (₱17,970 a month), billed monthly, stop any month.</p><p>Pick a slot for a 15-minute online meeting and we will map your next steps.</p><p><a class="btn" href="https://technext.asia/" target="_blank" rel="noopener">Pick a 15-minute slot</a></p><p class="note">Price waits on D1</p></div></div>
+      <div class="bd"><div class="logos"><img src="../assets/img/logo-horizontal.png" alt="TechNext"><img src="img/odoo-logo.png" alt="Odoo" class="od"></div><p>Hi [Name],</p><p>Thanks for your time. Here is a simpler way to start your BIR e-invoicing work now.</p><p>Instead of a large set-up fee, we run it as one monthly retainer: the system for your users and our team doing the monthly checks, as low as <b>₱599 a day</b> (₱17,970 a month), billed monthly, stop any month.</p><p>Pick a slot for a 15-minute online meeting and we will map your next steps.</p><p class="end"><a class="btn" href="https://technext.asia/" target="_blank" rel="noopener">Pick a 15-minute slot <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></p><p class="note">Price waits on D1</p></div></div>
     <div class="mock"><div class="bd"><div style="display:flex;justify-content:space-between;align-items:center"><div class="logos"><img src="../assets/img/logo-horizontal.png" alt="TechNext"><img src="img/odoo-logo.png" alt="Odoo" class="od"></div><span class="tag t-o">Partner Program</span></div>
-      <h3 style="font-size:20px">Grow your bookkeeping practice without more encoding</h3>
+      <h3>Grow your bookkeeping practice without more encoding</h3>
       <ul><li>Move each client onto one system with TechNext</li><li>Reports come from the system; you review</li><li>Clients get ready for BIR e-invoicing</li><li>You earn on every client, every month</li></ul>
-      <p style="margin-top:auto"><span class="btn">Apply as a partner today</span> <span class="note">tiers wait on D5</span></p></div></div>
-    <div class="mock"><div class="bd"><span class="tag">Booking page · retainer section</span><h3 style="font-size:20px">Your BIR CAS plus our team, as low as ₱599 a day</h3><p>System for 2 users plus the TechNext team, ₱17,970 billed monthly. Stop any month.</p>
+      <div class="tw"><table><thead><tr><th>Tier</th><th>Clients</th><th>You earn</th></tr></thead><tbody><tr><td><b>Partner</b></td><td>1–9</td><td>15%, 12 months</td></tr><tr><td><b>Silver</b></td><td>10–29</td><td>20% + listing</td></tr><tr><td><b>Gold</b></td><td>30+</td><td>25% + co-branded ads</td></tr></tbody></table></div>
+      <p class="end"><span class="btn">Apply as a partner today <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></p><p class="note">Tiers wait on D5</p></div></div>
+    <div class="mock"><div class="bd"><span class="tag">Booking page · retainer section</span><h3>Your BIR CAS plus our team, as low as ₱599 a day</h3><p>System for 2 users plus the TechNext team, ₱17,970 billed monthly. Stop any month.</p>
       <div class="ou"><div class="nv"><img src="img/appointment.svg" alt="">Book a 15-minute online meeting</div><div class="rw"><span>Mon 7 Dec</span><span>10:00 · 14:00</span></div><div class="rw"><span>Tue 8 Dec</span><span>11:00 · 15:00</span></div><div class="rw"><span>Wed 9 Dec</span><span>10:30</span></div></div>
-      <p class="note" style="margin-top:auto">CTA label “Talk to BIR Expert Adviser”.</p></div></div>
+      <p class="end"><span class="btn">Talk to BIR Expert Adviser <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></p><p class="note">Same CTA label as the live site and the ads.</p></div></div>
   </div></div></details>
 
-  <details class="ap"><summary>E · Meeting math <span>figures as said on 1 Dec</span></summary><div><div class="g c2">
+  <details class="ap"><summary>E · Meeting math <span>figures as said on 1 Dec, corrected 2 Dec</span></summary><div><div class="g c2">
     <div class="tw"><table><tbody>
-      <tr><td>Price build-up</td><td class="num">₱2k system + ₱16k service ≈ ₱18k</td></tr>
-      <tr><td>One accountant, 56 clients × ₱10k</td><td class="num">₱560k /mo</td></tr>
+      <tr><td>Price build-up <span class="note">(2 users × ₱1,700 = ₱3,400, D6 / D11)</span></td><td class="num">₱2k system + ₱16k service ≈ ₱18k</td></tr>
+      <tr><td>One accountant, 56 clients × ₱10k <span class="note">(the accountant's billings, not ours)</span></td><td class="num">₱560k /mo</td></tr>
       <tr><td>Jeric quota 30 × ₱18k</td><td class="num">₱540k /mo</td></tr>
       <tr><td>100 clients × ₱10k</td><td class="num">₱1M /mo</td></tr>
-      <tr><td>20/mo × 12 = 240 × ₱10k</td><td class="num">₱2.4M /mo</td></tr></tbody></table></div>
+      <tr><td>20/mo × 12 = 240 × ₱10k <span class="note">(no churn; ≈193 with ramp + 3% churn)</span></td><td class="num">₱2.4M /mo</td></tr></tbody></table></div>
     <div class="tw"><table><tbody>
-      <tr><td>CAC now</td><td class="num">≈ ₱11k (16 leads × ₱700)</td></tr>
-      <tr><td>Payback at ₱17,970</td><td class="num">&lt; 1 month</td></tr>
-      <tr><td>₱45k salary covered by</td><td class="num">≈ 3 clients</td></tr>
-      <tr><td>+3 staff (₱135k) covered by</td><td class="num">≈ 8 clients</td></tr>
+      <tr><td>Cost per client today · 52 leads × ₱700</td><td class="num">≈ ₱36k</td></tr>
+      <tr><td>Cost per client at target · 16 leads × ₱700</td><td class="num">≈ ₱11k</td></tr>
+      <tr><td>Payback on revenue · today / target</td><td class="num">2 months / 0.6</td></tr>
+      <tr><td>₱45k hire, loaded (+27%), vs ₱16,045 ex-VAT</td><td class="num">≈ 4 clients</td></tr>
+      <tr><td>+3 staff (₱135k), loaded</td><td class="num">≈ 11 clients</td></tr>
       <tr><td>12-month churn target</td><td class="num">&lt; 3% a month</td></tr></tbody></table></div>
   </div></div></details>
 
   <details class="ap"><summary>F · Every idea from the meeting <span>61 points → where they live</span></summary><div><ul class="ideas"><li><b>00:00</b><span>Open a subscription offer; bigger opportunity than one-off projects</span><em>1 Offer</em></li><li><b>00:30</b><span>Jewelry/silver retailer: ₱200k one-time offer → convert to retainer</span><em>3 How we sell</em></li><li><b>01:10</b><span>Accountant with 56 manual clients × ₱10k = ₱560k a month</span><em>3 Ads</em></li><li><b>01:35</b><span>Many accounting firms run retainerships the same way</span><em>3 Ads</em></li><li><b>02:05</b><span>Message: like paying one person, but it makes life easier for the company and users</span><em>C Rules</em></li><li><b>02:44</b><span>Jeric: instead of a big payment, it's adding one person, monthly, like a minimum wage</span><em>C Rules</em></li><li><b>03:22</b><span>Like a retainer accountant, so you don't need to hire one</span><em>C Rules</em></li><li><b>03:28</b><span>Partner with accountants; two marketing tracks; accountants are the first audience</span><em>3 Ads</em></li><li><b>03:59</b><span>Their pain: Excel encoding, weekly reports, not BIR-ready, need a system</span><em>3 Ads</em></li><li><b>04:35</b><span>On Odoo they oversee; reports automatic; double or triple clients (56 → 150)</span><em>3 Ads</em></li><li><b>05:12</b><span>Partnership program for freelance accountants, bookkeepers, auditors (land first)</span><em>3 Ads</em></li><li><b>05:38</b><span>Bookkeeper story: 20 clients max alone → +10/20/30 with a system</span><em>6 Ads</em></li><li><b>06:23</b><span>E-invoicing now required; fear of losing retainer clients; wants a system partner to top up</span><em>3 Ads</em></li><li><b>07:22</b><span>Partner keeps a small margin; all clients on system; easier work + more clients + every client ready</span><em>3 Partners</em></li><li><b>08:06</b><span>Database stays the client's own, on Odoo</span><em>1 Offer</em></li><li><b>08:06</b><span>Swap the one-time ₱250k setup for the word partnership: small per client, big in volume</span><em>1 Offer</em></li><li><b>08:52</b><span>Rico writes the documentation</span><em>7 This week</em></li><li><b>08:54</b><span>Second concept: small companies; competitor quoted ₱15k/mo + ₱100k implementation, unaffordable</span><em>3 Partners</em></li><li><b>09:23</b><span>Build-up: one salary > ₱15k; 2 users ≈ ₱1,700 → ₱2k system + ₱16k service = ₱18k/mo</span><em>1 Offer</em></li><li><b>09:52</b><span>Small per client; ×10/20/100 it's big; clients stay long-term</span><em>5 Numbers</em></li><li><b>10:28</b><span>Market to no-budget buyers: costs like one person; plain layman's words</span><em>C Rules</em></li><li><b>10:46</b><span>Small-biz story: 3 staff, overtime, need 1 more person, Lazada integration; tell the boss the benefits</span><em>6 Ads</em></li><li><b>11:22</b><span>Pitch: ready for BIR + easier life + channels flow into ERP + easy reports, for one salary</span><em>C Rules</em></li><li><b>11:59</b><span>Jeric: lead with value, not the subscription amount; integration included delighted the prospect</span><em>C Rules</em></li><li><b>12:24</b><span>Magic of 9: ₱19,999 / ₱17,999 monthly</span><em>1 Offer</em></li><li><b>12:39</b><span>Build it up first before pushing</span><em>4 90 days</em></li><li><b>12:48</b><span>Rico needs clear documentation of what to promote</span><em>7 This week</em></li><li><b>13:08</b><span>Claude prompt: campaign for small/super-small, retainer = service + licence, Tagalog first, benefit opening, then translate</span><em>7 This week</em></li><li><b>13:47</b><span>“8%” mentioned (unclear)</span><em>7 D5</em></li><li><b>13:47</b><span>Jeric discusses the idea with Sky</span><em>7 This week</em></li><li><b>14:07</b><span>Daily framing: ₱18,000 ÷ 30; cheaper than coffee</span><em>1 Offer</em></li><li><b>14:36</b><span>Ad line: compliance, as low as ₱600 a day; no-brainer; owners think in daily income</span><em>C Rules</em></li><li><b>15:32</b><span>E-commerce now covered by EIS; many complaints on Facebook</span><em>3 Partners</em></li><li><b>15:40</b><span>Like one Jollibee/McDonald's meal; compare to daily revenue</span><em>C Rules</em></li><li><b>16:02</b><span>Deactivate any time, so no pressure</span><em>1 Offer</em></li><li><b>16:11</b><span>639 / 649 magic numbers → ₱599 a day</span><em>1 Offer</em></li><li><b>16:43</b><span>No 2-3 year lock; advance payment; BIR registration makes clients stay</span><em>1 Offer</em></li><li><b>17:41</b><span>“₱599, comply with your BIR”; target e-commerce</span><em>C Rules</em></li><li><b>17:51</b><span>Inquiry flood: Jeric needs a calling assistant</span><em>5 Numbers</em></li><li><b>17:59</b><span>Buyers will be surprised: low vs ₱15k + ₱100k quotes</span><em>C Rules</em></li><li><b>18:25</b><span>Anchoring: small numbers cloud judgement; looks cheap, adds up when totalled</span><em>A R3</em></li><li><b>18:48</b><span>699 vs 599 → Jeric picks ₱599</span><em>1 Offer</em></li><li><b>19:13</b><span>Billing monthly, in advance; no loss on our side</span><em>1 Offer</em></li><li><b>19:42</b><span>Rico: short prompt tonight; finalize; looks solid</span><em>7 This week</em></li><li><b>19:52</b><span>Be first in market; disrupt</span><em>1 Offer</em></li><li><b>20:27</b><span>Thailand hotel (Koko): don't offer unless they resist</span><em>3 How we sell</em></li><li><b>20:52</b><span>Prospect with Jeric earlier is nearly a deal at ₱18k/mo</span><em>3 How we sell</em></li><li><b>21:01</b><span>Jeric quota 30 × ₱18k = ₱540k a month</span><em>5 Numbers</em></li><li><b>21:41</b><span>Treat as a test; a strong offer in ads brings inquiries</span><em>4 90 days</em></li><li><b>22:05</b><span>Neil: show me first before launch</span><em>4 90 days</em></li><li><b>22:36</b><span>Plan first; make a no-voice video; send the idea to Sky</span><em>6 Ads</em></li><li><b>23:00</b><span>Two targets: partners (retainers) + end businesses</span><em>1 Offer</em></li><li><b>23:18</b><span>Fear ads no longer work; buyers want to save</span><em>C Rules</em></li><li><b>23:39</b><span>100 clients = ₱1M/mo; 20 closes/mo × 12 = 240 × ₱10k = ₱2.4M/mo</span><em>5 Numbers</em></li><li><b>24:22</b><span>Booking-page inquiry: send to chat, contact today</span><em>7 This week</em></li><li><b>25:09</b><span>Jeric emails the offer to Switch Automation</span><em>7 This week</em></li><li><b>25:26</b><span>Only one client closed so far (Atomy)</span><em>3 How we sell</em></li><li><b>25:39</b><span>ERP deals rarely close in a month; this disrupts; competitors will be upset; get noticed</span><em>1 Offer</em></li><li><b>26:12</b><span>Next problem: implementation capacity</span><em>5 Numbers</em></li><li><b>26:28</b><span>₱45k salary ≈ 2 clients; +3 staff ₱135k ≈ 6 clients; 20 clients covers it; then incentives</span><em>5 Numbers</em></li><li><b>27:47</b><span>Koko call 2 Dec 10:00 Bangkok / 11:00 PH; check the deck; Jeric records; Rico listens</span><em>7 This week</em></li></ul></div></details>
+
+  <details class="ap"><summary>G · Plan audit, 2 Dec <span>24 loopholes and where each is fixed</span></summary><div><div class="tw"><table class="aud"><thead><tr><th>#</th><th>Risk</th><th>Loophole</th><th>Fix</th><th>Where</th></tr></thead><tbody><tr><td>1</td><td><span class="tag t-x">High</span></td><td>Free set-up + stop any month: pay once, take ~5 days of set-up, leave</td><td>Set-up fee, 3-month minimum or exit payback</td><td>D10</td></tr><tr><td>2</td><td><span class="tag t-x">High</span></td><td>20 set-ups a month ≈ 5 implementers; plan hired 1 at 6+; Jeric 4 meetings a day</td><td>Intake cap, hire at 4, calling assistant</td><td>5 Numbers · D12</td></tr><tr><td>3</td><td><span class="tag t-x">High</span></td><td>Essentials has no limits on invoices, channels, companies, hours, reports</td><td>Limits, fair use, overage rate</td><td>1 Offer · D11</td></tr><tr><td>4</td><td><span class="tag t-x">High</span></td><td>₱2k system cost too low (2 × ₱1,700); Standard plan runs no custom modules</td><td>Neil confirms build + licence before pricing</td><td>R9 · D11</td></tr><tr><td>5</td><td><span class="tag t-x">High</span></td><td>₱2.4M ignored churn, ramp and the direct/partner mix</td><td>≈193 clients, ₱1.9M–₱3.5M range</td><td>Hero · 5 Numbers</td></tr><tr><td>6</td><td><span class="tag t-x">High</span></td><td>“CAC now ₱11k” used the target funnel; payback used revenue</td><td>₱36k today / ₱11k target; profit waits on D11</td><td>5 Numbers · E</td></tr><tr><td>7</td><td><span class="tag t-x">High</span></td><td>Launch 29 Dec, build over Christmas, email promised the 31 Dec deadline</td><td>Build 8–23 Dec, launch Jan, email fixed, D16</td><td>4 90 days · D</td></tr><tr><td>8</td><td><span class="tag t-x">High</span></td><td>1 in 4 close rate with 1 client ever; 10 pilots over the holidays</td><td>Pilot 3–5, close 1 in 6 → 1 in 4</td><td>5 Numbers</td></tr><tr><td>9</td><td><span class="tag t-x">High</span></td><td>Essentials does the accountant's own tax work; no deal registration</td><td>Partner version + 90-day registration</td><td>3 Partners · D14</td></tr><tr><td>10</td><td><span class="tag t-x">High</span></td><td>VAT, billing company, 2% withholding, privacy, liability, exit not covered</td><td>Contract and tax pack with a lawyer</td><td>D13</td></tr><tr><td>11</td><td><span class="tag t-x">High</span></td><td>Copy rules ban “lock-in” talk; all 5 ads' fine print says “no lock-in”</td><td>Decide; re-render ads if the rule stays</td><td>6 Ads · D15</td></tr><tr><td>12</td><td><span class="tag t-w">Med</span></td><td>A new CAS may bring a business under e-invoicing (unconfirmed)</td><td>Never claim either way; Neil checks</td><td>R10 · Check</td></tr><tr><td>13</td><td><span class="tag t-w">Med</span></td><td>₱3M buyer pays ~7% of sales</td><td>Lead with ₱10M+; lite tier later</td><td>2 Who · D8</td></tr><tr><td>14</td><td><span class="tag t-w">Med</span></td><td>Price test of 3 lines not in the ads; no budget or stop rule</td><td>2 lines, US$300 + 25 leads each, stop rules</td><td>3 Ads</td></tr><tr><td>15</td><td><span class="tag t-w">Med</span></td><td>“Good lead” undefined; no source per funnel step</td><td>Good-lead CRM field; weekly review</td><td>5 Numbers · 4</td></tr><tr><td>16</td><td><span class="tag t-w">Med</span></td><td>Page gets 2 free link posts a month; 5 ads planned</td><td>Launch 2 ads first</td><td>3 Ads</td></tr><tr><td>17</td><td><span class="tag t-w">Med</span></td><td>1 free month per referral (₱17,970), easy to game</td><td>Credit after 3 paid months</td><td>B Referral</td></tr><tr><td>18</td><td><span class="tag t-w">Med</span></td><td>< 3% churn has no basis with no lock-in</td><td>Review if over 5% two months running</td><td>5 Numbers</td></tr><tr><td>19</td><td><span class="tag t-w">Med</span></td><td>Staff ratios disagreed (2, 3, 8); salary only</td><td>Loaded cost: ≈4 clients a hire</td><td>5 Numbers · E</td></tr><tr><td>20</td><td><span class="tag t-w">Med</span></td><td>“Downgrade instead of cancel” with no lower tier</td><td>Pause instead; lite tier waits on D8</td><td>B Retention</td></tr><tr><td>21</td><td><span class="tag">Low</span></td><td>₱599 × 30 vs 28–31 day months</td><td>Contracts state ₱17,970 a month</td><td>1 Offer</td></tr><tr><td>22</td><td><span class="tag">Low</span></td><td>₱560k was the accountant's billings, not ours</td><td>Relabelled</td><td>E</td></tr><tr><td>23</td><td><span class="tag">Low</span></td><td>Price survey of 20 answers, after the ads</td><td>40+ answers, before the ads</td><td>B Revenue</td></tr><tr><td>24</td><td><span class="tag">Low</span></td><td>Partner 15% below the 20–30% market range</td><td>Flagged for D5</td><td>3 Partners</td></tr></tbody></table></div><p class="note" style="margin-top:10px">Independent review plus web check of Odoo plans and BIR rules, 2 Dec 2026. Unconfirmed facts are marked “Neil to confirm”.</p></div></details>
 </div></section>
 
 <footer class="band foot"><div class="in">
   <img src="../assets/img/logo-horizontal.png" alt="TechNext">
-  <span>Sources: S&amp;M Alignment recording 1 Dec 2026 · Drive research 17, 19, 26, 28, 30, 37 · web research 1 Dec 2026. Meeting figures as said. *5 Days timing depends on scope and data.</span>
+  <span class="src">Sources: S&amp;M Alignment recording 1 Dec 2026 · Drive research 17, 19, 26, 28, 30, 37 · web research 1–2 Dec 2026. Meeting figures as said, corrected where the 2 Dec audit found errors. *5 Days timing depends on scope and data.</span>
   <span>Internal · noindex · TechNext</span>
 </div></footer>
+</div>
+<script>
+(()=>{const links=[...document.querySelectorAll('.hdr nav a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+if(!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;links.forEach(l=>l.removeAttribute('aria-current'));const a=map.get(e.target.id);if(a)a.setAttribute('aria-current','true');});},{rootMargin:'-40% 0px -55% 0px'});
+map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});})();
+</script>
 
 </body>
 </html>
