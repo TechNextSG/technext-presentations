@@ -392,7 +392,7 @@
   /* ---------- 6 · the CAS pack: filter + auto tour ---------- */
   var packUser = false;
   function packFilter(s, f) {
-    $$('.kg-docs', s).forEach(function (d) { d.setAttribute('data-f', f); });
+    $('.kg-docs', s).setAttribute('data-f', f);
     $$('.kg-fseg button', s).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === f)); });
   }
   function packTour(s, k) { $$('.kg-di', s).forEach(function (d, i) { d.classList.toggle('is-tour', i === k); }); }
@@ -414,8 +414,7 @@
       var k = 0;
       ctx.after(1500, function () {
         if (packUser) return; packTour(s, 0);
-        var nd = $$('.kg-di', s).length;
-        ctx.every(1600, function () { if (packUser) return; k = (k + 1) % nd; packTour(s, k); });
+        ctx.every(2000, function () { if (packUser) return; k = (k + 1) % 8; packTour(s, k); });
       });
     },
     settle: function (s) { packFilter(s, 'all'); packTour(s, -1); }
@@ -518,24 +517,22 @@
   });
 
   /* ---------- 12 · ready: ticks land one by one, the meter fills ---------- */
-  function rdN(s) { return $$('.kg-rdi', s).length; }
   function rdPaint(s, n) {
     $$('.kg-rdi', s).forEach(function (li, i) { li.classList.toggle('is-ok', i < n); });
     $('.kg-meter-n', s).textContent = n;
-    $('.kg-meter-t i', s).style.setProperty('--m', (n / rdN(s)).toFixed(3));
+    $('.kg-meter-t i', s).style.setProperty('--m', (n / 6).toFixed(3));
   }
   Deck.on('ready', {
     init: function (s) {
       $('.kg-wait', s).addEventListener('click', function (e) { e.stopPropagation(); Deck.goId('needs'); });
-      rdPaint(s, rdN(s));
+      rdPaint(s, 6);
     },
     enter: function (ctx, s) {
-      var all = rdN(s);
-      if (Deck.reduce) { rdPaint(s, all); return; }
+      if (Deck.reduce) { rdPaint(s, 6); return; }
       rdPaint(s, 0); var n = 0;
-      ctx.after(600, function () { ctx.every(260, function () { if (n >= all) return; n++; rdPaint(s, n); }); });
+      ctx.after(600, function () { ctx.every(260, function () { if (n >= 6) return; n++; rdPaint(s, n); }); });
     },
-    settle: function (s) { rdPaint(s, rdN(s)); }
+    settle: function (s) { rdPaint(s, 6); }
   });
 
   /* ---------- 7 · what we need: tick list ---------- */

@@ -700,36 +700,3 @@ button.kg-fp-rm:hover .leaf,button.kg-fp-rm:focus-visible .leaf{transform:rotate
 .kg-rr > *{min-width:0}
 .kg-rh > .is-col{box-shadow:inset 2px 0 0 var(--kg-blue),inset -2px 0 0 var(--kg-blue);border-top-color:var(--kg-blue)}
 .kg-raci.is-f .kg-rc.is-hit{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--kg-blue);transform:none}
-/* pack: EIS and CAS side by side (Jeric, 2 Dec 2026) */
-.kg-fseg{left:auto;right:120px;top:150px}
-.kg-fseg button{font-size:16px;padding:11px 18px}
-.kg-packs{position:absolute;left:120px;top:250px;width:1360px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.kg-pk-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 4px 10px;border-bottom:2px solid var(--ink);margin-bottom:10px}
-.kg-pk-h b{display:flex;align-items:center;gap:10px;font:800 21px/1.2 var(--f-display);color:var(--ink);white-space:nowrap}
-.kg-pk-h small{font:500 14px/1.3 var(--f-body);color:var(--body);text-align:right;white-space:nowrap}
-.kg-pk-tag{display:inline-block;padding:5px 10px;border-radius:8px;background:var(--kg-blue);color:#fff;font:800 15px/1 var(--f-display);letter-spacing:.04em}
-.kg-pk-tag--cas{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.kg-packs .kg-docs{position:static;left:auto;top:auto;width:auto;grid-template-columns:1fr;gap:6px}
-.kg-packs .kg-di{grid-template-columns:30px 1fr auto;gap:12px;min-height:51px;padding:5px 12px 5px 12px;border-radius:12px;box-shadow:none}
-.kg-packs .kg-dn{width:30px;height:30px;font-size:14px;border-width:1.5px}
-.kg-packs .kg-dx{display:flex;flex-direction:column;justify-content:center;min-width:0}
-.kg-packs .kg-dx b{font:700 17px/1.2 var(--f-display);color:var(--ink)}
-.kg-packs .kg-dx sup{font-size:.75em;line-height:0;margin-left:1px;color:var(--kg-or-ink)}
-.kg-packs .kg-dx small{margin-top:2px;font:400 14px/1.25 var(--f-body);color:var(--body)}
-.kg-packs .kg-chips{flex-direction:row;gap:5px}
-.kg-packs .kg-c{padding:5px 9px;font-size:13px}
-.kg-pack-src,#pack .kg-src{top:792px;width:1360px;font-size:14.5px;line-height:1.35}
-#pack .kg-src b{color:var(--kg-or-ink)}
-/* ready: the EIS & CAS requirements in the checklist (Jeric, 2 Dec 2026) */
-.kg-rdy{top:250px;gap:12px 20px}
-.kg-rdy .kg-rdi{min-height:88px;padding:10px 20px}
-.kg-rdy .kg-rdi b{font-size:21px}
-.kg-rdy .kg-rdi small{font-size:16.5px;margin-top:3px}
-.kg-rdi--req{grid-column:1 / -1;grid-template-columns:56px 1fr;row-gap:8px;padding:12px 20px}
-.kg-rdi--req > div:first-of-type b,.kg-rdi--req > div:first-of-type small{display:inline;margin:0}
-.kg-rdi--req > div:first-of-type small{margin-left:12px}
-.kg-req{grid-column:2;display:flex;flex-direction:column;gap:7px;min-width:0}
-.kg-req p{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
-.kg-req p > span:not(.kg-pk-tag){padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 13.5px/1.2 var(--f-display);color:var(--ink);white-space:nowrap;padding:4px 9px}
-.kg-req .kg-pk-tag{min-width:44px;text-align:center;margin-right:4px}
-.kg-meter{top:722px}
