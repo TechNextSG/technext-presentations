@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1E4691">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=119">
+<link rel="stylesheet" href="assets/deck.css?v=119">
+<link rel="stylesheet" href="assets/motion.css?v=119">
+<title>Koko Global Hospitality · BIR EIS Permit to Issue · TechNext</title>
+<meta name="description" content="The documents behind a BIR EIS Permit to Issue (PTI) e-invoices, prepared for Koko Global Hospitality: why the CAS certificate alone does not cover e-invoices, the eight-item checklist with who prepares and who signs each one and what the BIR has and has not published, one PTI per invoicing system, a sample e-invoice beside its JSON, the steps to filing, and the sources (RMC 98-2026, RMC 110-2026, RMC 112-2026), checked 2 December 2026.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechNext">
+<meta property="og:title" content="Koko Global Hospitality · BIR EIS Permit to Issue · TechNext">
+<meta property="og:description" content="The documents behind a BIR EIS Permit to Issue (PTI) e-invoices, prepared for Koko Global Hospitality: why the CAS certificate alone does not cover e-invoices, the eight-item checklist with who prepares and who signs each one and what the BIR has and has not published, one PTI per invoicing system, a sample e-invoice beside its JSON, the steps to filing, and the sources (RMC 98-2026, RMC 110-2026, RMC 112-2026), checked 2 December 2026.">
+<meta property="og:url" content="https://technextsg.github.io/technext-presentations/koko-eis-pti.html">
+<meta property="og:image" content="https://technextsg.github.io/technext-presentations/assets/img/thumbs/koko-eis-pti-og.jpg?v=119">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/koko-eis-pti.css?v=119">
+</head>
+<body data-label="Koko Global Hospitality · BIR EIS Permit to Issue" data-home="./" data-motion="mx" data-cobrand="assets/img/clients/koko-sm.png?v=119" data-cobrand-white="assets/img/clients/koko-sm.png?v=119">
+<main class="deck" aria-label="BIR EIS Permit to Issue e-invoices: requirements for Koko Global Hospitality"><div class="stage">
+
+<!-- 1 · cover: the PTI pack as a fanned stack of eight documents -->
+<section class="slide dark cover" id="cover" data-chrome="none" data-title="Your Permit to Issue e-invoices, document by document" data-dur="10000">
+  <div class="cv-copy kp-cv-copy">
+    <div class="kp-cv-lock" data-in><img class="kp-cv-koko" src="assets/img/clients/koko-sm.png?v=119" alt="Koko Global Hospitality" width="85" height="52"><i aria-hidden="true">&times;</i><img class="cv-logo" src="assets/img/logo-horizontal-white.png" alt="TechNext" width="170" height="34"></div>
+    <span class="kicker" data-in style="--d:120ms">requirements checklist · prepared for Koko Global Hospitality</span>
+    <h1 class="h-xl kp-cv-h1" data-in style="--d:200ms">Your Permit to Issue e-invoices, <span class="hl">document by document.</span></h1>
+    <p class="lead kp-cv-lead" data-in style="--d:360ms">What goes into a BIR EIS Permit to Issue (PTI) application, who prepares each piece, and what the BIR has published so far.</p>
+  </div>
+  <p class="kp-cv-dead" data-in style="--d:1000ms"><b>BIR EIS (E-Invoicing) Deadline</b><span>31 December 2026</span></p>
+  <div class="kp-stack" role="group" aria-label="The eight documents: click one to open it on the checklist">
+    <span class="kp-stack-h" data-in style="--d:300ms">The PTI pack · 8 documents</span>
+    <ol data-cas="right" data-cd="420" data-cg="70">
+      <li><button type="button" class="kp-sh" data-pick="0"><span>1</span>Certificate of Registration (Form 2303)</button></li>
+      <li><button type="button" class="kp-sh" data-pick="1"><span>2</span>PTI application or request letter</button></li>
+      <li><button type="button" class="kp-sh" data-pick="2"><span>3</span>Sworn statement of compliance</button></li>
+      <li><button type="button" class="kp-sh" data-pick="3"><span>4</span>System process flow</button></li>
+      <li><button type="button" class="kp-sh" data-pick="4"><span>5</span>Sample e-invoice and JSON output</button></li>
+      <li><button type="button" class="kp-sh" data-pick="5"><span>6</span>Software provider confirmation</button></li>
+      <li><button type="button" class="kp-sh" data-pick="6"><span>7</span>Branches and invoicing systems</button></li>
+      <li><button type="button" class="kp-sh" data-pick="7"><span>8</span>Authorisation and IDs</button></li>
+    </ol>
+  </div>
+  <p class="hint cv-hint" data-in style="--d:1000ms"><kbd>→</kbd> next <span class="cv-hint-sep">·</span> click a document to open it <span class="cv-hint-sep">·</span> <kbd>O</kbd> all slides</p>
+  <aside class="notes"><p>This deck sits beside the CAS project plan. The CAS plan gets Koko's books set up; this one is the separate permit Koko needs to issue e-invoices. Every document on the right opens on the checklist slide.</p><p>Facts checked on 2 December 2026 against RMC 98-2026, RMC 110-2026 and RMC 112-2026. The BIR has not yet published its separate PTI guidelines, so some items are RDO practice: the checklist says which.</p></aside>
+</section>
+
+<!-- 2 · why: three permits in a row -->
+<section class="slide plain" id="why" data-steps="3" data-title="CAS covers your books, the PTI covers your e-invoices">
+  <div class="sec-head">
+    <span class="kicker" data-in>why a second permit</span>
+    <h2 class="h-m" data-in style="--d:80ms">The CAS certificate covers your books. <span class="hl">The PTI covers e-invoices.</span></h2>
+  </div>
+  <ol class="kp-path">
+    <li class="kp-st" data-step="1"><span class="kp-tag kp-tag--cas">CAS</span><b>Acknowledgement Certificate</b><p>Your computerised books of accounts, registered with the BIR. On its own it does not let you issue e-invoices.</p><small>RMC 98-2026, Sec. II.7</small></li>
+    <li class="kp-ar" data-step="2" aria-hidden="true"><svg viewBox="0 0 60 24" width="60" height="24"><path d="M2 12 H52 M42 3 L54 12 L42 21"/></svg></li>
+    <li class="kp-st kp-st--key" data-step="2"><span class="kp-tag">EIS</span><b>Permit to Issue (PTI) e-invoices</b><p>A separate application, filed at the RDO or Large Taxpayer Office where you are registered. One PTI per invoicing system.</p><small>RMC 98-2026, Sec. IV.12 and IV.13</small></li>
+    <li class="kp-ar" data-step="3" aria-hidden="true"><svg viewBox="0 0 60 24" width="60" height="24"><path d="M2 12 H52 M42 3 L54 12 L42 21"/></svg></li>
+    <li class="kp-st" data-step="3"><span class="kp-tag">EIS</span><b>EIS certification</b><p>Your system passes the BIR's EIS tests. Due within six months of the PTI, or the PTI can be revoked.</p><small>RMC 98-2026, Sec. IV.15</small></li>
+  </ol>
+  <div class="kp-who" data-step="3">
+    <b>Who must comply by 31 December 2026</b>
+    <ul><li>CAS and CBA users</li><li>Large taxpayers</li><li>E-commerce sellers, small to large</li></ul>
+    <span>Micro taxpayers are exempt. Your accountant confirms which group Koko falls in.</span>
+  </div>
+  <p class="kp-src" data-in style="--d:300ms">Sources: RR 11-2025 as amended by RR 26-2025; RMC 98-2026 (22 September 2026), Sec. III and IV.1.</p>
+  <aside class="notes"><p>Walk the three boxes with the arrow key. The point: Koko's CAS project gets the books registered, but since RMC 98-2026 the Acknowledgement Certificate "does not by itself" authorise e-invoices. The PTI is its own application.</p><p>For the presenter only, never as our dates: the RMC gives the BIR 20 working days to evaluate a PTI application, and EIS certification (5 tests, 7 with an API callback, at eis-cert.bir.gov.ph) must follow within six months.</p></aside>
+</section>
+
+<!-- 3 · the checklist -->
+<section class="slide plain" id="list" data-title="The PTI checklist, item by item">
+  <div class="sec-head">
+    <span class="kicker" data-in>the checklist</span>
+    <h2 class="h-m" data-in style="--d:80ms">Eight documents, <span class="hl">and who prepares each.</span></h2>
+  </div>
+  <ol class="kp-list" data-cas="left" data-cd="220" data-cg="45" aria-label="The eight documents: select one to see the detail">
+    <li><button type="button" class="kp-it" data-k="0" aria-pressed="false"><span class="kp-n">1</span><span class="kp-t">Certificate of Registration (Form 2303)</span><i class="kp-b kp-b--rdo">RDO practice</i><span class="kp-ok" aria-hidden="true"></span></button></li>
+    <li><button type="button" class="kp-it" data-k="1" aria-pressed="false"><span class="kp-n">2</span><span class="kp-t">PTI application or request letter</span><i class="kp-b kp-b--rmc">RMC 98-2026</i><span class="kp-ok" aria-hidden="true"></span></button></li>
+    <li><button type="button" class="kp-it" data-k="2" aria-pressed="false"><span class="kp-n">3</span><span class="kp-t">Sworn statement of compliance</span><i class="kp-b kp-b--rdo">Draft RMC</i><span class="kp-ok" aria-hidden="true"></span></button></li>
+    <li><button type="button" class="kp-it" data-k="3" aria-pressed="false"><span class="kp-n">4</span><span class="kp-t">System process flow</span><i class="kp-b kp-b--rdo">Draft RMC</i><span class="kp-ok" aria-hidden="true"></span></button></li>
+    <li><button type="button" class="kp-it" data-k="4" aria-pressed="false"><span class="kp-n">5</span><span class="kp-t">Sample e-invoice and JSON output</span><i class="kp-b kp-b--rmc">RMC 98-2026</i><span class="kp-ok" aria-hidden="true"></span></button></li>
+    <li><button type="button" class="kp-it" data-k="5" aria-pressed="false"><span class="kp-n">6</span><span class="kp-t">Software provider confirmation</span><i class="kp-b kp-b--rmc">RMC 98 · 110</i><span class="kp-ok" aria-hidden="true"></span></button></li>
+    <li><button type="button" class="kp-it" data-k="6" aria-pressed="false"><span class="kp-n">7</span><span class="kp-t">Branches and invoicing systems</span><i class="kp-b kp-b--rmc">RMC 98-2026</i><span class="kp-ok" aria-hidden="true"></span></button></li>
+    <li><button type="button" class="kp-it" data-k="7" aria-pressed="false"><span class="kp-n">8</span><span class="kp-t">Authorisation and IDs</span><i class="kp-b kp-b--rdo">RDO practice</i><span class="kp-ok" aria-hidden="true"></span></button></li>
+  </ol>
+  <div class="kp-det" data-in data-fx="right" style="--d:300ms" aria-live="polite">
+    <div class="kp-det-top"><span class="kp-det-n">1</span><span class="kp-det-who"></span></div>
+    <h3 class="kp-det-t"></h3>
+    <p class="kp-det-w"></p>
+    <p class="kp-det-s"><i class="kp-b"></i><span></span></p>
+    <button type="button" class="btn btn-line kp-mark" aria-pressed="false"><span class="kp-mark-c" aria-hidden="true"></span><span class="kp-mark-l">Mark as in hand</span></button>
+  </div>
+  <div class="kp-bar" data-in style="--d:380ms">
+    <span class="kp-cnt"><b>0</b> of 8 in hand</span>
+    <span class="kp-key"><i class="kp-b kp-b--rmc">RMC 98-2026</i> in the BIR's circular <i class="kp-b kp-b--rdo">RDO practice</i> not yet on an official list: confirm with your RDO</span>
+    <button type="button" class="btn btn-line kp-copy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".2" stroke="none"/><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="kp-copy-l">Copy the list</span></button><span class="sr-only kp-copy-s" role="status" aria-live="polite"></span>
+  </div>
+  <aside class="notes"><p>Click any document for the detail; "Mark as in hand" ticks it and the count keeps through the meeting. Copy the list puts the checklist, with who prepares each item and what is still open, on the clipboard for the follow-up email.</p><p>Be plain about the labels. RMC 98-2026 says the application is "supported by the prescribed documentary requirements", and that the PTI guidelines come in a separate issuance, which the BIR has not published (checked 2 December 2026). Items 1, 3, 4 and 8 come from RDO practice and the September draft RMC; the RDO's Client Support Section confirms the current local list before anything is signed.</p></aside>
+</section>
+
+<!-- 4 · one PTI per invoicing system -->
+<section class="slide plain" id="systems" data-title="One PTI per invoicing system">
+  <div class="sec-head">
+    <span class="kicker" data-in>branches and systems</span>
+    <h2 class="h-m" data-in style="--d:80ms">One PTI <span class="hl">per invoicing system.</span></h2>
+  </div>
+  <div class="kp-sys">
+    <p class="kp-sys-q" data-in style="--d:160ms">Which systems will issue your invoices? <small>Switch them on to see the count.</small></p>
+    <ul class="kp-tg" data-cas="left" data-cd="220" data-cg="60">
+      <li><button type="button" class="kp-sw" data-s="odoo" aria-pressed="true"><span class="kp-sw-k" aria-hidden="true"></span><b>Odoo</b><small>Invoices and billing, after your CAS set-up</small></button></li>
+      <li><button type="button" class="kp-sw" data-s="pos" aria-pressed="false"><span class="kp-sw-k" aria-hidden="true"></span><b>Symphony POS</b><small>Outlet sales, if the POS issues the invoice</small></button></li>
+      <li><button type="button" class="kp-sw" data-s="pms" aria-pressed="false"><span class="kp-sw-k" aria-hidden="true"></span><b>Opera PMS</b><small>Guest folios, if the PMS issues the invoice</small></button></li>
+    </ul>
+  </div>
+  <div class="kp-res" data-in data-fx="right" style="--d:280ms">
+    <div class="kp-res-n"><b>1</b><span>PTI application per entity</span></div>
+    <ul class="kp-res-l"></ul>
+    <p class="kp-res-r">Head office and branches on the same system share <b>one PTI number</b>. A new branch on that system needs no new PTI: you notify the BIR.</p>
+  </div>
+  <p class="kp-own" data-in style="--d:400ms"><b>The hotels you run for owners</b> invoice under the owners' own registrations, so each owner's entity applies for its own PTI. To confirm with each owner's accountant.</p>
+  <p class="kp-src" data-in style="--d:440ms">Source: RMC 98-2026, Sec. IV.13. Illustrative: which system issues which invoice is settled in the design workshop.</p>
+  <aside class="notes"><p>Switch the systems on and off. The rule (RMC 98-2026, IV.13): the head office and every branch using the same invoicing software share one PTI number; each distinct invoicing system needs its own PTI. If Odoo issues every invoice, one PTI covers the entity. If Symphony POS or Opera also issue invoices themselves, each adds one.</p><p>Also from the RMC: a POS that only prints, and cannot issue and transmit electronically, does not produce e-invoices (IV.5). Whether Koko's Symphony POS and Opera set-ups can is a question for Oracle and for the design workshop; we do not assume it either way.</p></aside>
+</section>
+
+<!-- 5 · one invoice, two forms -->
+<section class="slide plain" id="sample" data-title="A sample e-invoice and its JSON">
+  <div class="sec-head">
+    <span class="kicker" data-in>item 5 · the sample</span>
+    <h2 class="h-m" data-in style="--d:80ms">One invoice, <span class="hl">two forms.</span></h2>
+  </div>
+  <div class="kp-inv" data-in data-fx="left" style="--d:200ms" role="group" aria-label="Sample e-invoice: select a field to see it in the JSON">
+    <div class="kp-inv-h"><div><b>KKC Hotel · Cebu City</b><small>Sample seller · TIN 000-000-000-00000</small></div><span>E-INVOICE</span></div>
+    <dl>
+      <div data-f="no" data-i tabindex="0"><dt>Invoice no.</dt><dd>EI-2026-000184</dd></div>
+      <div data-f="date" data-i tabindex="0"><dt>Date</dt><dd>2 January 2027</dd></div>
+      <div data-f="buyer" data-i tabindex="0"><dt>Sold to</dt><dd>Sample Travel Corp. · TIN 000-000-000-00000</dd></div>
+    </dl>
+    <table><tbody>
+      <tr data-f="l1" data-i tabindex="0"><td>Deluxe room, 2 nights</td><td>9,800.00</td></tr>
+      <tr data-f="l2" data-i tabindex="0"><td>Breakfast for two, 2 days</td><td>1,200.00</td></tr>
+      <tr class="kp-inv-s" data-f="vat" data-i tabindex="0"><td>VATable sales · VAT 12%</td><td>11,000.00 · 1,320.00</td></tr>
+      <tr class="kp-inv-t" data-f="total" data-i tabindex="0"><td>Total amount due</td><td>₱12,320.00</td></tr>
+      <tr class="kp-inv-c" data-f="cwt" data-i tabindex="0"><td>Creditable withholding tax (CWT), sample <em>on its own line from 1 Jan 2027</em></td><td>220.00</td></tr>
+    </tbody></table>
+  </div>
+  <div class="kp-arr" data-in style="--d:320ms" aria-hidden="true"><svg viewBox="0 0 80 24" width="80" height="24"><path d="M2 12 H72 M62 3 L74 12 L62 21"/></svg><span>JSON</span></div>
+  <pre class="kp-json" data-in data-fx="right" style="--d:360ms" aria-label="The same invoice as structured JSON (illustrative field names)"><code>{
+  <span data-f="no">"invoice_no": "EI-2026-000184",</span>
+  <span data-f="date">"issue_date": "2027-01-02",</span>
+  <span data-f="buyer">"buyer_name": "Sample Travel Corp.",
+  "buyer_tin": "000-000-000-00000",</span>
+  "lines": [
+    <span data-f="l1">{ "item": "Deluxe room", "qty": 2, "amount": 9800.00 },</span>
+    <span data-f="l2">{ "item": "Breakfast for two", "qty": 2, "amount": 1200.00 }</span>
+  ],
+  <span data-f="vat">"vatable_sales": 11000.00, "vat": 1320.00,</span>
+  <span data-f="total">"total_amount_due": 12320.00,</span>
+  <span data-f="cwt">"cwt": 220.00</span>
+}</code></pre>
+  <p class="illus kp-illus">Illustrative · sample data · field names are not the BIR's schema</p>
+  <p class="kp-src" data-in style="--d:440ms">Sources: RMC 98-2026, Sec. IV.6(a) (JSON); RR 6-2026 and RMC 112-2026 (CWT, full implementation 1 January 2027).</p>
+  <aside class="notes"><p>Point at any field: the same value lights up in the JSON. The BIR's EIS receives invoice data as JSON (IV.6a); a company may keep another internal format as long as it converts to JSON. Delivery to the customer can be by email, online viewing or a QR code (IV.4b): the QR code is one option, not a must.</p><p>Everything here is sample data: the seller, buyer, TINs, amounts, and the CWT rate (which depends on the customer and the service). The field names are ours, for illustration; the BIR publishes the real schema.</p></aside>
+</section>
+
+<!-- 6 · the steps -->
+<section class="slide plain" id="steps" data-steps="6" data-title="From checklist to permit">
+  <div class="sec-head">
+    <span class="kicker" data-in>the steps</span>
+    <h2 class="h-m" data-in style="--d:80ms">From checklist <span class="hl">to permit.</span></h2>
+  </div>
+  <ol class="kp-steps">
+    <li data-step="1"><span class="kp-sn">1</span><b>Confirm the checklist</b><p>The current local list from your RDO's Client Support Section.</p><i class="kp-own2"><span class="kp-c kp-c--we">TechNext</span><span class="kp-c kp-c--you">Your accountant</span></i></li>
+    <li data-step="2"><span class="kp-sn">2</span><b>Gather your documents</b><p>Form 2303 copies, branch list, authorisation and IDs.</p><i class="kp-own2"><span class="kp-c kp-c--you">You</span></i></li>
+    <li data-step="3"><span class="kp-sn">3</span><b>Prepare the pack</b><p>Sworn statement, process flow, sample e-invoice and JSON.</p><i class="kp-own2"><span class="kp-c kp-c--we">TechNext</span></i></li>
+    <li data-step="4"><span class="kp-sn">4</span><b>Review and sign</b><p>Your accountant reviews; your signatory signs and notarises.</p><i class="kp-own2"><span class="kp-c kp-c--you">You</span></i></li>
+    <li data-step="5"><span class="kp-sn">5</span><b>File the application</b><p>At your RDO or Large Taxpayer Office. We sit with your filer.</p><i class="kp-own2"><span class="kp-c kp-c--you">Your filer</span><span class="kp-c kp-c--we">TechNext</span></i></li>
+    <li data-step="6"><span class="kp-sn">6</span><b>EIS certification</b><p>Your system passes the BIR's tests, within six months of the PTI.</p><i class="kp-own2"><span class="kp-c kp-c--we">TechNext</span><span class="kp-c kp-c--you">You</span></i></li>
+  </ol>
+  <div class="kp-rail" data-in style="--d:300ms"><span>With your CAS project</span><i aria-hidden="true"></i><b>31 December 2026</b><span>BIR EIS (E-Invoicing) Deadline</span></div>
+  <p class="kp-src" data-in style="--d:360ms">Sources: RMC 98-2026, Sec. IV.1, IV.12 and IV.15. You file and you sign; we prepare and sit with you.</p>
+  <aside class="notes"><p>Walk the six steps with the arrow key. Steps 1 to 4 run alongside the CAS project, so the same people and the same set-up serve both. We do not put dates on the BIR's side: the evaluation and certification run on the BIR's timetable.</p></aside>
+</section>
+
+<!-- 7 · published and pending -->
+<section class="slide plain" id="status" data-title="What the BIR has published, and what is pending">
+  <div class="sec-head">
+    <span class="kicker" data-in>where the rules stand · 2 December 2026</span>
+    <h2 class="h-m" data-in style="--d:80ms">What is published, <span class="hl">and what is still to come.</span></h2>
+  </div>
+  <div class="seg kp-fs" data-in style="--d:160ms" role="group" aria-label="Show" data-i>
+    <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="pub" aria-pressed="false">Published</button><button type="button" data-f="pen" aria-pressed="false">Pending</button>
+  </div>
+  <ul class="kp-rules" data-f="all" data-cas="up" data-cd="240" data-cg="45">
+    <li data-r="pub"><i class="kp-b kp-b--rmc">Published</i><b>RR 11-2025, as amended by RR 26-2025</b><span>The e-invoicing mandate; deadline 31 December 2026</span></li>
+    <li data-r="pub"><i class="kp-b kp-b--rmc">Published</i><b>RMC 98-2026 · 22 September 2026</b><span>Who is covered, the PTI, one PTI per system, JSON, EIS certification</span></li>
+    <li data-r="pub"><i class="kp-b kp-b--rmc">Published</i><b>RMC 110-2026 · 12 October 2026</b><span>Accreditation of e-invoicing service providers (ESPs)</span></li>
+    <li data-r="pub"><i class="kp-b kp-b--rmc">Published</i><b>RMC 112-2026 · 22 October 2026</b><span>CWT on invoices: full implementation 1 January 2027</span></li>
+    <li data-r="pen"><i class="kp-b kp-b--rdo">Pending</i><b>PTI guidelines</b><span>The official document list: "a separate revenue issuance" (RMC 98-2026, IV.9)</span></li>
+    <li data-r="pen"><i class="kp-b kp-b--rdo">Pending</i><b>Sales data reporting</b><span>Applies once its own guidelines are issued (RMC 98-2026, IV.2)</span></li>
+  </ul>
+  <p class="kp-src" data-in style="--d:400ms">Checked on 2 December 2026 against the BIR circulars and Big Four and law-firm alerts. A newer issuance may exist: confirm with your RDO.</p>
+  <aside class="notes"><p>This is why the checklist marks some items "RDO practice". The core rules are out; the PTI's own guidelines are not. When they are issued, we update the checklist and tell you what changed.</p><p>Sources read: RMC 98-2026 (BIR copy); RMC 110-2026 (BDB Law advisory with the text; Grant Thornton PH); RMC 112-2026 (KPMG); RR 26-2025 (PwC PH Tax Alert 29); the draft RMC (Reyes Tacandong, 11 September 2026); Aureada Law on the PTI (updated 11 November 2026).</p></aside>
+</section>
+
+<!-- 8 · close -->
+<section class="slide dark" id="close" data-title="Thank you" data-chrome="foot">
+  <div class="kp-cl-copy">
+    <div class="kp-cv-lock" data-in><img class="kp-cv-koko" src="assets/img/clients/koko.png?v=119" alt="Koko Global Hospitality" width="98" height="60"><i aria-hidden="true">&times;</i><img class="cv-logo" src="assets/img/logo-horizontal-white.png" alt="TechNext" width="170" height="34"></div>
+    <span class="kicker" data-in style="--d:80ms">thank you</span>
+    <h2 class="h-xl kp-cl-h" data-in style="--d:140ms">Your PTI pack, <span class="hl">beside your CAS.</span></h2>
+    <p class="lead" data-in style="--d:260ms">We advise first, then deliver the whole solution.</p>
+  </div>
+  <ul class="kp-cl-people" data-cas="right" data-cd="340" data-cg="80">
+    <li><img class="kp-ph" src="assets/img/team/astroneil-matan.jpg?v=119" alt="" width="64" height="64"><div><b>Neil Matan</b><small>BIR Compliance Expert</small></div></li>
+    <li><img class="kp-ph" src="assets/img/team/jeric-bulayungan.jpg?v=119" alt="" width="64" height="64"><div><b>Jeric Bulayungan</b><small>Business Development</small></div></li>
+  </ul>
+  <div class="ct-links kp-cl-links" data-in style="--d:420ms">
+    <a href="mailto:sales@technext.asia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor" fill-opacity=".2" stroke="none"/><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>sales@technext.asia</a>
+    <a href="https://technext.asia/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".2" stroke="none"/><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>technext.asia</a>
+  </div>
+  <div class="ct-qr kp-cl-qr" data-in data-fx="scale" style="--d:300ms">
+    <div class="ct-qr-card">
+      <svg aria-hidden="true" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="qr"><path class="qr-p" stroke="#1f1f3d" d="M0 0.5h7m1 0h1m1 0h2m1 0h2m3 0h3m1 0h7m-29 1h1m5 0h1m1 0h3m3 0h1m5 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m3 0h3m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h3m3 0h4m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m1 0h1m2 0h1m1 0h3m-20 1h1m1 0h2m1 0h3m1 0h1m1 0h2m3 0h3m3 0h1m2 0h1m1 0h2m-28 1h2m4 0h1m2 0h2m1 0h2m1 0h9m3 0h1m-28 1h1m4 0h5m3 0h1m2 0h2m2 0h3m2 0h2m-28 1h5m7 0h5m1 0h1m1 0h1m3 0h1m3 0h1m-29 1h2m4 0h1m1 0h2m1 0h1m3 0h5m5 0h2m-25 1h1m1 0h1m2 0h6m1 0h2m3 0h1m2 0h1m3 0h3m-27 1h1m2 0h2m1 0h4m1 0h1m2 0h4m1 0h4m1 0h3m-29 1h1m1 0h1m4 0h1m1 0h4m2 0h1m4 0h1m3 0h1m2 0h1m-28 1h2m1 0h2m1 0h4m2 0h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m-27 1h5m3 0h2m1 0h1m2 0h2m3 0h2m1 0h1m1 0h3m-28 1h1m1 0h2m2 0h4m1 0h1m1 0h6m1 0h5m1 0h1m-24 1h3m2 0h2m1 0h5m1 0h1m1 0h1m6 0h1m-26 1h2m2 0h2m2 0h1m1 0h4m1 0h3m1 0h7m-19 1h2m2 0h1m3 0h3m1 0h1m3 0h5m-29 1h7m1 0h3m3 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h2m1 0h5m2 0h1m1 0h1m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h3m5 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m3 0h2m1 0h2m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m3 0h2m1 0h1m6 0h1m3 0h2m1 0h1m-28 1h7m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m4 0h1m1 0h1"/></svg>
+      <b>Book a call with an adviser</b>
+    </div>
+  </div>
+  <p class="kp-disc" data-in style="--d:560ms">TechNext is an Odoo Ready Partner. We are not affiliated with, accredited by or acting for the BIR or any government agency, and we do not file or register on your behalf. This checklist is not tax advice: confirm what applies to you with your accountant or RDO.</p>
+  <aside class="notes"><p>Leave the disclaimer on screen while taking questions. The next step is item 1 on the steps slide: confirm the current checklist with Koko's RDO.</p></aside>
+</section>
+
+</div></main>
+<script src="assets/deck.js?v=119"></script>
+<script src="assets/motion.js?v=119"></script>
+<script src="assets/koko-eis-pti.js?v=119"></script>
+</body>
+</html>

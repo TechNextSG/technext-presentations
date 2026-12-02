@@ -27,7 +27,7 @@ from mapdots import map_svg  # noqa: E402
 
 ICONS = json.loads((SRC / "icons.json").read_text(encoding="utf-8"))
 APPS = json.loads((ROOT / "assets/apps.json").read_text(encoding="utf-8"))
-ASSET_V = "116"
+ASSET_V = "119"
 BASE = "https://technextsg.github.io/technext-presentations/"
 
 QR = {
@@ -135,6 +135,9 @@ DECKS = [
         dict(slug="atomy-ph-kickoff", tags="odoo", title="ATOMY Philippines · Project kickoff", mins=30, pdf="TechNext-ATOMY-Philippines-Project-Kickoff.pdf",
              alt="ATOMY Philippines kickoff cover: live by 29 December, with the flight path from kickoff to go-live.",
              desc="The project kickoff for ATOMY Philippines (27 Nov 2026): Odoo Accounting with BIR CAS books and BIR e-invoicing, as one flight path to go-live on 29 December. Key assumptions, in scope or a Change Request, five signed milestones, a week-by-week plan with a date scrubber, who's who, the communication plan, support after go-live, an interactive RACI and the points to agree today, with ATOMY's names typed in live."),
+        dict(slug="koko-eis-pti", tags="odoo", title="Koko Global Hospitality · BIR EIS Permit to Issue", mins=15, pdf="TechNext-Koko-Global-Hospitality-BIR-EIS-PTI.pdf",
+             alt="Koko Global Hospitality cover: the eight documents of a BIR EIS Permit to Issue e-invoices, fanned as a stack.",
+             desc="The documents behind a BIR EIS Permit to Issue (PTI) e-invoices for Koko Global Hospitality: why the CAS certificate alone does not cover e-invoices, an eight-item checklist with who prepares and who signs each one and which items are in RMC 98-2026 or still RDO practice, one PTI per invoicing system with live switches, a sample e-invoice beside its JSON, the steps to filing, and what the BIR has published and what is pending (checked 2 December 2026)."),
         dict(slug="koko-bir-cas-plan", tags="odoo", title="Koko Global Hospitality · BIR CAS plan", mins=20, pdf="TechNext-Koko-Global-Hospitality-BIR-CAS-Plan.pdf",
              alt="Koko Global Hospitality cover: the BIR CAS project plan drawn as a hotel floor plan, one room per day, 7 to 18 December.",
              desc="A project plan for Koko Global Hospitality (hotels in Manila and Cebu; Opera PMS, Symphony POS, Sun Systems): nine working days from 7 to 18 December 2026 to set Odoo up for BIR CAS requirements at the first entity and prepare the CAS application with the client team. Background, project charter, a timeline projection from today to e-invoicing, the plan with a date scrubber, both weeks day by day, four signed milestones, the CAS document pack, a RACI, risks and what we do about them, what is ready on our side, what we need by 4 December, the team, and the points to agree today."),
