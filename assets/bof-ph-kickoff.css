@@ -8,7 +8,7 @@
   --ak-sub:#6C6C80;
 }
 .stage-bg{display:none}
-.s-co{height:30px}
+.s-co{height:20px}
 
 /* ---------- shared ---------- */
 .ak-av{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--ak-tn);color:#fff;font:800 17px/1 var(--f-display);letter-spacing:.02em}
@@ -27,13 +27,13 @@
 .ak-cv-lead{max-width:700px}
 .ak-cv-hint{left:auto;right:120px}
 /* the project card: toss in, tilt to the pointer, stamp, plane peels off */
-.ak-doc-wrap{position:absolute;left:940px;top:100px;width:520px;z-index:3}
+.ak-doc-wrap{position:absolute;left:940px;top:76px;width:520px;z-index:3}
 .ak-doc{position:relative;display:block;outline:none;cursor:pointer;transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-2.2deg);transition:transform .35s var(--mx-soft-land);will-change:transform}
 .ak-doc:focus-visible .ak-paper{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--blue-300,#6FA0F5),0 40px 80px -30px rgba(0,0,0,.6)}
 .ak-paper{position:relative;padding:24px 28px 22px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 2px 0 rgba(15,35,80,.06),0 40px 80px -30px rgba(0,0,0,.62)}
 .ak-doc-top{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .ak-doc-top img{display:block;height:auto}
-.ak-doc-top img:first-child{width:78px}
+.ak-doc-top img:first-child{width:112px}
 .ak-doc-top img:last-child{width:150px}
 .ak-doc-top i{font-style:normal;font:400 22px/1 var(--f-body);color:var(--ak-sub)}
 .ak-doc-k{margin:14px 0 6px;font:700 13.5px/1 var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--ak-sub)}
@@ -483,3 +483,7 @@ button.ak-sla-r:hover{background:#FAFAFC}
 .ak-co{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 12px;border-radius:8px;background:var(--ak-at-ink);color:#fff;font:800 22px/1 var(--f-display);letter-spacing:.08em}
 .ak-co--sm{height:30px;padding:0 10px;font-size:17px}
 .ak-nw{white-space:nowrap}
+/* BOF logo (Basket of Flavors, transparent PNG from the client's file; never recoloured) */
+.ak-tm-h .ak-co-wm{height:17px;width:auto;display:block}
+.ak-cl-tile{flex:none;display:flex;align-items:center;justify-content:center;width:132px;height:100px;border-radius:14px;background:#fff}
+.ak-cl-tile img{width:120px;height:auto;display:block}
