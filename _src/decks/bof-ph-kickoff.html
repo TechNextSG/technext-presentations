@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head}}
+<link rel="stylesheet" href="assets/motion.css?v={{v}}">
+<title>BOF Spices and Flavours · Project kickoff · TechNext</title>
+<meta name="description" content="Project kickoff for BOF Spices and Flavours, 14 December 2026: Odoo Accounting with BIR CAS books and BIR e-invoicing, flown as one flight plan to go-live on 8 January 2027. Key assumptions, what is in scope and what needs a Change Request, five signed milestones, a week-by-week plan with a date scrubber, who's who, the communication plan, support after go-live, an interactive RACI, and the points to agree today.">
+{{og:bof-ph-kickoff}}
+<link rel="stylesheet" href="assets/bof-ph-kickoff.css?v={{v}}">
+</head>
+<body data-label="BOF Spices and Flavours · Project kickoff" data-home="./" data-motion="mx">
+<main class="deck" aria-label="Project kickoff deck for BOF Spices and Flavours: BIR CAS and e-invoicing on Odoo"><div class="stage">
+
+<!-- 1 · cover -->
+<section class="slide dark cover" id="cover" data-chrome="none" data-steps="1" data-title="Project kickoff: live by 8 January" data-dur="10000">
+  <div class="cv-copy ak-cv">
+    <img class="cv-logo" src="assets/img/logo-horizontal-white.png" alt="TechNext" width="240" height="48" data-in data-fx="crash">
+    <span class="kicker" data-in style="--d:120ms">project kickoff · Monday 14 December 2026</span>
+    <h1 class="h-xl ak-h1" data-in style="--d:200ms">Live by <span class="hl ak-nw">8 January.</span></h1>
+    <p class="lead ak-cv-lead" data-in style="--d:320ms">BIR CAS (Computerized Accounting System) and e-invoicing for BOF, powered by Odoo.</p>
+  </div>
+  <div class="ak-doc-wrap" data-in data-fx="toss" style="--d:320ms">
+    <div class="ak-doc" role="button" tabindex="0" aria-label="Stamp the kickoff">
+      <div class="ak-paper">
+        <div class="ak-doc-top"><b class="ak-co">BOF</b><i aria-hidden="true">&times;</i><img src="assets/img/logo-horizontal.png" alt="TechNext" width="160" height="32"></div>
+        <p class="ak-doc-k">Project kickoff</p>
+        <dl class="ak-doc-rows">
+          <div><dt>Client</dt><dd>BOF Spices and Flavours Food Products Trading</dd></div>
+          <div><dt>Partner</dt><dd>TechNext Pte. Ltd.</dd></div>
+          <div><dt>Scope</dt><dd>BIR CAS and e-invoicing, powered by Odoo</dd></div>
+          <div><dt>Go-live</dt><dd>8 January 2027</dd></div>
+        </dl>
+        <div class="ak-doc-sign"><span><i></i><small>BOF sponsor</small></span><span><i></i><b>RJ Sarreal</b><small>TechNext PM</small></span></div>
+        <span class="ak-ghost-st" aria-hidden="true"></span>
+        <svg class="ak-stamp" viewBox="0 0 260 128" width="260" height="128" aria-hidden="true">
+          <defs><filter id="akInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>
+          <g filter="url(#akInk)">
+            <rect x="4" y="4" width="252" height="120" rx="14" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="13" y="13" width="234" height="102" rx="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="130" y="66" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="48" letter-spacing="5">KICKOFF</text>
+            <text x="130" y="96" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="20" letter-spacing="4">14 DEC 2026</text>
+          </g>
+        </svg>
+      </div>
+      <svg class="ak-doc-plane" viewBox="-20 -14 40 28" width="84" height="58" aria-hidden="true"><path d="M-15,-11 L17,-1.5 L-15,11 L-8,1 Z M-8,1 L-3,9 L1,2.2 Z"/></svg>
+    </div>
+  </div>
+  <div class="ak-fly" data-in style="--d:420ms" role="img" aria-label="Key dates: 14 Dec kickoff and mobilization, 18 Dec configuration complete, 22 Dec UAT sign-off, 29 Dec CAS and EIS documents, 08 Jan go-live and handover">
+    <svg class="ak-fly-svg" viewBox="0 0 1360 250" width="1360" height="250" aria-hidden="true">
+      <path class="ak-fly-ghost" d=""/>
+      <path class="ak-fly-line" d=""/>
+      <g class="ak-fly-dots"></g>
+      <g class="ak-fly-plane"><path d="M-15,-11 L17,-1.5 L-15,11 L-8,1 Z M-8,1 L-3,9 L1,2.2 Z"/></g>
+    </svg>
+    <div class="ak-fly-labels"></div>
+    <p class="ak-fly-tip">Click a date to jump to it</p>
+    <p class="ak-fly-count"><b>25 days</b> kickoff to go-live <span>·</span> <b>5</b> gated milestones</p>
+  </div>
+  <p class="hint cv-hint ak-cv-hint" data-in style="--d:1200ms"><kbd>→</kbd> <span class="ak-h-a">or click the card to stamp the kickoff</span><span class="ak-h-b">next slide</span> <span class="cv-hint-sep">·</span> <kbd>O</kbd> all slides</p>
+  <aside class="notes"><p>Press &rarr; (or click the card) to stamp the kickoff: the stamp lands, the plane peels off the card and flies the plan to go-live. Click the card again to replay. Click any date on the flight path to jump to that milestone.</p><p>Welcome everyone. This is the formal kickoff of the Odoo Accounting implementation, set up for BIR CAS and EIS requirements, for BOF Spices and Flavours. Kickoff today also closes Milestone 1 (Mobilization) once the project plan is agreed.</p><p>The flight path is the plan in one line: kickoff today (Monday 14 Dec), configuration 15 to 18 Dec, UAT sign-off 21 to 22 Dec, CAS and EIS documents 14 to 29 Dec, go-live and handover 4 to 8 Jan 2027: 25 days from kickoff.</p></aside>
+</section>
+
+<!-- 2 · assumptions -->
+<section class="slide plain" id="assume" data-steps="3" data-title="Key assumptions">
+  <div class="sec-head">
+    <span class="kicker" data-in>key assumptions</span>
+    <h2 class="h-m" data-in style="--d:80ms">What we set up, <span class="hl">and what it runs on.</span></h2>
+  </div>
+  <div class="ak-db" data-in style="--d:200ms">
+    <div class="ak-db-top"><span class="ak-db-ic">{{icon:database}}</span><div><b>Odoo Online database</b><small>Configuration</small></div></div>
+    <div class="ak-db-tree">
+      <div class="ak-db-node ak-db-co" data-step="1"><span class="ak-db-n">1</span><span><b>company</b><small>BOF Spices and Flavours</small></span></div>
+      <div class="ak-db-row" data-step="2">
+        <div class="ak-db-node"><span class="ak-db-n">?</span><span><b>Branches</b><small>number to confirm today</small></span></div>
+      </div>
+      <div class="ak-db-node ak-db-users" data-step="3"><span class="ak-db-av">{{icon:users}}</span><span><b>Users</b><small>roles and access rights; number to confirm</small></span></div>
+    </div>
+    <div class="ak-db-app">{{odoo:account:40}}<span><b>Out of the box Odoo Accounting module</b></span></div>
+  </div>
+  <ul class="ak-wp" data-cas="right" data-cd="300" data-cg="55">
+    <li><button type="button" class="ak-wp-b" data-w="0" aria-pressed="false"><span class="ak-wp-ic">{{icon:file}}</span><span class="ak-wp-t"><b>BIR CAS</b><span class="ak-chips"><em>CAS books</em><span class="ak-chip" style="--c:0">GJ</span><span class="ak-chip" style="--c:1">GL</span><span class="ak-chip" style="--c:2">Sales</span><span class="ak-chip" style="--c:3">Purchase</span><span class="ak-chip" style="--c:4">CRJ</span><span class="ak-chip" style="--c:5">CDJ</span><span class="ak-chip" style="--c:6">Form 2307</span><span class="ak-chip" style="--c:7">SLSP DAT files</span><span class="ak-chip" style="--c:8">Audit trail</span></span></span></button></li>
+    <li><button type="button" class="ak-wp-b" data-w="1" aria-pressed="false"><span class="ak-wp-ic">{{icon:receipt}}</span><span class="ak-wp-t"><b>BIR EIS</b><span class="ak-chips"><em>E-invoice</em><span class="ak-chip" style="--c:0">Format</span><span class="ak-chip" style="--c:1">Numbering</span><span class="ak-chip" style="--c:2">Data</span><span class="ak-chip" style="--c:3">Test transmission</span><span class="ak-chip" style="--c:4">Go-live via the BIR compliance engine</span></span></span></button></li>
+    <li><button type="button" class="ak-wp-b" data-w="2" aria-pressed="false"><span class="ak-wp-ic">{{icon:send}}</span><span class="ak-wp-t"><b>CAS processing</b><span class="ak-chips"><em>With the BIR</em><span class="ak-chip" style="--c:0">CAS registration through ORUS</span><span class="ak-chip" style="--c:1">Permit to Issue E-Invoice application</span><span class="ak-chip" style="--c:2">BIR follow-up</span></span></span></button></li>
+    <li><button type="button" class="ak-wp-b" data-w="3" aria-pressed="false"><span class="ak-wp-ic">{{icon:calculator}}</span><span class="ak-wp-t"><b>End to end accounting implementation</b><span class="ak-chips"><em>Modules</em><span class="ak-chip" style="--c:0">Accounts Payable</span><span class="ak-chip" style="--c:1">Accounts Receivable</span><span class="ak-chip" style="--c:2">General Ledger</span><span class="ak-chip" style="--c:3">Go-live support</span></span></span></button></li>
+    <li><button type="button" class="ak-wp-b" data-w="4" aria-pressed="false"><span class="ak-wp-ic">{{icon:graduation}}</span><span class="ak-wp-t"><b>Training materials</b><span class="ak-chips"><em>For your team</em><span class="ak-chip" style="--c:0">User manuals</span><span class="ak-chip" style="--c:1">Training videos</span></span></span></button></li>
+    <li><button type="button" class="ak-wp-b" data-w="5" aria-pressed="false"><span class="ak-wp-ic">{{icon:calendar}}</span><span class="ak-wp-t"><b>Project management</b><span class="ak-chips"><em>Every week</em><span class="ak-chip" style="--c:0">Project timeline and milestone tracking</span><span class="ak-chip" style="--c:1">Weekly status reporting</span></span></span></button></li>
+  </ul>
+  <aside class="notes"><p>Click any work package on the right to spotlight what it delivers.</p><p>Press &rarr; three times to build the database: one company, its branches and its users with roles and access rights, all on Odoo Online with the out-of-the-box Accounting module. Confirm today how many branches and users BOF needs.</p><p>From Annex B.2. Odoo standard features and Philippine localization only; any customization needs a written business case and a Change Request (MSA 3.2).</p></aside>
+</section>
+
+<!-- 3 · scope -->
+<section class="slide plain" id="scope" data-title="In scope, or a Change Request">
+  <div class="sec-head">
+    <span class="kicker" data-in>key deliverables</span>
+    <h2 class="h-m" data-in style="--d:80ms">In scope, or a <span class="hl">Change Request.</span></h2>
+  </div>
+  <div class="ak-in">
+    <h3 class="ak-col-h" data-in style="--d:180ms"><span class="ak-col-ic ak-col-ic--ok">{{icon:check}}</span>In scope <small>Annex B.2</small></h3>
+    <ul data-cas="left" data-cd="260" data-cg="38">
+      <li>Best-practice configuration of Odoo modules</li>
+      <li>Philippine BIR localization</li>
+      <li>Default books of accounts (BIR compliance)</li>
+      <li>External API integration assistance (data received from external systems)</li>
+      <li>Training assistance</li>
+      <li>Import of vendor, customer and product master files</li>
+      <li>Access rights configuration</li>
+      <li>Electronic sales reporting (Sec. 237-A) once BIR issues its rules</li>
+      <li>Beginning balances: trial balance and open invoices</li>
+    </ul>
+  </div>
+  <div class="ak-out">
+    <h3 class="ak-col-h" data-in style="--d:240ms"><span class="ak-col-ic ak-col-ic--cr">{{icon:pen}}</span>Out of scope <small>Change Request · tap one</small></h3>
+    <div class="ak-out-list" data-cas="right" data-cd="320" data-cg="42" role="group" aria-label="Out of scope items: tap one to see how it would start">
+      <button type="button" data-o="Customization or custom modules">Customization or custom modules</button>
+      <button type="button" data-o="New report and screen customization">New report and screen customization</button>
+      <button type="button" data-o="Custom API integration development">Custom API integration development from external or third-party applications</button>
+      <button type="button" data-o="Inventory, sales, POS, payroll or HR">Inventory, sales, point of sale, payroll, HR and anything outside the Accounting module</button>
+      <button type="button" data-o="Migration of historical transactions">Migration of historical transactions</button>
+      <button type="button" data-o="BIR filing fees, penalties or audit representation">BIR filing fees, penalties or audit representation</button>
+    </div>
+  </div>
+  <div class="ak-cr" data-in style="--d:360ms" aria-live="polite">
+    <p class="ak-cr-h">How <b class="ak-cr-item">Customization or custom modules</b> would start</p>
+    <ol class="ak-cr-steps" data-cas="drop" data-cd="700" data-cg="70">
+      <li><span>1</span>Written business case<small>MSA 3.2</small></li>
+      <li><span>2</span>Quoted first</li>
+      <li><span>3</span>BOF approves in writing<small>MSA 3.3</small></li>
+      <li><span>4</span>Work starts</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>Click any out-of-scope item: the strip shows how it would start. Nothing outside scope starts without BOF's written approval.</p><p>Out of scope items need a Change Request: quoted first, and started only after BOF approves in writing (MSA 3.3). In scope follows Annex B.2: Odoo standard features and Philippine BIR localization.</p></aside>
+</section>
+
+<!-- 4 · milestones -->
+<section class="slide plain" id="gates" data-steps="4" data-title="Five milestones, each signed off">
+  <div class="sec-head">
+    <span class="kicker" data-in>timeline</span>
+    <h2 class="h-m" data-in style="--d:80ms">Five gated milestones <span class="hl">to go-live.</span></h2>
+  </div>
+  <div class="ak-track" data-in style="--d:180ms" aria-hidden="true">
+    <i class="ak-track-fill"></i>
+    <svg class="ak-track-plane" viewBox="-20 -14 40 28" width="40" height="28"><path d="M-15,-11 L17,-1.5 L-15,11 L-8,1 Z M-8,1 L-3,9 L1,2.2 Z"/></svg>
+  </div>
+  <ol class="ak-gates" data-cas="drop" data-cd="240" data-cg="60" role="group" aria-label="Milestones: click one to open it">
+    <li><button type="button" class="ak-gate" data-g="0">
+      <span class="ak-g-top"><span class="ak-g-n">1</span><b class="ak-g-d">14 Dec</b></span>
+      <b class="ak-g-t">Mobilization</b>
+      <span class="ak-g-l">Accepted when</span><span class="ak-g-x">MSA signed, kickoff held, project plan agreed</span>
+      <span class="ak-g-l">Deliverable</span><span class="ak-g-x">Project plan</span>
+      <span class="ak-g-sig">Sign-off: BOF sponsor + TechNext PM</span>
+    </button></li>
+    <li><button type="button" class="ak-gate" data-g="1">
+      <span class="ak-g-top"><span class="ak-g-n">2</span><b class="ak-g-d">15 – 18 Dec</b></span>
+      <b class="ak-g-t">Configuration</b>
+      <span class="ak-g-l">Accepted when</span><span class="ak-g-x">Accounting, PH localization and BIR outputs configured; trial data loaded</span>
+      <span class="ak-g-l">Deliverable</span><span class="ak-g-x">Configured database, trial migration, BIR output samples</span>
+      <span class="ak-g-sig">Sign-off: BOF sponsor + TechNext PM</span>
+    </button></li>
+    <li><button type="button" class="ak-gate" data-g="2">
+      <span class="ak-g-top"><span class="ak-g-n">3</span><b class="ak-g-d">21 – 22 Dec</b></span>
+      <b class="ak-g-t">UAT sign-off</b>
+      <span class="ak-g-l">Accepted when</span><span class="ak-g-x">UAT passed, incl. test e-invoices and BIR reports</span>
+      <span class="ak-g-l">Deliverable</span><span class="ak-g-x">UAT scripts and signed results</span>
+      <span class="ak-g-sig">Sign-off: BOF sponsor + TechNext PM</span>
+    </button></li>
+    <li><button type="button" class="ak-gate" data-g="3">
+      <span class="ak-g-top"><span class="ak-g-n">4</span><b class="ak-g-d">14 – 29 Dec</b></span>
+      <b class="ak-g-t">CAS / EIS documents</b>
+      <span class="ak-g-l">Accepted when</span><span class="ak-g-x">All company and authorization documents available</span>
+      <span class="ak-g-l">Deliverable</span><span class="ak-g-x">Accounting &amp; BIR design document</span>
+      <span class="ak-g-sig">Sign-off: BOF sponsor + TechNext PM</span>
+    </button></li>
+    <li><button type="button" class="ak-gate" data-g="4">
+      <span class="ak-g-top"><span class="ak-g-n">5</span><b class="ak-g-d">4 – 8 Jan</b></span>
+      <b class="ak-g-t">Go-live &amp; handover</b>
+      <span class="ak-g-l">Accepted when</span><span class="ak-g-x">First live transactions and e-invoices issued</span>
+      <span class="ak-g-l">Deliverable</span><span class="ak-g-x">Live database, training materials, user guide, handover pack</span>
+      <span class="ak-g-sig">Sign-off: BOF sponsor + TechNext PM</span>
+    </button></li>
+  </ol>
+  <p class="ak-gates-foot" data-in style="--d:560ms">{{icon:shield}}<span>After go-live: <b>2 weeks of hypercare</b>, then a <b>60-day warranty</b> on each accepted deliverable.</span></p>
+  <aside class="notes"><p>Press &rarr; to fly gate by gate, or click a gate. Signed gates show both signatures: each phase closes only when BOF's sponsor and TechNext's PM sign its gate.</p><p>MSA 6.2 milestone schedule and Annex B.5 deliverables. Start and target dates: mobilization 14 Dec; configuration 15 to 18 Dec; UAT sign-off 21 to 22 Dec; CAS/EIS documents 14 to 29 Dec; go-live and handover 4 to 8 Jan 2027.</p></aside>
+</section>
+
+<!-- 5 · week by week -->
+<section class="slide plain" id="gantt" data-title="Week by week, 14 Dec to 8 Jan">
+  <div class="sec-head">
+    <span class="kicker" data-in>week by week</span>
+    <h2 class="h-m" data-in style="--d:80ms">Five gated phases, <span class="hl">14 Dec to 8 Jan.</span></h2>
+  </div>
+  <div class="ak-read" data-in style="--d:160ms" aria-live="polite">
+    <span class="ak-read-d"><b>Mon 14 Dec</b><small>drag the line across the plan</small></span>
+    <span class="ak-read-on"></span>
+  </div>
+  <div class="ak-gc" data-in style="--d:220ms">
+    <div class="ak-gc-head"><span></span></div>
+    <div class="ak-gc-rows"></div>
+    <div class="ak-gc-plot" data-drag data-i>
+      <i class="ak-gc-now"><span>Kickoff · today</span></i>
+      <div class="ak-gc-scrub" role="slider" tabindex="0" aria-label="Date on the plan" aria-valuemin="0" aria-valuemax="55" aria-valuenow="7"><i></i></div>
+    </div>
+  </div>
+  <p class="ak-gc-key" data-in style="--d:300ms"><i class="k-gate"></i>Gated milestone work <i class="k-docs"></i>Documents <i class="k-sup"></i>Supporting work <i class="k-hc"></i>Hypercare <i class="k-ms"></i>Milestone</p>
+  <aside class="notes"><p>Drag the line (or focus it and use the arrow keys) to any day: the box at the top right lists what is running that day.</p><p>Week-by-week view of the MSA milestone schedule. Dark bars are gated milestones; light bars are supporting work (BIR registration support runs in parallel, training and cut-over are proposed). Go-live and handover runs 4 to 8 Jan. Hypercare runs 2 weeks from go-live (8 to 22 Jan), Monday to Friday 8:00 to 18:00.</p></aside>
+</section>
+
+<!-- 6 · who's who -->
+<section class="slide plain" id="team" data-title="Who's who">
+  <div class="sec-head">
+    <span class="kicker" data-in>who's who</span>
+    <h2 class="h-m" data-in style="--d:80ms">Two teams, <span class="hl">one go-live.</span></h2>
+  </div>
+  <div class="ak-tm ak-tm--tn">
+    <h3 class="ak-tm-h" data-in style="--d:160ms"><img src="assets/img/logo-horizontal.png" alt="TechNext" width="150" height="30"><span>TechNext</span></h3>
+    <ul data-cas="up" data-cd="240" data-cg="50">
+      <li class="ak-hasb"><button type="button" class="ak-pc" data-p="Pia (Sofia) Cachola-Ang" aria-expanded="false"><img class="ak-ph" src="assets/img/team/pia-cachola.jpg?v={{v}}" alt="" width="68" height="68"><div><b>Pia (Sofia) Cachola-Ang</b><small>General Manager · executive sponsor &amp; escalation</small></div><span class="ak-tally" aria-hidden="true"></span></button></li>
+      <li class="ak-hasb"><button type="button" class="ak-pc" data-p="RJ Sarreal" aria-expanded="false"><img class="ak-ph" src="assets/img/team/rj-sarreal.jpg?v={{v}}" alt="" width="68" height="68"><div><b>RJ Sarreal</b><small>Project Manager · plan, scope, weekly status</small></div><span class="ak-tally" aria-hidden="true"></span></button></li>
+      <li class="ak-hasb"><button type="button" class="ak-pc" data-p="Neil Matan" aria-expanded="false"><img class="ak-ph" src="assets/img/team/astroneil-matan.jpg?v={{v}}" alt="" width="68" height="68"><div><b>Neil Matan</b><small>Solutions Architect Manager · finance design &amp; workshops</small></div><span class="ak-tally" aria-hidden="true"></span></button></li>
+      <li class="ak-hasb"><button type="button" class="ak-pc" data-p="Jett Balanza" aria-expanded="false"><img class="ak-ph" src="assets/img/team/jett-balanza.jpg?v={{v}}" alt="" width="68" height="68"><div><b>Jett Balanza</b><small>Functional ERP Consultant · config, UAT, training, L1 support</small></div><span class="ak-tally" aria-hidden="true"></span></button></li>
+      <li class="ak-hasb"><button type="button" class="ak-pc" data-p="Philip Gallan" aria-expanded="false"><img class="ak-ph" src="assets/img/team/philip-gallan.jpg?v={{v}}" alt="" width="68" height="68"><div><b>Philip Gallan</b><small>Odoo Developer · invoice layouts, imports, exports</small></div><span class="ak-tally" aria-hidden="true"></span></button></li>
+      <li class="ak-hasb"><button type="button" class="ak-pc" data-p="Jeric Bulayungan" aria-expanded="false"><img class="ak-ph" src="assets/img/team/jeric-bulayungan.jpg?v={{v}}" alt="" width="68" height="68"><div><b>Jeric Bulayungan</b><small>Business Development · commercial contact</small></div><span class="ak-tally" aria-hidden="true"></span></button></li>
+    </ul>
+  </div>
+  <div class="ak-tm ak-tm--at">
+    <h3 class="ak-tm-h" data-in style="--d:220ms"><b class="ak-co ak-co--sm">BOF</b><span>BOF Spices and Flavours</span></h3>
+    <ul data-cas="right" data-cd="420" data-cg="60">
+      <li class="ak-open"><span class="ak-av ak-av--open">?</span><div><b>Project sponsor</b><label class="ak-name" data-i><input type="text" data-n="sponsor" placeholder="To be named today" aria-label="BOF project sponsor" autocomplete="off" spellcheck="false" maxlength="40"></label></div></li>
+      <li class="ak-open"><span class="ak-av ak-av--open">?</span><div><b>Project Manager</b><label class="ak-name" data-i><input type="text" data-n="pm" placeholder="To be named today" aria-label="BOF project manager" autocomplete="off" spellcheck="false" maxlength="40"></label></div></li>
+      <li class="ak-open"><span class="ak-av ak-av--open">?</span><div><b>Finance &amp; accounting key users</b><label class="ak-name" data-i><input type="text" data-n="users" placeholder="To be named today" aria-label="BOF finance and accounting key users" autocomplete="off" spellcheck="false" maxlength="40"></label></div></li>
+      <li class="ak-open"><span class="ak-av ak-av--open">?</span><div><b>BOF's accountant</b><small>Files CAS with the RDO</small><label class="ak-name" data-i><input type="text" data-n="acct" placeholder="To be named today" aria-label="BOF's accountant" autocomplete="off" spellcheck="false" maxlength="40"></label></div></li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Click a person to see what they own on the RACI (R, A, C, I counts).</p><p>Type BOF's names straight into the dashed fields as they are agreed: they carry through to the communication plan, the RACI and the agree-today list (they stay while this tab is open).</p><p>TechNext team from the proposal; signatories from the MSA. BOF's project sponsor, project manager and key users are still to be named (Annex B.6): please confirm them today.</p></aside>
+</section>
+
+<!-- 7 · communication plan -->
+<section class="slide plain" id="comms" data-title="Communication plan">
+  <div class="sec-head">
+    <span class="kicker" data-in>communication plan</span>
+    <h2 class="h-m" data-in style="--d:80ms">Three channels, <span class="hl">each with one job.</span></h2>
+  </div>
+  <div class="ak-msg" data-in style="--d:200ms">
+    <p class="ak-msg-h">What are you sending?</p>
+    <div class="ak-msg-grid" data-cas="pop" data-cd="260" data-cg="32" role="group" aria-label="Pick a message to see its channel">
+      <button type="button" data-c="chat">Quick question</button>
+      <button type="button" data-c="chat">Day-to-day update</button>
+      <button type="button" data-c="mail">Approval</button>
+      <button type="button" data-c="mail">Change request</button>
+      <button type="button" data-c="mail">Sign-off</button>
+      <button type="button" data-c="mail">Friday status report</button>
+      <button type="button" data-c="meet">Design workshop</button>
+      <button type="button" data-c="meet">Weekly status call</button>
+      <button type="button" data-c="meet">UAT or training session</button>
+    </div>
+  </div>
+  <div class="ak-ch" data-cas="drop" data-cd="340" data-cg="70">
+    <div class="ak-chan" data-ch="chat">
+      <span class="ak-chan-ic">{{icon:chat}}</span>
+      <b>Viber or WhatsApp</b>
+      <p>Group chat for quick questions and day-to-day updates.</p>
+      <div class="seg ak-seg" role="group" aria-label="Group chat platform, to agree today" data-i>
+        <button type="button" data-p="Viber" aria-pressed="false">Viber</button><button type="button" data-p="WhatsApp" aria-pressed="false">WhatsApp</button>
+      </div>
+    </div>
+    <div class="ak-chan" data-ch="mail">
+      <span class="ak-chan-ic">{{icon:mail}}</span>
+      <b>Email</b>
+      <p>Formal communication: approvals, change requests, sign-offs and the Friday status report.</p>
+      <span class="ak-chan-tag">Channel of record</span>
+    </div>
+    <div class="ak-chan" data-ch="meet">
+      <span class="ak-chan-ic">{{icon:users}}</span>
+      <b>MS Teams</b>
+      <p>Meetings: design workshops, weekly status calls, UAT and training sessions.</p>
+    </div>
+  </div>
+  <div class="ak-poc" data-in style="--d:420ms" data-cas="left" data-cd="520" data-cg="60">
+    <div class="ak-poc-r ak-poc-th"><span>Role</span><span>TechNext</span><span>BOF Spices and Flavours</span></div>
+    <div class="ak-poc-r"><span>Point of contact (POC)</span><span><b>RJ Sarreal</b> Project Manager</span><label class="ak-name" data-i><input type="text" data-n="poc" placeholder="To be named today" aria-label="BOF point of contact" autocomplete="off" spellcheck="false" maxlength="40"></label></div>
+    <div class="ak-poc-r"><span>Change requests</span><span><b>Neil Matan</b> Solutions Architect Manager</span><label class="ak-name" data-i><input type="text" data-n="cr" placeholder="To be named today" aria-label="BOF change request contact" autocomplete="off" spellcheck="false" maxlength="40"></label></div>
+    <div class="ak-poc-r"><span>Project</span><span><b>RJ Sarreal</b> Project Manager</span><label class="ak-name" data-i><input type="text" data-n="proj" placeholder="To be named today" aria-label="BOF project contact" autocomplete="off" spellcheck="false" maxlength="40"></label></div>
+  </div>
+  <aside class="notes"><p>Click a message on the left: its channel lights up. Pick Viber or WhatsApp once it is agreed, and type BOF's counterparts into the table.</p><p>Agree today which messaging app the team will use (Viber or WhatsApp). Email is the channel of record for approvals, change requests and sign-offs; MS Teams for meetings. Please name BOF's counterpart for each role.</p></aside>
+</section>
+
+<!-- 8 · support after go-live -->
+<section class="slide plain" id="support" data-steps="3" data-title="Support after go-live">
+  <div class="sec-head">
+    <span class="kicker" data-in>support after go-live</span>
+    <h2 class="h-m" data-in style="--d:80ms">After go-live, <span class="hl">three layers of support.</span></h2>
+  </div>
+  <div class="ak-lay" data-cas="left" data-cd="220" data-cg="80">
+    <div class="ak-lay-go"><b>8 Jan</b><small>go-live</small></div>
+    <div class="ak-layer ak-layer--hc"><span class="ak-layer-ic">{{icon:lifebuoy}}</span><div><small>Hypercare</small><b>2 weeks</b><p>Support on working days after go-live at no extra charge.</p></div></div>
+    <div class="ak-layer ak-layer--wr"><span class="ak-layer-ic">{{icon:shield}}</span><div><small>Warranty</small><b>60 days</b><p>Deliverables that don't meet Annex B are fixed free, from acceptance.</p></div></div>
+    <div class="ak-layer ak-layer--care"><span class="ak-layer-ic">{{icon:heart}}</span><div><small>TechNext Care</small><b>Optional</b><p>Ongoing support under a separate order form.</p></div></div>
+  </div>
+  <div class="ak-sla" data-cas="up" data-cd="440" data-cg="45">
+    <div class="ak-sla-r ak-sla-th"><span>Priority</span><span>Meaning</span><span>Response</span><span>Restore / workaround</span></div>
+    <button type="button" class="ak-sla-r" data-p="0"><span><i class="ak-pri">P1</i>Critical</span><span>Odoo down, or invoicing, e-invoicing or month-end close blocked</span><span>1 hour</span><span>4 hours</span></button>
+    <button type="button" class="ak-sla-r" data-p="1"><span><i class="ak-pri">P2</i>High</span><span>Key function impaired for many users; costly workaround</span><span>2 hours</span><span>1 business day</span></button>
+    <button type="button" class="ak-sla-r" data-p="2"><span><i class="ak-pri">P3</i>Medium</span><span>One user or non-critical function; workaround exists</span><span>8 hours</span><span>Next planned fix</span></button>
+    <button type="button" class="ak-sla-r" data-p="3"><span><i class="ak-pri">P4</i>Low</span><span>Questions and how-to requests</span><span>1 business day</span><span>As agreed</span></button>
+  </div>
+  <div class="ak-clock" data-in data-fx="crash" style="--d:560ms" aria-live="polite">
+    <span class="ak-clock-p">P1 Critical</span>
+    <div class="ak-clock-n"><small>Response</small><b data-k="r">1 hour</b></div>
+    <div class="ak-clock-n"><small>Restore / workaround</small><b data-k="f">4 hours</b></div>
+    <p class="ak-clock-h">{{icon:clock}}Working hours: Monday to Friday, 8:00 AM to 6:00 PM, excluding holidays.</p>
+  </div>
+  <aside class="notes"><p>Press &rarr; to walk P1 to P4, or click a row: the panel on the right shows its response and restore targets.</p><p>Working hours: Monday to Friday, 8:00 AM to 6:00 PM, excluding holidays. TechNext Care is optional and runs under a separate order form.</p></aside>
+</section>
+
+<!-- 9 · RACI -->
+<section class="slide plain" id="raci" data-title="RACI: who does what">
+  <div class="sec-head ak-raci-head">
+    <div>
+      <span class="kicker" data-in>RACI</span>
+      <h2 class="h-m" data-in style="--d:80ms">One <span class="hl">Accountable</span> per deliverable.</h2>
+    </div>
+    <div class="ak-raci-f" data-in style="--d:160ms" role="group" aria-label="Highlight a letter">
+      <button type="button" data-f="R" aria-pressed="false"><i>R</i>Responsible<small>does the work</small></button>
+      <button type="button" data-f="A" aria-pressed="false"><i>A</i>Accountable<small>owns it, signs off</small></button>
+      <button type="button" data-f="C" aria-pressed="false"><i>C</i>Consulted<small>gives input</small></button>
+      <button type="button" data-f="I" aria-pressed="false"><i>I</i>Informed<small>kept up to date</small></button>
+    </div>
+  </div>
+  <div class="ak-raci" data-in style="--d:240ms" role="table" aria-label="RACI matrix"></div>
+  <aside class="notes"><p>Click a letter to light every cell with it, a person to light their column, or a deliverable to light its row. Click again to clear.</p><p>One Accountable (A) per deliverable. Navy headers are TechNext, cinnamon headers are BOF. Phase gates are still signed by BOF's sponsor and TechNext's PM (slide 4). BOF's accountant files CAS with the RDO; TechNext prepares and follows up. Please confirm BOF's names and assignments today.</p></aside>
+</section>
+
+<!-- 10 · agree today -->
+<section class="slide plain" id="agree" data-title="Agree today">
+  <div class="sec-head">
+    <span class="kicker" data-in>before we close</span>
+    <h2 class="h-m" data-in style="--d:80ms">Eight points <span class="hl">to agree today.</span></h2>
+  </div>
+  <ol class="ak-q" data-cas="up" data-cd="220" data-cg="40">
+    <li><button type="button" data-q="plan"><span class="ak-q-n">1</span><span class="ak-q-t">Agree the project plan (closes Milestone 1, Mobilization)<em data-v="plan"></em></span><span class="ak-q-s"></span></button></li>
+    <li><button type="button" data-q="pm"><span class="ak-q-n">2</span><span class="ak-q-t">Name BOF's project sponsor and project manager<em data-v="pm"></em></span><span class="ak-q-s"></span></button></li>
+    <li><button type="button" data-q="users"><span class="ak-q-n">3</span><span class="ak-q-t">Name the finance and accounting key users<em data-v="users"></em></span><span class="ak-q-s"></span></button></li>
+    <li><button type="button" data-q="acct"><span class="ak-q-n">4</span><span class="ak-q-t">Name BOF's accountant (files CAS with the RDO)<em data-v="acct"></em></span><span class="ak-q-s"></span></button></li>
+    <li><button type="button" data-q="chat"><span class="ak-q-n">5</span><span class="ak-q-t">Choose the group chat: Viber or WhatsApp<em data-v="chat"></em></span><span class="ak-q-s"></span></button></li>
+    <li><button type="button" data-q="poc"><span class="ak-q-n">6</span><span class="ak-q-t">Name BOF's point of contact, change request and project counterparts<em data-v="poc"></em></span><span class="ak-q-s"></span></button></li>
+    <li><button type="button" data-q="raci"><span class="ak-q-n">7</span><span class="ak-q-t">Confirm BOF's names, branches and users, and the RACI<em data-v="raci"></em></span><span class="ak-q-s"></span></button></li>
+    <li><button type="button" data-q="ws"><span class="ak-q-n">8</span><span class="ak-q-t">Agree the date of the first design workshop<em data-v="ws"></em></span><span class="ak-q-s"></span></button></li>
+  </ol>
+  <div class="ak-q-bar" data-in style="--d:320ms">
+    <span class="ak-q-c"><b data-c="a">0</b> agreed · <b data-c="f">0</b> follow up</span>
+    <button type="button" class="btn btn-line ak-q-copy">{{icon:file}}<span role="status" aria-live="polite">Copy for the minutes</span></button>
+  </div>
+  <aside class="notes"><p>Mark as you go: one click is agreed, two is follow up, three clears. Names typed on the earlier slides show under their point. Copy for the minutes puts the names and the open points on the clipboard.</p></aside>
+</section>
+
+<!-- 11 · close -->
+<section class="slide dark" id="close" data-title="Thank you" data-chrome="foot">
+  <div class="ak-cl-copy">
+    <img class="cv-logo cv-logo--sm" src="assets/img/logo-horizontal-white.png" alt="TechNext" width="200" height="40" data-in>
+    <span class="kicker" data-in style="--d:80ms">thank you</span>
+    <h2 class="h-xl ak-cl-h" data-in style="--d:140ms">Questions, then <span class="hl">live on 8 January.</span></h2>
+    <p class="lead" data-in style="--d:220ms">Next: confirm the open points and agree the date of the first design workshop.</p>
+  </div>
+  <ul class="ak-cl-people" data-cas="right" data-cd="320" data-cg="80">
+    <li><img class="ak-ph" src="assets/img/team/rj-sarreal.jpg?v={{v}}" alt="" width="60" height="60"><div><b>RJ Sarreal</b><small>Project Manager, TechNext</small></div></li>
+    <li><img class="ak-ph" src="assets/img/team/astroneil-matan.jpg?v={{v}}" alt="" width="60" height="60"><div><b>Neil Matan</b><small>Solutions Architect Manager · <a href="mailto:astroneil@technext.asia">astroneil@technext.asia</a></small></div></li>
+  </ul>
+  <div class="ak-fly ak-fly--end" data-in style="--d:380ms">
+    <svg class="ak-fly-svg" viewBox="0 0 1360 250" width="1360" height="250">
+      <path class="ak-fly-ghost" d=""/>
+      <path class="ak-fly-line" d=""/>
+      <g class="ak-fly-dots"></g>
+      <g class="ak-fly-plane"><path d="M-15,-11 L17,-1.5 L-15,11 L-8,1 Z M-8,1 L-3,9 L1,2.2 Z"/></g>
+    </svg>
+    <div class="ak-fly-labels"></div>
+    <button type="button" class="ak-replay">{{icon:send}}<span>Fly it again</span></button>
+  </div>
+  <aside class="notes"><p>Close with questions, confirm the open points, and agree the date of the first design workshop.</p></aside>
+</section>
+
+</div></main>
+<script src="assets/deck.js?v={{v}}"></script>
+<script src="assets/motion.js?v={{v}}"></script>
+<script src="assets/bof-ph-kickoff.js?v={{v}}"></script>
+</body>
+</html>
