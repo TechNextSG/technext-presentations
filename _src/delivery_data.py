@@ -20,7 +20,7 @@ cases [(platform, text)], cases_in bool, missing [str].
 """
 
 TEAM = [
-    {"slug": "neil", "name": "Neil Matan", "role": "BIR Compliance Expert", "photo": "astroneil-matan.jpg",
+    {"slug": "neil", "name": "Neil Matan", "role": "BIR Compliance Expert", "photo": "delivery/neil.jpg",
      "line": "Neil has moved 80+ companies onto new business systems over 24 years, from discovery to go-live.",
      "stage": "discover",
      "does": ["Sits down with your finance and operations teams", "Maps how the work really happens",
@@ -69,7 +69,7 @@ TEAM = [
      ],
      "cases_in": True, "missing": []},
 
-    {"slug": "rj", "name": "RJ Sarreal", "role": "Project Manager", "photo": "rj-sarreal.jpg",
+    {"slug": "rj", "name": "RJ Sarreal", "role": "Project Manager", "photo": "delivery/rj.jpg",
      "line": "RJ has run ERP projects for 17 years and keeps every sprint on track.",
      "stage": "plan",
      "does": ["Writes down exactly what you need", "Agrees the scope and timeline with you",
@@ -82,7 +82,7 @@ TEAM = [
                  ("SAP Workforce time and attendance", None, "")],
      "cases": [], "cases_in": False, "missing": ["Cases", "Years per system"]},
 
-    {"slug": "jett", "name": "Jett Balanza", "role": "Functional ERP Consultant", "photo": "jett-balanza.jpg",
+    {"slug": "jett", "name": "Jett Balanza", "role": "Functional ERP Consultant", "photo": "delivery/jett.jpg",
      "line": "Jett turns what your team needs into a working Odoo set-up, documented, tested and ready for go-live.",
      "stage": "configure",
      "does": ["Gathers the requirements and writes the process documents", "Configures and customises Odoo",
@@ -93,7 +93,7 @@ TEAM = [
                  ("SAP SuccessFactors", None, ""), ("Salesforce", None, "")],
      "cases": [], "cases_in": False, "missing": ["Industries", "Cases", "Years per system"]},
 
-    {"slug": "philip", "name": "Philip Gallan", "role": "Odoo Developer Expert", "photo": "philip-gallan.jpg",
+    {"slug": "philip", "name": "Philip Gallan", "role": "Odoo Developer Expert", "photo": "delivery/philip.jpg",
      "line": "Philip builds and connects Odoo on every version from 14 to 19.",
      "stage": "build",
      "does": ["Builds the parts of Odoo you can't get off the shelf", "Connects Odoo to other systems through an API or EDI",
@@ -104,7 +104,7 @@ TEAM = [
                  ("REST APIs and EDI over SFTP", None, "")],
      "cases": [], "cases_in": False, "missing": ["Industries", "Cases", "Years per system"]},
 
-    {"slug": "aj", "name": "AJ Cubilla", "role": "Odoo Developer Expert", "photo": "aj-cubilla.jpg",
+    {"slug": "aj", "name": "AJ Cubilla", "role": "Odoo Developer Expert", "photo": "delivery/aj.jpg",
      "line": "AJ builds and supports Odoo solutions for clients across many industries.",
      "stage": "support",
      "does": ["Listens to what each team needs and builds the solution", "Stays on to support it",
