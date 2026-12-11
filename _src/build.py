@@ -27,7 +27,7 @@ from mapdots import map_svg  # noqa: E402
 
 ICONS = json.loads((SRC / "icons.json").read_text(encoding="utf-8"))
 APPS = json.loads((ROOT / "assets/apps.json").read_text(encoding="utf-8"))
-ASSET_V = "123"
+ASSET_V = "124"
 BASE = "https://technextsg.github.io/technext-presentations/"
 
 QR = {
@@ -69,6 +69,9 @@ DECKS = [
         dict(slug="technext-people", tags="odoo", title="People", mins=12, pdf="TechNext-People.pdf",
              alt="People cover: meet the people who advise, then deliver.",
              desc="The ten people behind the advice, by skill: the CEO and the general manager, a senior functional lead, a project manager, two Odoo developers, a functional ERP consultant, a business developer, a marketing officer and an IT developer expert. One profile each with the role, office, highlights and every skill grouped, click a group to focus it, then the discovery-call close."),
+        dict(slug="technext-delivery", tags="odoo", title="Delivery team", mins=8, pdf="TechNext-Delivery-Team.pdf",
+             alt="Delivery team cover: the people who deliver the work.",
+             desc="The five people who deliver client projects: how a project moves through the team, the sectors each has worked in, the systems mastered with years, and 32 real cases without client names (Odoo, systems built from scratch, Acumatica, SAP, Oracle and NetSuite). Four profiles still have cases to come."),
         dict(slug="portfolio", tags="odoo websites marketing", title="Portfolio", mins=10, pdf="TechNext-Portfolio.pdf",
              alt="Portfolio cover: the clients TechNext has served.",
              desc="The clients we have served and what we built for each: websites, Odoo proposals and rollouts, social, video and brand work, on a map and client by client."),
@@ -513,6 +516,7 @@ def sc_expand(s):
 # ---------------------------------------------------------------- Portfolio: generated from portfolio_data (+ sites_meta for pictures)
 import portfolio_data as PF
 from people_render import people_expand  # noqa: E402
+from delivery_render import dl_expand  # noqa: E402
 
 
 def _scroll(slug, W, H, kind="d"):
@@ -586,6 +590,8 @@ def expand(s, page=""):
         s = pf_expand(s)
     if "{{people:" in s:
         s = people_expand(s)
+    if "{{dl:" in s:
+        s = dl_expand(s)
     for _ in range(3):   # partials may include partials
         s = re.sub(r"\{\{include:([a-z0-9_-]+)\}\}", lambda m: (SRC / "partials" / (m.group(1) + ".html")).read_text(encoding="utf-8"), s)
     s = s.replace("{{head}}", HEAD).replace("{{v}}", ASSET_V)
