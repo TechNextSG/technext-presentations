@@ -8,7 +8,7 @@ Interactive HTML decks in TechNext branding, plus a launcher page, including cli
 | Company profile (short) | `company-profile-short.html` | 5 |
 | Our talent | `technext-talent.html` | 11 |
 | People (the ten people behind the advice: roster by office, one profile each with highlights and every skill grouped, discovery-call close) | `technext-people.html` | 13 |
-| Delivery team (the five people who deliver projects: who owns each stage, sectors, systems with years, 32 cases without client names, cases still to come) | `technext-delivery.html` | 8 |
+| Delivery team (the five people who deliver projects: who owns each stage, sectors, systems with years, 32 cases without client names, filtered by platform) | `technext-delivery.html` | 6 |
 | Portfolio: clients and what we built | `portfolio.html` | 10 |
 | Service showcase | `service-showcase.html` | 15 |
 | Marketing showcase: live sites, concepts, pitch microsites | `marketing-showcase.html` | 15 |

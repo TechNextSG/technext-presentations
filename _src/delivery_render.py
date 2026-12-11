@@ -1,17 +1,19 @@
 # -*- coding: utf-8 -*-
 """HTML for the delivery team deck (technext-delivery), from delivery_data. build.py calls dl_expand() for {{dl:...}}:
 
-  {{dl:n}} / {{dl:N}}       the number of people in words (five / Five)
-  {{dl:ncases}}             how many cases the deck shows;  {{dl:nind}} how many sector rows
-  {{dl:cover}}              cover: the five photos on the delivery path
-  {{dl:flow}}               slide "flow": the five project stages and who owns each
-  {{dl:ind}}                slide "industries": sectors x people
-  {{dl:sys}}                slide "systems": one column per person, years as bars where the profile gives them
-  {{dl:cases:A|B}}          a case board for the platforms A and B (in that order)
-  {{dl:pending}}            slide "to-come": what each person still has to send
-No pronouns for people, no company names, no contact details.
+  {{dl:n}} / {{dl:N}}   the number of people in words (five / Five)
+  {{dl:ncases}}         how many cases the deck shows;  {{dl:nind}} how many sectors
+  {{dl:cover}}          cover: five tall photo panels (an accordion; one opens at a time)
+  {{dl:flow}}           slide "flow": the five project stages, one person standing in each
+  {{dl:sectors}}        slide "industries": the sector buttons;  {{dl:sectorpanes}} who has worked in each
+  {{dl:systabs}}        slide "systems": one tab per person;  {{dl:syspanes}} that person's systems and years
+  {{dl:casechips}}      slide "cases": the platform filters (the first is open);  {{dl:cases}} every case;  {{dl:caselead}} who led them
+  {{dl:strip}}          close: the five people in a row
+Every view is rendered; the scripts only choose which one shows, so print and the overview show the first view finished.
+No pronouns for people, no company names, no contact details. Only confirmed data: nothing "to come" is shown.
 """
 import html
+import re
 
 import delivery_data as D
 
@@ -19,6 +21,7 @@ T = D.TEAM
 BY = {p["slug"]: p for p in T}
 WORDS = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}
 YMAX = max(y for p in T for _, y, _ in p["systems"] if y)
+PLAT = ["Odoo", "Acumatica", "SAP, Oracle & NetSuite", "Built from scratch"]
 
 
 def e(s):
@@ -29,123 +32,153 @@ def first(p):
     return p["name"].split()[0]
 
 
-def av(p, size):
-    return (f'<span class="pp-av has-photo" style="--s:{size}px"><img src="assets/img/team/{p["photo"]}?v={{{{v}}}}" alt="" '
-            f'width="{size}" height="{size}"></span>')
+def img(path, w, h, cls="", alt=""):
+    return f'<img class="{cls}" src="assets/img/team/{path}?v={{{{v}}}}" alt="{e(alt)}" width="{w}" height="{h}" decoding="async">'
 
 
-def pend(text="to come"):
-    return f'<span class="dl-pend">{{{{icon:clock}}}}{e(text)}</span>'
+def bust(p, h=760):
+    w = {"neil": 576, "rj": 630, "jett": 642, "philip": 562, "aj": 562}.get(p["slug"], 580)
+    return img(p["bust"], round(w * h / 760), h, "dl-bust")
 
 
-# ---------------------------------------------------------------- cover: the five on the delivery path
+# ---------------------------------------------------------------- cover: tall photo panels
 def cover():
     out = []
     for i, p in enumerate(T):
-        out.append(f'<span class="dl-cv-p" style="--i:{i}">{av(p, 92)}<b>{e(p["name"])}</b><small>{e(p["role"])}</small></span>')
+        out.append(
+            f'<button type="button" class="dl-pn{" is-on" if i == 0 else ""}" data-i="{i}" '
+            f'data-in style="--d:{260 + i * 90}ms">'
+            f'<span class="dl-pn-ph">{img(p["photo"], 600, 1071)}</span>'
+            f'<span class="dl-pn-cap"><b class="dl-pn-first">{e(first(p))}</b>'
+            f'<span class="dl-pn-more"><b>{e(p["name"])}</b><small>{e(p["role"])}</small>'
+            f'<em><strong>{e(p["head"][0])}</strong> {e(p["head"][1])}</em></span></span>'
+            f'</button>')
     return "".join(out)
 
 
-# ---------------------------------------------------------------- flow: the five stages
+# ---------------------------------------------------------------- flow: the people are the timeline
 def flow():
     out = []
     for i, (key, title, what) in enumerate(D.STAGES):
         p = next(x for x in T if x["stage"] == key)
         does = "".join(f"<li>{e(d)}</li>" for d in p["does"])
         out.append(
-            f'<button type="button" class="dl-st" data-k="{i + 1}" aria-pressed="false" data-in style="--d:{220 + i * 70}ms">'
-            f'<span class="dl-st-n">0{i + 1}</span>'
-            f'<b class="dl-st-t">{e(title)}</b>'
-            f'<span class="dl-st-w">{e(what)}</span>'
-            f'<span class="dl-st-who">{av(p, 56)}<span><b>{e(p["name"])}</b><small>{e(p["role"])}</small></span></span>'
-            f'<ul class="dl-st-do">{does}</ul>'
-            f'</button>')
+            f'<div class="dl-fc" data-k="{i + 1}" style="--i:{i}">'
+            f'<button type="button" class="dl-fc-h" aria-pressed="false" data-in style="--d:{200 + i * 80}ms">'
+            f'<span class="dl-fc-n">{i + 1:02d}</span><b>{e(title)}</b></button>'
+            f'<p class="dl-fc-w" data-in style="--d:{260 + i * 80}ms">{e(what)}</p>'
+            f'<div class="dl-fc-fig" data-in data-fx="land" style="--d:{340 + i * 90}ms">{bust(p, 260)}</div>'
+            f'<div class="dl-fc-who" data-in style="--d:{420 + i * 80}ms"><b>{e(p["name"])}</b><small>{e(p["role"])}</small></div>'
+            f'<ul class="dl-fc-do" data-in style="--d:{480 + i * 80}ms">{does}</ul>'
+            f'</div>')
     return "".join(out)
 
 
-# ---------------------------------------------------------------- industries: sectors x people
-def ind():
-    head = '<div class="dl-in-h"><span class="dl-in-c0">Sector</span>' + "".join(
-        f'<button type="button" class="dl-in-p" data-p="{p["slug"]}" aria-pressed="false">{av(p, 44)}<b>{e(first(p))}</b>'
-        + (f'<small>{len(p["industries"])} sectors</small>' if p["industries"] else f'<small>{pend()}</small>')
-        + '</button>' for p in T) + "</div>"
-    rows = []
+# ---------------------------------------------------------------- industries: sectors, and who has worked in each
+def sectors():
+    out = []
     for k, (row, cells) in enumerate(D.INDUSTRIES):
-        tds = []
-        for p in T:
-            lab = cells.get(p["slug"])
-            if lab:
-                tds.append(f'<span class="dl-in-td is-y" data-p="{p["slug"]}" title="{e(first(p))}: {e(lab)}"><i>{{{{icon:check}}}}</i></span>')
-            else:
-                tds.append(f'<span class="dl-in-td" data-p="{p["slug"]}"></span>')
-        rows.append(f'<button type="button" class="dl-in-r" aria-pressed="false" data-in style="--d:{260 + k * 35}ms">'
-                    f'<span class="dl-in-c0">{e(row)}</span>{"".join(tds)}</button>')
-    return head + '<div class="dl-in-b">' + "".join(rows) + "</div>"
+        n = len(cells)
+        dots = "".join("<i></i>" for _ in range(n))
+        out.append(
+            f'<button type="button" class="dl-sc{" is-on" if k == 0 else ""}" data-k="{k}" aria-pressed="{"true" if k == 0 else "false"}" '
+            f'aria-controls="dl-scp-{k}" data-in style="--d:{220 + k * 40}ms">'
+            f'<span class="dl-sc-t">{e(row)}</span><span class="dl-sc-n" aria-hidden="true">{dots}</span><span class="sr-only">, {n} {"people" if n > 1 else "person"}</span></button>')
+    return "".join(out)
 
 
-# ---------------------------------------------------------------- systems: one column per person
-def sys_():
+def sectorpanes():
+    out = []
+    for k, (row, cells) in enumerate(D.INDUSTRIES):
+        ppl = []
+        for j, (slug, lab) in enumerate(cells.items()):
+            p = BY[slug]
+            own = "" if lab == row else f'<small class="dl-scp-own">In the profile: “{e(lab)}”</small>'
+            ppl.append(f'<div class="dl-scp-p" style="--j:{j}"><div class="dl-scp-fig">{bust(p, 300)}</div>'
+                       f'<b>{e(p["name"])}</b><span>{e(p["role"])}</span>{own}</div>')
+        n = len(cells)
+        out.append(f'<div class="dl-scp{" is-on" if k == 0 else ""}" id="dl-scp-{k}" data-k="{k}" role="region" aria-label="{e(row)}">'
+                   f'<p class="dl-scp-h"><span>{e(row)}</span>{n} of the team {"have" if n > 1 else "has"} delivered here</p>'
+                   f'<div class="dl-scp-ps" data-n="{n}">{"".join(ppl)}</div></div>')
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- systems: one person at a time
+def systabs():
+    return "".join(
+        f'<button type="button" class="dl-st{" is-on" if i == 0 else ""}" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}" '
+        f'aria-controls="dl-syp-{p["slug"]}" data-in style="--d:{300 + i * 60}ms">{bust(p, 110)}<b>{e(first(p))}</b></button>'
+        for i, p in enumerate(T))
+
+
+def syspanes():
     out = []
     for i, p in enumerate(T):
-        items = []
-        for name, yrs, note in p["systems"]:
-            if yrs:
-                bar = (f'<span class="dl-sy-bar"><i style="--w:{yrs / YMAX * 100:.1f}%"></i></span>'
-                       f'<span class="dl-sy-y"><b data-to="{yrs}">{yrs}</b> yrs</span>')
-            else:
-                bar = '<span class="dl-sy-q">years to confirm</span>'
-            n = f'<small>{e(note)}</small>' if note else ""
-            items.append(f'<li><span class="dl-sy-n">{e(name)}{n}</span>{bar}</li>')
-        out.append(f'<div class="dl-sy-col card" data-in data-fx="land" style="--d:{180 + i * 70}ms">'
-                   f'<div class="dl-sy-who">{av(p, 52)}<span><b>{e(p["name"])}</b><small>{e(p["role"])}</small></span></div>'
-                   f'<div class="dl-sy-hd"><b>{e(p["head"][0])}</b><span>{e(p["head"][1])}</span></div>'
-                   f'<ul class="dl-sy-l">{"".join(items)}</ul></div>')
+        yrs = [(n, y, note) for n, y, note in p["systems"] if y]
+        rest = [(n, note) for n, y, note in p["systems"] if not y]
+        bars = "".join(
+            f'<li style="--j:{j}"><span class="dl-yb-n">{e(n)}</span><span class="dl-yb-bar"><i style="--w:{y / YMAX * 100:.1f}%"></i></span>'
+            f'<span class="dl-yb-y"><b data-to="{y}">{y}</b> {"year" if y == 1 else "years"}</span></li>' for j, (n, y, note) in enumerate(yrs))
+        chips = "".join(f'<li>{e(n)}' + (f'<small>{e(note)}</small>' if note else "") + '</li>' for n, note in rest)
+        body = ""
+        if bars:
+            body += f'<p class="dl-lab">Years on each system</p><ul class="dl-yb">{bars}</ul>'
+        if chips:
+            body += f'<p class="dl-lab">{"Also works with" if bars else "Systems"}</p><ul class="dl-ch">{chips}</ul>'
+        if len(yrs) + len(rest) <= 5:
+            body += '<p class="dl-lab">On a project</p><ul class="dl-do">' + "".join(f"<li>{e(d)}</li>" for d in p["does"]) + '</ul>'
+        out.append(
+            f'<div class="dl-syp{" is-on" if i == 0 else ""}" id="dl-syp-{p["slug"]}" data-i="{i}" role="region" aria-label="{e(p["name"])}">'
+            f'<div class="dl-syp-fig">{bust(p, 560)}</div>'
+            f'<div class="dl-syp-tx"><p class="dl-syp-who"><b>{e(p["name"])}</b><span>{e(p["role"])}</span></p>'
+            f'<p class="dl-syp-hd"><b>{e(p["head"][0])}</b><span>{e(p["head"][1])}</span></p>{body}</div></div>')
     return "".join(out)
 
 
-# ---------------------------------------------------------------- cases: a board per pair of platforms
-def cases(platforms):
+# ---------------------------------------------------------------- cases: one board, filtered by platform
+def _cases():
+    return [(p, pl, t) for p in T for pl, t in p["cases"]]
+
+
+def casechips():
+    allc, out = _cases(), []  # the first platform opens; casefirst() gives its name and count
+    for pl in PLAT:
+        n = sum(1 for _, x, _ in allc if x == pl)
+        if n:
+            on = not out
+            out.append(f'<button type="button" class="dl-cf{" is-on" if on else ""}" data-pl="{e(pl)}" aria-pressed="{"true" if on else "false"}">{e(pl)} <b>{n}</b></button>')
+    return "".join(out)
+
+
+def casefirst():
+    pl = next(x for x in PLAT if any(c[1] == x for c in _cases()))
+    return f'<b class="dl-cs-num">{sum(1 for c in _cases() if c[1] == pl)}</b> <span class="dl-cs-pl">{e(pl)}</span> cases'
+
+
+def cases():
     out = []
-    for gi, plat in enumerate(platforms):
-        cards = []
-        n = 0
-        for p in T:
-            for pl, text in p["cases"]:
-                if pl != plat:
-                    continue
-                cards.append(f'<li class="dl-cs-c" data-in style="--d:{240 + gi * 120 + n * 30}ms">'
-                             f'<span class="dl-cs-t">{e(text)}</span>'
-                             f'<span class="dl-cs-by">{av(p, 26)}{e(first(p))}</span></li>')
-                n += 1
-        out.append(f'<div class="dl-cs-g" data-g="{gi}"><button type="button" class="dl-cs-gh" aria-pressed="false" data-in style="--d:{200 + gi * 120}ms">'
-                   f'<b>{e(plat)}</b><span>{n} case{"s" if n != 1 else ""}</span></button>'
-                   f'<ul class="dl-cs-l" data-n="{n}">{"".join(cards)}</ul></div>')
+    for k, (p, pl, t) in enumerate(sorted(_cases(), key=lambda c: PLAT.index(c[1]))):
+        hid = "" if pl == PLAT[0] else " hidden"
+        out.append(f'<li class="dl-cl" data-pl="{e(pl)}"{hid}>{e(t)}</li>')
     return "".join(out)
 
 
-# ---------------------------------------------------------------- still to come: what each person has to send
-def pending():
-    out = []
-    for i, p in enumerate(x for x in T if not x["cases_in"]):
-        have = [f'{e(p["head"][0])} {e(p["head"][1])}']
-        if p["industries"]:
-            have.append(f'{len(p["industries"])} sectors')
-        have.append(f'{len(p["systems"])} systems named')
-        miss = "".join(f'<i>{e(m)}</i>' for m in p["missing"])
-        out.append(f'<div class="dl-tc-p card" data-in style="--d:{200 + i * 70}ms">'
-                   f'<div class="dl-tc-who">{av(p, 60)}<span><b>{e(p["name"])}</b><small>{e(p["role"])}</small></span></div>'
-                   f'<p class="dl-tc-have"><span class="dl-lab">In the deck</span>{" · ".join(have)}</p>'
-                   f'<div class="dl-tc-miss"><span class="dl-lab">Still to send</span><span>{miss}</span></div></div>')
-    return "".join(out)
+def caselead():
+    leads = [p for p in T if p["cases"]]
+    p = leads[0]
+    return (f'<div class="dl-cs-fig">{img(p["photo"], 600, 1071)}</div>'
+            f'<p class="dl-cs-cap"><b>{e(p["name"])}</b><span>{e(p["role"])}</span>'
+            f'<em><strong>{len(p["cases"])}</strong> cases led, client names withheld</em></p>')
+
+
+# ---------------------------------------------------------------- close: the five in a row
+def strip():
+    return "".join(f'<span class="dl-sp" style="--j:{j}">{bust(p, 150)}<b>{e(first(p))}</b></span>' for j, p in enumerate(T))
 
 
 def dl_expand(s):
-    import re
     word = WORDS.get(len(T), str(len(T)))
-    s = s.replace("{{dl:n}}", word).replace("{{dl:N}}", word.capitalize())
-    s = s.replace("{{dl:ncases}}", str(sum(len(p["cases"]) for p in T)))
-    s = s.replace("{{dl:nind}}", str(len(D.INDUSTRIES)))
-    s = s.replace("{{dl:cover}}", cover()).replace("{{dl:flow}}", flow()).replace("{{dl:ind}}", ind())
-    s = s.replace("{{dl:sys}}", sys_()).replace("{{dl:pending}}", pending())
-    s = re.sub(r"\{\{dl:cases:([^}]+)\}\}", lambda m: cases(m.group(1).split("|")), s)
-    return s
+    rep = {"n": word, "N": word.capitalize(), "ncases": str(len(_cases())), "nind": str(len(D.INDUSTRIES)),
+           "cover": cover(), "flow": flow(), "sectors": sectors(), "sectorpanes": sectorpanes(), "systabs": systabs(),
+           "syspanes": syspanes(), "casechips": casechips(), "casefirst": casefirst(), "cases": cases(), "caselead": caselead(), "strip": strip()}
+    return re.sub(r"\{\{dl:([a-zA-Z]+)\}\}", lambda m: rep[m.group(1)], s)
