@@ -27,7 +27,7 @@ from mapdots import map_svg  # noqa: E402
 
 ICONS = json.loads((SRC / "icons.json").read_text(encoding="utf-8"))
 APPS = json.loads((ROOT / "assets/apps.json").read_text(encoding="utf-8"))
-ASSET_V = "126"
+ASSET_V = "129"
 BASE = "https://technextsg.github.io/technext-presentations/"
 
 QR = {
@@ -221,7 +221,7 @@ def share_copy(html, slug):
     """The shared copy of a built deck: no way back to the launcher, links to other decks (data-internal) removed."""
     name = f"s-{share_tokens()[slug]}.html"
     s = html.replace(' data-home="./"', " data-shared", 1)
-    s = re.sub(r"<(p|a|div|li)\b[^>]*\bdata-internal\b[^>]*>.*?</\1>", "", s, flags=re.S)
+    s = re.sub(r"<(p|a|div|li|section)\b[^>]*\bdata-internal\b[^>]*>.*?</\1>", "", s, flags=re.S)
     s = s.replace(f'<meta property="og:url" content="{BASE}{slug}.html">', f'<meta property="og:url" content="{BASE}{name}">')
     decks = "|".join(re.escape(d["slug"]) for _, ds in DECKS for d in ds)
     leak = re.findall(r'href="((?:\./|index\.html|(?:%s)\.html)[^"]*)"' % decks, s)

@@ -65,7 +65,9 @@ def flow():
 
 # ---------------------------------------------------------------- industries: sectors x people
 def ind():
-    head = '<div class="dl-in-h"><span class="dl-in-c0">Sector</span>' + "".join(
+    # people with sectors get wide columns; people still to send get narrow ones, so the table is not mostly empty
+    cols = "--cols:" + " ".join("minmax(0,1fr)" if p["industries"] else "120px" for p in T)
+    head = f'<div class="dl-in-h" style="{cols}"><span class="dl-in-c0">Sector</span>' + "".join(
         f'<button type="button" class="dl-in-p" data-p="{p["slug"]}" aria-pressed="false">{av(p, 44)}<b>{e(first(p))}</b>'
         + (f'<small>{len(p["industries"])} sectors</small>' if p["industries"] else f'<small>{pend()}</small>')
         + '</button>' for p in T) + "</div>"
@@ -78,7 +80,7 @@ def ind():
                 tds.append(f'<span class="dl-in-td is-y" data-p="{p["slug"]}" title="{e(first(p))}: {e(lab)}"><i>{{{{icon:check}}}}</i></span>')
             else:
                 tds.append(f'<span class="dl-in-td" data-p="{p["slug"]}"></span>')
-        rows.append(f'<button type="button" class="dl-in-r" aria-pressed="false" data-in style="--d:{260 + k * 35}ms">'
+        rows.append(f'<button type="button" class="dl-in-r" aria-pressed="false" data-in style="--d:{260 + k * 35}ms;{cols}">'
                     f'<span class="dl-in-c0">{e(row)}</span>{"".join(tds)}</button>')
     return head + '<div class="dl-in-b">' + "".join(rows) + "</div>"
 
@@ -93,7 +95,7 @@ def sys_():
                 bar = (f'<span class="dl-sy-bar"><i style="--w:{yrs / YMAX * 100:.1f}%"></i></span>'
                        f'<span class="dl-sy-y"><b data-to="{yrs}">{yrs}</b> yrs</span>')
             else:
-                bar = '<span class="dl-sy-q">years to confirm</span>'
+                bar = ""  # no year in the profile yet: show the system only
             n = f'<small>{e(note)}</small>' if note else ""
             items.append(f'<li><span class="dl-sy-n">{e(name)}{n}</span>{bar}</li>')
         out.append(f'<div class="dl-sy-col card" data-in data-fx="land" style="--d:{180 + i * 70}ms">'
@@ -109,16 +111,19 @@ def cases(platforms):
     for gi, plat in enumerate(platforms):
         cards = []
         n = 0
-        for p in T:
+        who = [p for p in T if any(pl == plat for pl, _ in p["cases"])]
+        one = who[0] if len(who) == 1 else None  # one person led every case: say it once in the heading
+        for p in who:
             for pl, text in p["cases"]:
                 if pl != plat:
                     continue
+                by = "" if one else f'<span class="dl-cs-by">{av(p, 26)}{e(first(p))}</span>'
                 cards.append(f'<li class="dl-cs-c" data-in style="--d:{240 + gi * 120 + n * 30}ms">'
-                             f'<span class="dl-cs-t">{e(text)}</span>'
-                             f'<span class="dl-cs-by">{av(p, 26)}{e(first(p))}</span></li>')
+                             f'<span class="dl-cs-t">{e(text)}</span>{by}</li>')
                 n += 1
+        lead = f'<span class="dl-cs-lead">{av(one, 30)}Led by {e(one["name"])}</span>' if one else ""
         out.append(f'<div class="dl-cs-g" data-g="{gi}"><button type="button" class="dl-cs-gh" aria-pressed="false" data-in style="--d:{200 + gi * 120}ms">'
-                   f'<b>{e(plat)}</b><span>{n} case{"s" if n != 1 else ""}</span></button>'
+                   f'<b>{e(plat)}</b><span>{n} case{"s" if n != 1 else ""}</span>{lead}</button>'
                    f'<ul class="dl-cs-l" data-n="{n}">{"".join(cards)}</ul></div>')
     return "".join(out)
 
