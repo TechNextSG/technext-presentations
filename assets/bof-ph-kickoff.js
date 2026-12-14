@@ -55,13 +55,13 @@
 
   /* ---------- 1 + 11 · flight path ---------- */
   var WPS = [
-    { d: 0, date: '14 Dec', name: 'Kickoff & mobilization', side: 1, go: ['gates', 0] },
-    { d: 4, date: '18 Dec', name: 'Configuration complete', side: -1, go: ['gates', 1] },
-    { d: 8, date: '22 Dec', name: 'UAT sign-off', side: 1, go: ['gates', 2] },
-    { d: 15, date: '29 Dec', name: 'CAS and EIS documents', side: -1, go: ['gates', 3] },
-    { d: 25, date: '08 Jan', name: 'Go-live & handover', side: -1, go: ['gates', 4] }
+    { d: 0, date: '15 Dec', name: 'Kickoff & mobilization', side: 1, go: ['gates', 0] },
+    { d: 3, date: '18 Dec', name: 'Configuration complete', side: -1, go: ['gates', 1] },
+    { d: 7, date: '22 Dec', name: 'UAT sign-off', side: 1, go: ['gates', 2] },
+    { d: 14, date: '29 Dec', name: 'CAS and EIS documents', side: -1, go: ['gates', 3] },
+    { d: 24, date: '08 Jan', name: 'Go-live & handover', side: -1, go: ['gates', 4] }
   ];
-  var SPAN = 25, LAND = 1; // 14 Dec kickoff .. 8 Jan go-live
+  var SPAN = 24, LAND = 1; // 15 Dec kickoff .. 8 Jan go-live
   function fp(t) { return { x: 40 + 1250 * t, y: 205 - 150 * Math.pow(t, 1.6) }; }
   function fpAng(t) { var a = fp(Math.max(0, t - 0.01)), b = fp(Math.min(1, t + 0.01)); return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; }
   function pathD(t1) {
@@ -244,13 +244,13 @@
   });
 
   /* ---------- 5 · week by week ---------- */
-  var DAYS = 56, PLOT = 1030; // 7 Dec .. 31 Jan, 8 weeks; kickoff Mon 14 Dec = day 7
-  var KO = 7;
+  var DAYS = 56, PLOT = 1030; // 7 Dec .. 31 Jan, 8 weeks; kickoff Tue 15 Dec = day 8
+  var KO = 8;
   var ROWS = [
-    { n: '1', t: 'Mobilization', sub: 'Kickoff, project plan', ms: 7, msl: 'M1 14 Dec', chip: 'M1 Mobilization' },
+    { n: '1', t: 'Mobilization', sub: 'Kickoff, project plan', ms: 8, msl: 'M1 15 Dec', chip: 'M1 Mobilization' },
     { n: '2', t: 'Configuration', sub: 'Odoo, PH localization, trial data', bar: [8, 11], k: 'k-gate', ms: 11, msl: 'M2 18 Dec', chip: 'Configuration' },
     { n: '3', t: 'UAT', sub: 'Test e-invoices and BIR reports', bar: [14, 15], k: 'k-gate', ms: 15, msl: 'M3 22 Dec', chip: 'UAT sign-off' },
-    { n: '4', t: 'CAS / EIS documents', sub: 'Company and authorization docs', bar: [7, 22], k: 'k-docs', ms: 22, msl: 'M4 29 Dec', chip: 'CAS / EIS documents' },
+    { n: '4', t: 'CAS / EIS documents', sub: 'Company and authorization docs', bar: [8, 22], k: 'k-docs', ms: 22, msl: 'M4 29 Dec', chip: 'CAS / EIS documents' },
     { t: 'BIR registration support', sub: 'ORUS CAS + e-invoice permit', bar: [22, 32], k: 'k-sup', chip: 'BIR registration support' },
     { t: 'Training and cut-over', sub: 'Proposed: 3 sessions, go/no-go', bar: [28, 31], k: 'k-sup k-prop', chip: 'Training and cut-over' },
     { n: '5', t: 'Go-live and handover', sub: 'First live e-invoices', bar: [28, 32], k: 'k-gate', ms: 32, msl: 'M5 8 Jan', chip: 'Go-live and handover' },
@@ -331,7 +331,7 @@
       if (Deck.reduce) { gc.classList.add('is-drawn'); return; }
       ctx.after(450, function () { gc.classList.add('is-drawn'); });
       ctx.after(1700, function () {
-        ctx.tween(2400, function (p) { if (gcUser) return; gcDay = KO + 0.5 + 25 * p; gcSet(s, gcDay); }, 'io');
+        ctx.tween(2400, function (p) { if (gcUser) return; gcDay = KO + 0.5 + 24 * p; gcSet(s, gcDay); }, 'io');
         ctx.after(2500, function () { $('.ak-read', s).setAttribute('aria-live', 'polite'); });
       });
     },
@@ -534,7 +534,7 @@
       var copy = $('.ak-q-copy', s);
       copy.addEventListener('click', function () {
         var m = qLoad(), n = nLoad();
-        var lines = ['BOF Spices and Flavours · Project kickoff · 14 Dec 2026', ''];
+        var lines = ['BOF Spices and Flavours · Project kickoff · 15 Dec 2026', ''];
         var named = [['BOF project sponsor', n.sponsor], ['BOF project manager', n.pm], ['Finance and accounting key users', n.users], ["BOF's accountant", n.acct], ['Group chat', n.chat], ['BOF point of contact', n.poc], ['BOF change requests', n.cr], ['BOF project contact', n.proj]].filter(function (x) { return x[1]; });
         if (named.length) { lines.push('Agreed names:'); named.forEach(function (x) { lines.push('- ' + x[0] + ': ' + x[1]); }); lines.push(''); }
         var open = $$('.ak-q button', s).filter(function (b) { return m[b.getAttribute('data-q')] !== 'a'; });
