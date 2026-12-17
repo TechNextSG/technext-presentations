@@ -1,6 +1,6 @@
 /* HST Medical · Project kickoff (prefix ak-, cloned from bof-ph-kickoff). Client deck, 7 slides, 17 Dec 2026.
    Theme: one flight plan to green light. TechNext navy/blue for TechNext, HST magenta (#dd1860, from hst.css) for HST.
-   HST rule: light theme only, so the cover and close are on paper too (no navy slides).
+   Navy cover and close like every kickoff deck (the HST "light theme only" rule was for the website review deck only).
    Plain paper, no fields or washes (house rule): the house background is hidden. */
 :root{
   --ak-at:#dd1860;--ak-at-ink:#a8114a;--ak-at-050:#fdeef3;
@@ -301,41 +301,15 @@
 .ak-doc-sign span:first-child small{margin-top:auto}
 
 
-/* ================= HST: light cover and close (HST rule: light theme only) ================= */
-.ak-paper{border:1px solid var(--line);box-shadow:0 2px 0 rgba(15,35,80,.04),0 36px 70px -34px rgba(31,31,61,.42)}
-.ak-doc:focus-visible .ak-paper{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--blue-300,#6FA0F5),0 36px 70px -34px rgba(31,31,61,.42)}
+/* ================= HST additions to the navy cover and close (same as the BOF kickoff) ================= */
 .ak-doc-top img:first-child{width:140px}
 .ak-doc-sign b:empty::before{content:"\00a0"}
-.ak-fly-ghost{stroke:rgba(31,31,61,.28)}
-.ak-fly-line{stroke:var(--blue)}
-.ak-fly-plane path{fill:var(--ak-tn)}
-.ak-fly-dots circle{fill:#fff;stroke:#A9C4F5}
-.ak-fly-dots circle.is-on{fill:var(--blue);stroke:var(--blue)}
-.ak-fly-dots circle.ak-goal.is-on{fill:var(--ak-at);stroke:var(--ak-at)}
-.ak-wl b{color:var(--ink)}
-.ak-wl small{color:var(--body)}
-.ak-wl--goal b{color:var(--ak-at-ink)}
-.ak-fly-labels .ak-wl:focus-visible{outline-color:var(--blue)}
-.ak-fly-tip{color:var(--ak-sub)}
-.ak-fly-count{color:var(--body)}
-.ak-fly-count b{color:var(--ink)}
-.ak-cv-hint{color:var(--body)}
-.ak-cl-people li{border-color:var(--line);background:#fff;box-shadow:var(--sh-1)}
-.ak-cl-people b{color:var(--ink)}
-.ak-cl-people small{color:var(--body)}
-.ak-cl-people .ak-ph{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ak-tn)}
-.ak-cl-tile{border:1px solid var(--line);width:150px;height:92px}
-.ak-cl-tile img{width:128px}
-.ak-replay{border-color:var(--line);color:var(--ink)}
-.ak-replay:hover{border-color:var(--blue)}
-.ak-replay:focus-visible{outline-color:var(--blue)}
+.ak-fly-dots circle.ak-goal.is-on{fill:var(--ak-at);stroke:#fff}
+.ak-wl--goal b{color:#FF9EC0}
+.ak-cl-tile{flex:none;display:flex;align-items:center;justify-content:center;width:150px;height:92px;border-radius:14px;background:#fff}
+.ak-cl-tile img{width:128px;height:auto;display:block}
 .ak-nw{white-space:nowrap}
 
-/* ---------- 2 · scope: the fee line ---------- */
-.ak-fee{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 16px;border-radius:12px;border:1px solid var(--line);font:500 17px/1 var(--f-body);color:var(--body)}
-.ak-fee b{font:800 18px/1 var(--f-display);color:var(--ink);margin-left:4px;font-variant-numeric:tabular-nums}
-.ak-fee i{font-style:normal;color:#C9C4CF}
-.ak-fee span:last-child b{color:var(--ak-tn)}
 
 /* ---------- 3 · rounds ---------- */
 .ak-g-l--tn{color:var(--ak-tn)}
