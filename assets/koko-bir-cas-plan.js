@@ -130,31 +130,31 @@
 
   /* ---------- 4 · projection: 1 Dec to end of January, draggable date line ---------- */
   var PJL = 420, PJW = 940, PJDOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], PJMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function px(d) { return d <= 31 ? d * 640 / 31 : 640 + (d - 31) * 300 / 31; }
-  function pxInv(x) { return x < 640 ? Math.floor(x * 31 / 640) : 31 + Math.floor((x - 640) * 31 / 300); }
+  function px(d) { return d * 940 / 62; }
+  function pxInv(x) { return Math.floor(x * 62 / 940); }
   function pdate(d) { var x = new Date(2026, 11, 1 + d); return PJDOW[x.getDay()] + ' ' + x.getDate() + ' ' + PJMON[x.getMonth()]; }
   var PJ = [
     { t: 'Discovery call', a: 0, b: 0, k: 'done', st: 'Done', det: 'Tue 1 Dec' },
-    { t: 'Plan walkthrough and go', a: 1, b: 1, k: 'now', st: 'This week', det: 'Wed 2 Dec' },
-    { t: 'Mobilise: documents and data in', a: 1, b: 3, k: 'now', st: 'This week', det: '2 to 4 Dec', ms: [{ e: 3, l: 'M0 Ready to start · 4 Dec' }] },
-    { t: '5 Days* BIR CAS Set-Up', a: 6, b: 13, k: 'set', st: 'Planned', det: '7 to 14 Dec', ms: [{ e: 13, l: 'M1 · 14 Dec' }] },
-    { t: 'Documents and filing', a: 14, b: 17, k: 'doc', st: 'Planned', det: '15 to 18 Dec', ms: [{ e: 16, l: 'M2 · 17 Dec', left: 1 }, { e: 17, l: 'M3 · 18 Dec' }] },
-    { t: 'BIR review, then books live after the AC', a: 18, off: 4, w: 220, k: 'dash', st: "BIR's timing", det: 'from 18 Dec; the BIR sets its own review time, books go live after the Acknowledgement Certificate' },
-    { t: 'Wave 2 entities and the Permit to Issue E-Invoice', a: 31, b: 61, k: 'dash', st: 'To agree', det: 'January, dates to agree' }
+    { t: 'Plan walkthrough and go', a: 16, b: 16, k: 'now', st: 'This week', det: 'Thu 17 Dec' },
+    { t: 'Mobilise: documents and data in', a: 16, b: 17, k: 'now', st: 'This week', det: '17 to 18 Dec', ms: [{ e: 17, l: 'M0 · 18 Dec' }] },
+    { t: '5 Days* BIR CAS Set-Up', a: 20, b: 28, k: 'set', st: 'Planned', det: '21 to 29 Dec', ms: [{ e: 28, l: 'M1 · 29 Dec' }] },
+    { t: 'Documents and filing', a: 34, b: 37, k: 'doc', st: 'Planned', det: '4 to 7 Jan', ms: [{ e: 36, l: '' }, { e: 37, l: 'M2 · 6 Jan · M3 · 7 Jan' }] },
+    { t: 'BIR review, then books live after the AC', a: 38, off: 4, w: 220, k: 'dash', st: "BIR's timing", det: 'from 7 Jan; the BIR sets its own review time, books go live after the Acknowledgement Certificate' },
+    { t: 'Wave 2 entities and the Permit to Issue E-Invoice', a: 41, b: 61, k: 'dash', st: 'To agree', det: 'January, dates to agree' }
   ];
-  var PJ_SET = [6, 8, 9, 10, 13], PJ_DOC = [14, 15, 16, 17];
+  var PJ_SET = [20, 21, 22, 27, 28], PJ_DOC = [34, 35, 36, 37], PJ_HOL = [7, 23, 24, 29, 30, 31];
   function pjText(d) {
     var x = new Date(2026, 11, 1 + d), w = x.getDay();
-    if (d === 7) return 'Holiday · no sessions';
-    if (d === 30) return 'BIR EIS (E-Invoicing) Deadline';
+    if (d === 30) return 'Holiday · BIR EIS (E-Invoicing) Deadline';
+    if (PJ_HOL.indexOf(d) > -1) return 'Holiday · no sessions';
     if (w === 0 || w === 6) return 'Weekend';
-    var i = PJ_SET.indexOf(d); if (i > -1) return '5 Days* BIR CAS Set-Up, day ' + (i + 1) + (d === 13 ? ' · M1 Set-up signed off' : '');
-    i = PJ_DOC.indexOf(d); if (i > -1) return 'Documents and filing, day ' + (i + 1) + (d === 16 ? ' · M2 Ready to file' : d === 17 ? ' · M3 Handover' : '');
+    var i = PJ_SET.indexOf(d); if (i > -1) return '5 Days* BIR CAS Set-Up, day ' + (i + 1) + (d === 28 ? ' · M1 Set-up signed off' : '');
+    i = PJ_DOC.indexOf(d); if (i > -1) return 'Documents and filing, day ' + (i + 1) + (d === 36 ? ' · M2 Ready to file' : d === 37 ? ' · M3 Handover' : '');
     if (d === 0) return 'Discovery call · done';
-    if (d === 1) return 'Plan walkthrough and go, mobilise · this week';
-    if (d === 2) return 'Mobilise: documents and data in · this week';
-    if (d === 3) return 'Mobilise: documents and data in · M0 Ready to start';
-    if (d < 31) return 'BIR review, then books live after the AC · the BIR sets its own time';
+    if (d === 16) return 'Plan walkthrough and go, mobilise · this week';
+    if (d === 17) return 'Mobilise: documents and data in · M0 Ready to start';
+    if (d < 16) return 'Plan and proposal';
+    if (d < 41) return 'BIR review, then books live after the AC · the BIR sets its own time';
     return 'Wave 2 entities and the Permit to Issue E-Invoice · to agree';
   }
   (function pjBuild() {
@@ -164,7 +164,7 @@
     ticks.forEach(function (t, i) {
       var h = el("div", "kg-pjh", '<b>' + t[1] + '</b>'); h.style.left = (px(t[0])) + 'px'; h.style.width = (px((ticks[i + 1] || [62])[0]) - px(t[0])) + 'px'; head.appendChild(h);
     });
-    var today = el('i', 'kg-pj-today', '<span>Today · 1 Dec</span>'); today.style.left = px(0.5) + 'px'; plot.insertBefore(today, plot.firstChild);
+    var today = el('i', 'kg-pj-today', '<span style="left:auto;right:6px">Today · 17 Dec</span>'); today.style.left = px(16.5) + 'px'; plot.insertBefore(today, plot.firstChild);
     var dead = el('i', 'kg-pj-dead', '<span>31 Dec · BIR EIS (E-Invoicing) Deadline</span>'); dead.style.left = px(30) + 'px'; plot.insertBefore(dead, plot.firstChild);
     PJ.forEach(function (r, i) {
       var row = el('div', 'kg-pr'), cl = r.k === 'done' ? 'is-done' : r.k === 'now' ? 'is-now' : r.k === 'dash' && r.st === 'To agree' ? 'is-agree' : r.k === 'dash' ? 'is-bir' : 'is-plan';
@@ -179,6 +179,7 @@
       (r.ms || []).forEach(function (m, j) {
         var mx = PJL + px(m.e + 1) - 2;
         var d = el('i', 'kg-pm', '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6 21.4 12 12 21.4 2.6 12Z"/></svg>'); d.style.left = mx + 'px'; d.style.transitionDelay = (i * 80 + 380) + 'ms'; row.appendChild(d);
+        if (!m.l) return;
         var lab = el('span', 'kg-pml' + (m.left ? ' is-left' : ''), esc(m.l)); lab.style.transitionDelay = (i * 80 + 440) + 'ms';
         if (m.left) lab.style.right = (1360 - (PJL + l) + 8) + 'px'; else lab.style.left = (mx + 16) + 'px';
         row.appendChild(lab);
@@ -195,7 +196,7 @@
     var rd = $('.kg-pj-read', s);
     $('b', rd).textContent = pdate(di); $('span', rd).textContent = txt || pjText(di);
   }
-  var pjT = 17, pjUser = false;
+  var pjT = 37, pjUser = false;
   Deck.on('projection', {
     init: function (s) {
       var plot = $('.kg-pj-plot', s), sc = $('.kg-pj-scrub', s), drag = false, rd = $('.kg-pj-read', s);
@@ -218,56 +219,61 @@
           var r = PJ[+b.getAttribute('data-r')]; pjT = r.a; pjSet(s, pjT, r.t + ' · ' + r.det + ' · ' + r.st);
         });
       });
-      pjSet(s, 17);
+      pjSet(s, 37);
     },
     enter: function (ctx, s) {
       var pj = $('.kg-pj', s), rd = $('.kg-pj-read', s);
       pj.classList.remove('is-drawn'); pjT = 0; pjUser = false; pjSet(s, 0); rd.setAttribute('aria-live', 'off');
-      if (Deck.reduce) { pj.classList.add('is-drawn'); pjT = 17; pjSet(s, 17); rd.setAttribute('aria-live', 'polite'); return; }
+      if (Deck.reduce) { pj.classList.add('is-drawn'); pjT = 37; pjSet(s, 37); rd.setAttribute('aria-live', 'polite'); return; }
       ctx.after(450, function () { pj.classList.add('is-drawn'); });
       ctx.after(1700, function () {
         if (pjUser) return;
-        ctx.tween(2400, function (p) { if (pjUser) return; pjT = 17 * p; pjSet(s, pjT); }, 'io');
-        ctx.after(2500, function () { if (!pjUser) { pjT = 17; pjSet(s, 17); } rd.setAttribute('aria-live', 'polite'); });
+        ctx.tween(2400, function (p) { if (pjUser) return; pjT = 37 * p; pjSet(s, pjT); }, 'io');
+        ctx.after(2500, function () { if (!pjUser) { pjT = 37; pjSet(s, 37); } rd.setAttribute('aria-live', 'polite'); });
       });
     },
-    settle: function (s) { $('.kg-pj', s).classList.add('is-drawn'); pjT = 17; pjSet(s, 17); }
+    settle: function (s) { $('.kg-pj', s).classList.add('is-drawn'); pjT = 37; pjSet(s, 37); }
   });
 
   /* ---------- 3 · the plan: gantt with a draggable date line ---------- */
   var PLOT = 930, LBL = 430;
   var CAL = [
-    { dow: 'Mon', d: 7 }, { dow: 'Tue', d: 8, hol: 1 }, { dow: 'Wed', d: 9 }, { dow: 'Thu', d: 10 }, { dow: 'Fri', d: 11 }, { dow: 'Sat', d: 12, we: 1 }, { dow: 'Sun', d: 13, we: 1 },
-    { dow: 'Mon', d: 14 }, { dow: 'Tue', d: 15 }, { dow: 'Wed', d: 16 }, { dow: 'Thu', d: 17 }, { dow: 'Fri', d: 18 }
+    { dow: 'Mon', d: 21 }, { dow: 'Tue', d: 22 }, { dow: 'Wed', d: 23 }, { dow: 'Thu', d: 24, hol: 1 }, { dow: 'Fri', d: 25, hol: 1 }, { dow: 'Sat', d: 26, we: 1 }, { dow: 'Sun', d: 27, we: 1 },
+    { dow: 'Mon', d: 28 }, { dow: 'Tue', d: 29 }, { dow: 'Wed', d: 30, hol: 1 }, { dow: 'Thu', d: 31, hol: 1 }, { dow: 'Fri', d: 1, m: 'Jan', hol: 1 }, { dow: 'Sat', d: 2, m: 'Jan', we: 1 }, { dow: 'Sun', d: 3, m: 'Jan', we: 1 },
+    { dow: 'Mon', d: 4, m: 'Jan', lab: '4 Jan' }, { dow: 'Tue', d: 5, m: 'Jan' }, { dow: 'Wed', d: 6, m: 'Jan' }, { dow: 'Thu', d: 7, m: 'Jan' }
   ];
+  var GN = CAL.length, GL = GN - 1;
   var CL = [], CW = [], CC = [];
   (function () {
-    var w = PLOT / 10.8, x = 0;
-    CAL.forEach(function (c) { var cw = c.we ? w * .4 : w; CL.push(x); CW.push(cw); CC.push(x + cw / 2); x += cw; });
+    var u = 0; CAL.forEach(function (c) { u += c.we ? .45 : c.hol ? .6 : 1; });
+    var w = PLOT / u, x = 0;
+    CAL.forEach(function (c) { var cw = c.we ? w * .45 : c.hol ? w * .6 : w; CL.push(x); CW.push(cw); CC.push(x + cw / 2); x += cw; });
   })();
   var ROWS = [
     { t: 'Design workshop', k: 'set', a: 0, b: 0 },
-    { t: 'Odoo set-up, users, invoice layout', k: 'set', a: 2, b: 2 },
-    { t: 'Data, balances, POS sales file', k: 'set', a: 3, b: 3 },
-    { t: 'BIR books, reports, Sun journal', k: 'set', a: 4, b: 4 },
-    { t: 'User tests and sign-off', k: 'set', a: 7, b: 7, m: 'M1', ml: 'Set-up signed off' },
-    { t: 'CAS document pack', k: 'doc', a: 8, b: 9 },
-    { t: 'Training and user guide', k: 'doc', a: 9, b: 9 },
-    { t: 'CAS application filed (you file, we prepare)', k: 'doc', a: 10, b: 10, m: 'M2', ml: 'Ready to file', left: 1 },
-    { t: 'Handover and next-wave plan', k: 'doc', a: 11, b: 11, m: 'M3', ml: 'Handover', left: 1 }
+    { t: 'Odoo set-up, users, invoice layout', k: 'set', a: 1, b: 1 },
+    { t: 'Data, balances, POS sales file', k: 'set', a: 2, b: 2 },
+    { t: 'BIR books, reports, Sun journal', k: 'set', a: 7, b: 7 },
+    { t: 'User tests and sign-off', k: 'set', a: 8, b: 8, m: 'M1', ml: 'Set-up signed off', left: 1 },
+    { t: 'CAS document pack', k: 'doc', a: 14, b: 15 },
+    { t: 'Training and user guide', k: 'doc', a: 15, b: 15 },
+    { t: 'CAS application filed (you file, we prepare)', k: 'doc', a: 16, b: 16, m: 'M2', ml: 'Ready to file', left: 1 },
+    { t: 'Handover and next-wave plan', k: 'doc', a: 17, b: 17, m: 'M3', ml: 'Handover', left: 1 }
   ];
-  function fmt(i) { var c = CAL[i]; return c.dow + ' ' + c.d + ' Dec'; }
+  function fmt(i) { var c = CAL[i]; return c.dow + ' ' + c.d + ' ' + (c.m || 'Dec'); }
   (function gBuild() {
     var s = document.getElementById('plan'); if (!s) return;
     var gc = $('.kg-gc', s), head = $('.kg-gc-head', s), rows = $('.kg-gc-rows', s);
     var grid = el('div', 'kg-gc-grid'); grid.setAttribute('aria-hidden', 'true');
     CAL.forEach(function (c, i) {
-      var h = el('div', 'kg-hc' + (c.we ? ' is-we' : ''), '<span>' + c.dow + '</span><b>' + c.d + '</b>');
+      var h = el('div', 'kg-hc' + (c.we ? ' is-we' : c.hol ? ' is-hol' : ''), '<span>' + c.dow + '</span><b>' + (c.lab || c.d) + '</b>');
       h.style.left = CL[i] + 'px'; h.style.width = CW[i] + 'px'; head.appendChild(h);
     });
-    var hol = el('div', 'kg-gc-hol', '<span>Holiday</span>'); hol.setAttribute('aria-hidden', 'true');
-    hol.style.left = (LBL + CL[1]) + 'px'; hol.style.width = CW[1] + 'px';
-    gc.insertBefore(hol, rows);
+    [[3, 4], [9, 11]].forEach(function (g) {
+      var hol = el('div', 'kg-gc-hol', '<span>Holiday</span>'); hol.setAttribute('aria-hidden', 'true');
+      hol.style.left = (LBL + CL[g[0]]) + 'px'; hol.style.width = (CL[g[1]] + CW[g[1]] - CL[g[0]]) + 'px';
+      gc.insertBefore(hol, rows);
+    });
     ROWS.forEach(function (r, i) {
       var row = el('div', 'kg-gr kg-' + r.k);
       var when = r.a === r.b ? fmt(r.a) : fmt(r.a) + ' to ' + fmt(r.b);
@@ -284,8 +290,8 @@
     });
   })();
   function gcSet(s, t) {
-    t = Math.max(0, Math.min(11, t));
-    var lo = Math.floor(t), hi = Math.min(11, lo + 1), x = CC[lo] + (CC[hi] - CC[lo]) * (t - lo), di = Math.round(t);
+    t = Math.max(0, Math.min(GL, t));
+    var lo = Math.floor(t), hi = Math.min(GL, lo + 1), x = CC[lo] + (CC[hi] - CC[lo]) * (t - lo), di = Math.round(t);
     var sc = $('.kg-gc-scrub', s);
     sc.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
     sc.setAttribute('aria-valuenow', di); sc.setAttribute('aria-valuetext', fmt(di));
@@ -297,13 +303,13 @@
     });
     $('.kg-read-on', s).innerHTML = on.length ? on.join('') : '<i class="k-none">' + (c.hol ? 'Holiday' : c.we ? 'Weekend' : 'Nothing planned') + '</i>';
   }
-  var gcT = 11, gcUser = false;
+  var gcT = GL, gcUser = false;
   Deck.on('plan', {
     init: function (s) {
       var plot = $('.kg-gc-plot', s), sc = $('.kg-gc-scrub', s), drag = false, rd = $('.kg-read', s);
       function dayAt(e) {
         var r = Deck.rect(plot), p = Deck.point(e), x = (p.x - r.left) / Deck.scale, k = 0;
-        for (var i = 0; i < 12; i++) { if (x >= CL[i]) k = i; }
+        for (var i = 0; i < GN; i++) { if (x >= CL[i]) k = i; }
         return k;
       }
       function took() { gcUser = true; rd.setAttribute('aria-live', 'polite'); }
@@ -315,24 +321,24 @@
       sc.addEventListener('keydown', function (e) {
         var k = e.key, d = Math.round(gcT);
         if (k === 'ArrowRight' || k === 'ArrowUp') d += 1; else if (k === 'ArrowLeft' || k === 'ArrowDown') d -= 1;
-        else if (k === 'PageUp') d += 5; else if (k === 'PageDown') d -= 5; else if (k === 'Home') d = 0; else if (k === 'End') d = 11; else return;
-        e.preventDefault(); e.stopPropagation(); took(); gcT = Math.max(0, Math.min(11, d)); gcSet(s, gcT);
+        else if (k === 'PageUp') d += 5; else if (k === 'PageDown') d -= 5; else if (k === 'Home') d = 0; else if (k === 'End') d = GL; else return;
+        e.preventDefault(); e.stopPropagation(); took(); gcT = Math.max(0, Math.min(GL, d)); gcSet(s, gcT);
       });
-      gcSet(s, 11);
+      gcSet(s, GL);
     },
     enter: function (ctx, s) {
       var gc = $('.kg-gc', s), rd = $('.kg-read', s);
       gc.classList.remove('is-drawn'); gcT = 0; gcUser = false; gcSet(s, 0);
       rd.setAttribute('aria-live', 'off');
-      if (Deck.reduce) { gc.classList.add('is-drawn'); gcT = 11; gcSet(s, 11); rd.setAttribute('aria-live', 'polite'); return; }
+      if (Deck.reduce) { gc.classList.add('is-drawn'); gcT = GL; gcSet(s, GL); rd.setAttribute('aria-live', 'polite'); return; }
       ctx.after(450, function () { gc.classList.add('is-drawn'); });
       ctx.after(900, function () {
         if (gcUser) return;
-        ctx.tween(2800, function (p) { if (gcUser) return; gcT = 11 * p; gcSet(s, gcT); }, 'io');
-        ctx.after(2900, function () { if (!gcUser) { gcT = 11; gcSet(s, 11); } rd.setAttribute('aria-live', 'polite'); });
+        ctx.tween(2800, function (p) { if (gcUser) return; gcT = GL * p; gcSet(s, gcT); }, 'io');
+        ctx.after(2900, function () { if (!gcUser) { gcT = GL; gcSet(s, GL); } rd.setAttribute('aria-live', 'polite'); });
       });
     },
-    settle: function (s) { $('.kg-gc', s).classList.add('is-drawn'); gcT = 11; gcSet(s, 11); }
+    settle: function (s) { $('.kg-gc', s).classList.add('is-drawn'); gcT = GL; gcSet(s, GL); }
   });
 
   /* ---------- 4 + 5 · the weeks: day tabs on steps, panels push in the direction of travel ---------- */
@@ -557,7 +563,7 @@
       var copy = $('.kg-copy', s);
       copy.addEventListener('click', function () {
         var m = needLoad(), open = NEEDS.filter(function (t, i) { return !m[i]; });
-        var lines = ['Koko Global Hospitality · what we need by Friday 4 December', ''];
+        var lines = ['Koko Global Hospitality · what we need by Friday 18 December', ''];
         if (open.length) { lines.push('Still to send:'); open.forEach(function (t) { lines.push('- ' + t); }); } else lines.push('All eight sent.');
         copyText(lines.join('\n'), copy, 'Copy the list');
       });
@@ -577,8 +583,8 @@
 
   /* ---------- 10 · agree today ---------- */
   var QKEY = 'kg-agree', QS = [
-    'Approve the project plan and the Monday 7 December start', 'Name the project lead, key users, accountant and authorised filer',
-    'Documents and data to TechNext by Friday 4 December', 'Book the design workshop for Monday 7 December'
+    'Approve the project plan and the Monday 21 December start', 'Name the project lead, key users, accountant and authorised filer',
+    'Documents and data to TechNext by Friday 18 December', 'Book the design workshop for Monday 21 December'
   ], QK = ['entity', 'names', 'docs', 'ws'];
   function qLoad() { return ld(QKEY) || {}; }
   function qPaint(s) {
@@ -604,7 +610,7 @@
       var copy = $('.kg-copy', s);
       copy.addEventListener('click', function () {
         var m = qLoad(), n = nLoad();
-        var lines = ['Koko Global Hospitality · BIR CAS plan, 7 to 18 December 2026', ''];
+        var lines = ['Koko Global Hospitality · BIR CAS plan, 21 December 2026 to 7 January 2027', ''];
         var named = [['Project lead', n.lead], ['Key users', n.users], ['Accountant', n.acct], ['Authorised filer', n.filer]].filter(function (x) { return x[1]; });
         if (named.length) { lines.push('Names:'); named.forEach(function (x) { lines.push('- ' + x[0] + ': ' + x[1]); }); lines.push(''); }
         var open = QK.filter(function (k) { return m[k] !== 'a'; });

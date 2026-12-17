@@ -27,7 +27,7 @@ from mapdots import map_svg  # noqa: E402
 
 ICONS = json.loads((SRC / "icons.json").read_text(encoding="utf-8"))
 APPS = json.loads((ROOT / "assets/apps.json").read_text(encoding="utf-8"))
-ASSET_V = "132"
+ASSET_V = "133"
 BASE = "https://technextsg.github.io/technext-presentations/"
 
 QR = {
@@ -148,8 +148,8 @@ DECKS = [
              alt="Koko Global Hospitality cover: the eight documents of a BIR EIS Permit to Issue e-invoices, fanned as a stack.",
              desc="The documents behind a BIR EIS Permit to Issue (PTI) e-invoices for Koko Global Hospitality: why the CAS certificate alone does not cover e-invoices, an eight-item checklist with who prepares and who signs each one and which items are in RMC 98-2026 or still RDO practice, one PTI per invoicing system with live switches, a sample e-invoice beside its JSON, the steps to filing, and what the BIR has published and what is pending (checked 2 December 2026)."),
         dict(slug="koko-bir-cas-plan", tags="odoo", title="Koko Global Hospitality · BIR CAS plan", mins=20, pdf="TechNext-Koko-Global-Hospitality-BIR-CAS-Plan.pdf",
-             alt="Koko Global Hospitality cover: the BIR CAS project plan drawn as a hotel floor plan, one room per day, 7 to 18 December.",
-             desc="A project plan for Koko Global Hospitality (hotels in Manila and Cebu; Opera PMS, Symphony POS, Sun Systems): nine working days from 7 to 18 December 2026 to set Odoo up for BIR CAS requirements at the first entity and prepare the CAS application with the client team. Background, project charter, a timeline projection from today to e-invoicing, the plan with a date scrubber, both weeks day by day, four signed milestones, the CAS document pack, a RACI, risks and what we do about them, what is ready on our side, what we need by 4 December, the team, and the points to agree today."),
+             alt="Koko Global Hospitality cover: the BIR CAS project plan drawn as a hotel floor plan, one room per day, 21 December to 7 January.",
+             desc="A project plan for Koko Global Hospitality (hotels in Manila and Cebu; Opera PMS, Symphony POS, Sun Systems): nine working days from 21 December 2026 to 7 January 2027 to set Odoo up for BIR CAS requirements at the first entity and prepare the CAS application with the client team. Background, project charter, a timeline projection from today to e-invoicing, the plan with a date scrubber, both weeks day by day, four signed milestones, the CAS document pack, a RACI, risks and what we do about them, what is ready on our side, what we need by 4 December, the team, and the points to agree today."),
         dict(slug="mol-enterprise-attendance-fleet", tags="odoo", title="MOL Enterprise · Attendances & Fleet", mins=10, pdf="TechNext-MOL-Enterprise-Attendances-Fleet.pdf",
              alt="MOL Enterprise cover: who is on shift, which truck is out.",
              desc="A short deck for MOL Enterprise Philippines on Odoo Attendances and Fleet: a depot kiosk that clocks crews in, a fleet board with each vehicle's driver, odometer and service costs, how both sit on the same employee records, and six questions marked live on the call."),

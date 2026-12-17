@@ -75,7 +75,7 @@ button:focus-visible,.kg-fld input:focus-visible{outline:3px solid var(--kg-blue
 .kg-gc-head{position:absolute;left:430px;right:0;top:0;height:44px}
 .kg-hc{position:absolute;top:0;height:44px;border-left:1px solid var(--line);padding:4px 0 0 8px;font:700 13px/1.15 var(--f-display);color:var(--kg-sub);overflow:hidden}
 .kg-hc b{display:block;font:800 20px/1.1 var(--f-display);color:var(--ink);font-variant-numeric:tabular-nums}
-.kg-hc.is-we{padding-left:4px}.kg-hc.is-we b{font-size:14px;color:var(--kg-sub);font-weight:700}
+.kg-hc.is-we,.kg-hc.is-hol{padding-left:4px}.kg-hc.is-we b,.kg-hc.is-hol b{font-size:14px;color:var(--kg-sub);font-weight:700}
 .kg-gc-rows{position:absolute;left:0;right:0;top:48px}
 .kg-gr{position:relative;height:48px;border-top:1px solid var(--line)}
 .kg-gr:last-child{border-bottom:1px solid var(--line)}
@@ -92,6 +92,7 @@ button:focus-visible,.kg-fld input:focus-visible{outline:3px solid var(--kg-blue
 .kg-gc.is-drawn .kg-ms,.kg-gc.is-drawn .kg-ml{opacity:1;transform:none}
 .kg-gc-hol{position:absolute;top:0;bottom:56px;border:1.5px dashed var(--kg-dash);border-radius:8px;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .kg-gc-hol span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 14px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--kg-sub)}
+#plan .kg-gc-hol{align-items:flex-end;padding-bottom:26px}
 .kg-gc-plot{position:absolute;left:430px;right:0;top:0;bottom:56px;cursor:ew-resize;touch-action:none}
 .kg-gc-scrub{position:absolute;left:0;top:-4px;bottom:-14px;width:0;outline:none;will-change:transform}
 .kg-gc-scrub i{position:absolute;top:0;bottom:0;left:-1.5px;width:3px;border-radius:2px;background:var(--ink)}
@@ -233,14 +234,14 @@ button:focus-visible,.kg-fld input:focus-visible{outline:3px solid var(--kg-blue
 .kg-cl-qr{position:absolute;left:1090px;top:92px;width:390px}
 .kg-cl-qr .ct-qr-card{width:390px;padding:30px 30px 26px}
 .kg-cl-qr .ct-qr-card .qr{width:280px;height:280px}
-.kg-mini{position:absolute;left:120px;top:690px;width:1360px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
+.kg-mini{position:absolute;left:120px;top:690px;width:1360px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(11,1fr);gap:10px}
 .kg-mini li{position:relative;height:72px;padding:11px 12px 0;border-top:5px solid var(--c);border-radius:12px;background:#fff;color:var(--ink)}
 .kg-mini span{display:block;font:700 12.5px/1 var(--f-display);letter-spacing:.14em;text-transform:uppercase;color:var(--ci)}
 .kg-mini b{display:block;margin-top:5px;font:800 21px/1 var(--f-display);color:var(--ink)}
 .kg-mini svg{position:absolute;right:7px;bottom:9px;overflow:visible;filter:drop-shadow(0 2px 3px rgba(31,31,61,.28))}
 .kg-mini path{fill:var(--ci);stroke:#fff;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke}
 .kg-mini li.kg-hol{background:transparent;border:2px dashed rgba(255,255,255,.7);padding-top:14px;--ci:#fff}
-.kg-mini li.kg-hol b{color:#fff}
+.kg-mini li.kg-hol b{color:#fff;font-size:17px}
 .kg-disc{position:absolute;left:120px;top:782px;width:1360px;margin:0;font:400 15.5px/1.45 var(--f-body);color:rgba(255,255,255,.84)}
 
 /* ================= motion layer (motionmaxxing, crisp: no blur, TV-safe). Arrivals land from oversize or from their side on
@@ -339,6 +340,7 @@ button:focus-visible,.kg-fld input:focus-visible{outline:3px solid var(--kg-blue
 .kg-pm path{fill:var(--ink);stroke:#fff;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke}
 .kg-pml{position:absolute;top:10px;height:22px;display:inline-flex;align-items:center;font:700 14px/22px var(--f-display);color:var(--ink);white-space:nowrap;opacity:0;transform:translateX(-12px);transition:opacity .15s linear,transform .4s var(--mx-snap-settle)}
 .kg-pml.is-left{transform:translateX(12px)}
+.kg-pml{padding:0 4px;background:#fff;border-radius:4px}
 .kg-pj.is-drawn .kg-pm,.kg-pj.is-drawn .kg-pml{opacity:1;transform:none}
 .kg-pj-plot{position:absolute;left:420px;right:0;top:-6px;bottom:6px;cursor:ew-resize;touch-action:none}
 .kg-pj-plot > i{position:absolute;top:0;bottom:0;width:0;font-style:normal;pointer-events:none}
