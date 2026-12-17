@@ -13,7 +13,7 @@
   var count = document.querySelector('[data-count]'), clear = document.querySelector('.ix-clear');
   var st = { g: '', t: [], len: '', q: '', sort: '' };
   var LEN = { s: function (m) { return m <= 10; }, m: function (m) { return m > 10 && m < 30; }, l: function (m) { return m >= 30; } };
-  var total = cards.length, CAP = 8;   // default view: newest 8 per category; any filter shows every match
+  var total = cards.length, CAP = 4;   // default view: newest 4 per category (user, 17 Dec 2026); any filter shows every match
 
   function press(sel, on) { [].forEach.call(bar.querySelectorAll(sel), function (b) { b.setAttribute('aria-pressed', on(b) ? 'true' : 'false'); }); }
   function match(c) {

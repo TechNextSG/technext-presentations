@@ -214,7 +214,7 @@ button.ix-btn{cursor:pointer}
 .ix-pop-s{margin-left:auto;font:600 13px/1 var(--f-body);color:#137A4A}
 @media (prefers-reduced-motion:reduce){.ix-pop{animation:none}}
 
-/* default view shows the newest 8 per category; the rest sit behind Show all (user, 26 Oct 2026) */
+/* default view shows the newest 4 per category; the rest sit behind Show all (user, 26 Oct 2026; 8 -> 4 on 17 Dec 2026) */
 .ix-gmore{margin:18px 0 0;display:flex;justify-content:center}
 .ix-gmore[hidden]{display:none}
 .ix-gall{min-height:44px;padding:0 20px}
