@@ -251,13 +251,12 @@
   })();
   var ROWS = [
     { t: 'Design workshop', k: 'set', a: 0, b: 0 },
+    { t: 'EIS & CAS documentation and filing', k: 'doc', a: 1, b: 8, m: 'M2', ml: 'Application filed' },
     { t: 'Odoo set-up, users, invoice layout', k: 'set', a: 1, b: 1 },
     { t: 'Data, balances, POS sales file', k: 'set', a: 2, b: 2 },
     { t: 'BIR books, reports, Sun journal', k: 'set', a: 7, b: 7 },
     { t: 'User tests and sign-off', k: 'set', a: 8, b: 8, m: 'M1', ml: 'Set-up signed off', left: 1 },
-    { t: 'CAS document pack', k: 'doc', a: 14, b: 15 },
     { t: 'Training and user guide', k: 'doc', a: 15, b: 15 },
-    { t: 'CAS application filed (you file, we prepare)', k: 'doc', a: 16, b: 16, m: 'M2', ml: 'Ready to file', left: 1 },
     { t: 'Handover and next-wave plan', k: 'doc', a: 17, b: 17, m: 'M3', ml: 'Handover', left: 1 }
   ];
   function fmt(i) { var c = CAL[i]; return c.dow + ' ' + c.d + ' ' + (c.m || 'Dec'); }
